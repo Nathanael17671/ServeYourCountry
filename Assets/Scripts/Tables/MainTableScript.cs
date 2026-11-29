@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public enum TableType
@@ -9,7 +10,7 @@ public enum TableType
     Workbench
 }
 
-public class MainTableScript : MonoBehaviour
+public class MainTableScript : NetworkBehaviour
 {
     //[Header("Table References")]
     internal MasterManager masterManager;
@@ -20,6 +21,7 @@ public class MainTableScript : MonoBehaviour
     [SerializeField] internal GameObject itemHoldPoint;
     [SerializeField] private GameObject indicator;
     [SerializeField] internal TableType tableType;
+
     [Header("Start Item")]
     [SerializeField] private ItemType startItemType;
     [SerializeField] private IngridientID startIngridient;
@@ -38,7 +40,7 @@ public class MainTableScript : MonoBehaviour
         recipeChecker = masterManager.recipeChecker;
     }
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
         SetIndicatorActive(false);
 
@@ -46,7 +48,10 @@ public class MainTableScript : MonoBehaviour
         {    
             workbenchScript = GetComponent<WorkbenchScript>();          
         }
-        if (startItemType != ItemType.None) SpawnStartItem();
+        if (startItemType != ItemType.None && IsServer)
+        {
+            SpawnStartItem();
+        }
     }
 
     void SpawnStartItem()
@@ -61,20 +66,24 @@ public class MainTableScript : MonoBehaviour
                 spawnPrefab = masterManager.itemDatabaseSO.GetIngridient(startIngridient).Prefab;
             break;
         }
+
         if (spawnPrefab == null)
         {
             Debug.LogError("Item in database is missing prefab OR startItemType:" + startItemType + " / startIngridientID: " + startIngridient + " / startContainerID: " + startContainer + " is incorrect");
         }
+
         //Remove current Item
-        Destroy(tableItemGameobject);
+        if (tableItemGameobject != null) tableItemGameobject.GetComponent<NetworkObject>().Despawn();
         tableItemGameobject = null;
         tableItemScript = null;
 
-        //Create new Item
-        tableItemGameobject = Instantiate(spawnPrefab, itemHoldPoint.transform.position, Quaternion.identity);
-        tableItemGameobject.transform.parent = itemHoldPoint.transform;
-        tableItemScript = tableItemGameobject.GetComponent<ItemManager>();
-        tableItemScript.currentTableScript = this;
+        //Create new Item on the server
+        GameObject spawned = Instantiate(spawnPrefab, itemHoldPoint.transform.position, Quaternion.identity);
+        NetworkObject netObj = spawned.GetComponent<NetworkObject>();
+        netObj.Spawn();
+        netObj.TrySetParent(NetworkObject, true);
+
+        SyncTableItemClientRpc(netObj.NetworkObjectId);
     }
 
     public void SetIndicatorActive(bool isActive)
@@ -107,29 +116,41 @@ public class MainTableScript : MonoBehaviour
         }
 
         //Take item from table
-        tableItemGameobject.transform.parent = null;
         GameObject pickedUpItem = tableItemGameobject;
-        tableItemGameobject = null;
+        ItemManager pickedUpItemScript = tableItemScript;
 
-        tableItemScript.UpdateRecipeData(null);
-        tableItemScript.ResetTimers();
-        tableItemScript.currentTableScript = null;
-        tableItemScript = null;
-        
+        pickedUpItemScript.UpdateRecipeData(null);
+        pickedUpItemScript.ResetTimers();
+        pickedUpItemScript.currentTableScript = null;
+
+        UnparentItemServerRpc(pickedUpItem.GetComponent<NetworkObject>().NetworkObjectId);
+
         //Spawn new item
         if (tableType == TableType.Spawner)
         {
-            GetComponent<SpawnerTable>().SpawnNewItem();
+            GetComponent<SpawnerTable>().SpawnNewItemServerRpc();
         }
         return pickedUpItem;
     }
 
     public void PutDownItem(GameObject item, int action)
     {
+        PutDownItemServerRpc(item.GetComponent<NetworkObject>().NetworkObjectId, action);
+    }
+
+    [Rpc(SendTo.Server)]
+    public void PutDownItemServerRpc(ulong itemNetId, int action)
+    {
         // 0 = Put on Table,
         // 1 = Move to Container, put on Table, 
         // 2 = Combine Items, and put on Table
 
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject heldNetObj))
+        {
+            return;
+        }
+
+        GameObject item = heldNetObj.gameObject;
         ItemManager itemScript = item.GetComponent<ItemManager>();
         
         
@@ -153,33 +174,36 @@ public class MainTableScript : MonoBehaviour
             break;
             case 2: //Combine Ingridients
                 IngridientID combinationResult = masterManager.recipeChecker.CombinationRecipeCheck(itemScript.ingridientScript, tableItemScript.ingridientScript);
-                Destroy(tableItemGameobject);
+                tableItemGameobject.GetComponent<NetworkObject>().Despawn();
                 tableItemGameobject = null;
                 tableItemScript = null;
-                Destroy(item);
+                heldNetObj.Despawn();
                 GameObject newItemPrefab = masterManager.itemDatabaseSO.GetIngridient(combinationResult).Prefab;
-                tableItemGameobject = Instantiate(newItemPrefab, itemHoldPoint.transform.position, Quaternion.identity);
-            break;
+                GameObject combined = Instantiate(newItemPrefab, itemHoldPoint.transform.position, Quaternion.identity);
+                combined.GetComponent<NetworkObject>().Spawn();
+                tableItemGameobject = combined;
+                break;
         }
+
+        //Destroy item if bin
+        if (tableType == TableType.Trash)
+        {
+            tableItemGameobject.GetComponent<NetworkObject>().Despawn();
+            ClearTableClientRpc();
+            return;
+        }
+
         //Place item
-        tableItemGameobject.transform.parent = itemHoldPoint.transform;
-        tableItemGameobject.transform.localPosition = Vector3.zero;
-        tableItemGameobject.transform.localRotation = Quaternion.identity;
+        NetworkObject finalNetObj = tableItemGameobject.GetComponent<NetworkObject>();
+        finalNetObj.TrySetParent(NetworkObject, true);
+        SyncTableItemClientRpc(finalNetObj.NetworkObjectId);
+
         //Get item script
         tableItemScript = tableItemGameobject.GetComponent<ItemManager>();
         tableItemScript.currentTableScript = this;
         if (tableType == TableType.Workbench)
         {
             workbenchScript.CheckHeldItemRecipe();
-        }
-            
-        //Destroy item if bin
-        if (tableType == TableType.Trash)
-        {
-            Destroy(tableItemGameobject);
-            tableItemGameobject = null;
-            tableItemScript = null;
-            return;
         }
 
         if (tableType == TableType.Delivery && tableItemScript.itemType == ItemType.Container)
@@ -191,8 +215,7 @@ public class MainTableScript : MonoBehaviour
             {
                 Debug.Log("Matching");
                 diningTableScript.OrderFulfilled(tableItemGameobject);
-                tableItemGameobject = null;
-                tableItemScript = null;
+                ClearTableClientRpc();
                 return;
             }
             else
@@ -206,6 +229,12 @@ public class MainTableScript : MonoBehaviour
     {
         if (tableType != TableType.Workbench)
             return;
+        InteractPressServerRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void InteractPressServerRpc()
+    {
         workbenchScript.ToggleActivation();
     }
 
@@ -215,7 +244,41 @@ public class MainTableScript : MonoBehaviour
             return;
         if (!HasItemOnTable())
             return;
+        InteractHoldServerRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void InteractHoldServerRpc()
+    {
         workbenchScript.ProssesWorkbench();
     }
 
+    [Rpc(SendTo.Server)]
+    private void UnparentItemServerRpc(ulong itemNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject netObj))
+            netObj.TryRemoveParent();
+
+        ClearTableClientRpc();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncTableItemClientRpc(ulong itemNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject netObj))
+        {
+            tableItemGameobject = netObj.gameObject;
+            tableItemGameobject.transform.position = itemHoldPoint.transform.position;
+            tableItemGameobject.transform.rotation = Quaternion.identity;
+            tableItemScript = tableItemGameobject.GetComponent<ItemManager>();
+            tableItemScript.currentTableScript = this;
+        }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClearTableClientRpc()
+    {
+        tableItemGameobject = null;
+        tableItemScript = null;
+    }
 }

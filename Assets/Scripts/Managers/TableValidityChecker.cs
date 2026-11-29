@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class TableValidityChecker : MonoBehaviour
+public class TableValidityChecker : NetworkBehaviour
 {
     [SerializeField] internal MasterManager masterManager;
     
@@ -94,7 +95,7 @@ public class TableValidityChecker : MonoBehaviour
                                 return 0;
                             }
                         }
-                        Destroy(currentTableScript.tableItemGameobject);
+                        DespawnSpawnerItemServerRpc(currentTableScript.NetworkObjectId);
                         currentTableScript.tableItemGameobject = null;
                         return 1;
                     }
@@ -210,5 +211,30 @@ public class TableValidityChecker : MonoBehaviour
         }
         Debug.LogError("Something went wrong when checking placement validity");
         return false;
+    }
+
+    [Rpc(SendTo.Server)]
+    private void DespawnSpawnerItemServerRpc(ulong tableNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(tableNetId, out NetworkObject tableNetObj))
+        {
+            MainTableScript table = tableNetObj.GetComponent<MainTableScript>();
+            if (table.tableItemGameobject != null && table.tableItemGameobject.TryGetComponent(out NetworkObject itemNetObj))
+            {
+                itemNetObj.Despawn();
+            }
+            ClearSpawnerTableClientRpc(tableNetId);
+        }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClearSpawnerTableClientRpc(ulong tableNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(tableNetId, out NetworkObject tableNetObj))
+        {
+            MainTableScript table = tableNetObj.GetComponent<MainTableScript>();
+            table.tableItemGameobject = null;
+            table.tableItemScript = null;
+        }
     }
 }

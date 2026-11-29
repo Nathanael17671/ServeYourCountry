@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class AlwaysActiveTable : MonoBehaviour
+public class AlwaysActiveTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
 
@@ -12,6 +13,11 @@ public class AlwaysActiveTable : MonoBehaviour
 
     void Update()
     {
+        if (!IsServer)
+        {
+            return;
+        }
+
         if (!mainTableScript.HasItemOnTable()) return;
         if (!mainTableScript.workbenchScript.hasValidRecipe) return;
 

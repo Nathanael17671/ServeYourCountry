@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class ToggleActivationTable : MonoBehaviour
+public class ToggleActivationTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
     internal bool tableIsActive = false;
@@ -37,23 +38,37 @@ public class ToggleActivationTable : MonoBehaviour
 
     void ProssesToggleOn()
     {
-        tableActiveDisplay.SetActive(true);
-        tableInactiveDisplay.SetActive(false);
-        tableIsActive = true;
-        mainTableScript.workbenchScript.canPickupPutDown = false;
+        if (IsServer)
+        {
+            SyncProssesToggleClientRpc(true);
+        }
     }
 
 
     public void ProssesToggleOff()
     {
-        tableActiveDisplay.SetActive(false);
-        tableInactiveDisplay.SetActive(true);
-        tableIsActive = false;
-        mainTableScript.workbenchScript.canPickupPutDown = true;
+        if (IsServer)
+        {
+            SyncProssesToggleClientRpc(false);
+        }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    public void SyncProssesToggleClientRpc(bool isActive)
+    {
+        tableActiveDisplay.SetActive(isActive);
+        tableInactiveDisplay.SetActive(!isActive);
+        tableIsActive = isActive;
+        mainTableScript.workbenchScript.canPickupPutDown = !isActive;
     }
 
     void Update()
     {
+        if (!IsServer)
+        {
+            return;
+        }
+
         if (!tableIsActive) return;
         if (!mainTableScript.HasItemOnTable()) return;
         if (!mainTableScript.workbenchScript.hasValidRecipe)

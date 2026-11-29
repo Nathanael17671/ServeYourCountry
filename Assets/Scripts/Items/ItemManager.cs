@@ -1,8 +1,9 @@
+using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ItemManager : MonoBehaviour
+public class ItemManager : NetworkBehaviour
 {
     public ItemType itemType;
 
@@ -75,52 +76,94 @@ public class ItemManager : MonoBehaviour
             return;
         }
         GameObject resultGameObject = Instantiate(newIngridient.Prefab, currentTableScript.itemHoldPoint.transform.position, Quaternion.identity);
+        NetworkObject resultNetObj = resultGameObject.GetComponent<NetworkObject>();
+        resultNetObj.Spawn();
+
         switch (itemType)
         {
             case ItemType.Ingridient:
-                currentTableScript.tableItemGameobject = resultGameObject;
-                currentTableScript.tableItemGameobject.transform.parent = currentTableScript.itemHoldPoint.transform;
-                currentTableScript.tableItemScript = currentTableScript.tableItemGameobject.GetComponent<ItemManager>();
-                currentTableScript.tableItemScript.currentTableScript = currentTableScript;
+                resultNetObj.TrySetParent(currentTableScript.NetworkObject, true);
+                SyncResultItemClientRpc(currentTableScript.NetworkObjectId, resultNetObj.NetworkObjectId);
                 currentRecipeData = null;
                 currentTableScript.workbenchScript.CheckHeldItemRecipe();
-                Destroy(gameObject);
-            break;
+                GetComponent<NetworkObject>().Despawn();
+                break;
             case ItemType.Container:
                 containerScript.ClearItems();
                 containerScript.AddItem(resultGameObject);
                 currentRecipeData = null;
-                ResetTimers();
+                ResetTimersClientRpc();
                 currentTableScript.workbenchScript.CheckHeldItemRecipe();
-            break;
+                break;
         }
-        
+
     }
 
     public void UpdateRecipeData(RecipeData newRecipeData)
     {
         currentRecipeData = newRecipeData;
+        if (IsServer && newRecipeData != null)
+        {
+            SyncRecipeTimeClientRpc(newRecipeData.time);
+        }
     }
 
     public void UpdateProgressBar(WorkbenchType workbenchType)
     {
-        if (progressBar == null) return;
-        Quaternion lookRotation = Camera.main.transform.rotation;
-        progressBar.transform.rotation = lookRotation;
-
-        currentBarFill = currentTime;
-        neededBarFill = currentRecipeData.time;
-        if (currentBarFill / neededBarFill > 0)
+        if (IsServer)
         {
-            progressBar.SetActive(true);
-            fillImage.fillAmount = currentBarFill / neededBarFill;
-        } else progressBar.SetActive(false);
-        currentProgressBarTimeOut = progressBarTimeOut;
+            SyncProgressBarClientRpc(currentTime, currentRecipeData.time);
+        }
     }
 
     public void ResetTimers()
     {
         currentTime = 0f;
         progressBar.SetActive(false);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncRecipeTimeClientRpc(float neededTime)
+    {
+        neededBarFill = neededTime;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncProgressBarClientRpc(float serverTime, float neededTime)
+    {
+        if (progressBar == null) return;
+        Quaternion lookRotation = Camera.main.transform.rotation;
+        progressBar.transform.rotation = lookRotation;
+
+        currentTime = serverTime;
+        currentBarFill = serverTime;
+        neededBarFill = neededTime;
+        if (currentBarFill / neededBarFill > 0)
+        {
+            progressBar.SetActive(true);
+            fillImage.fillAmount = currentBarFill / neededBarFill;
+        }
+        else progressBar.SetActive(false);
+        currentProgressBarTimeOut = progressBarTimeOut;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ResetTimersClientRpc()
+    {
+        ResetTimers();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncResultItemClientRpc(ulong tableNetId, ulong resultNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(tableNetId, out NetworkObject tableNetObj) &&
+            NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(resultNetId, out NetworkObject resultNetObj))
+        {
+            MainTableScript table = tableNetObj.GetComponent<MainTableScript>();
+            table.tableItemGameobject = resultNetObj.gameObject;
+            table.tableItemGameobject.transform.position = table.itemHoldPoint.transform.position;
+            table.tableItemScript = resultNetObj.GetComponent<ItemManager>();
+            table.tableItemScript.currentTableScript = table;
+        }
     }
 }

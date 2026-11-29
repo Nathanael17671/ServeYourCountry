@@ -443,6 +443,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7989351433802209282}
+  - component: {fileID: -6569725418114887593}
   - component: {fileID: 7159619349851858179}
   - component: {fileID: -5482739762396215985}
   - component: {fileID: -5133757536706103783}
@@ -472,6 +473,33 @@ Transform:
   - {fileID: 263347097559674159}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-6569725418114887593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5858653941460138188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2928257500
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &7159619349851858179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,10 +512,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4abc8c9900ffdb24f98dae53ccf18156, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainTableScript
+  ShowTopMostFoldoutHeaderGroup: 1
   itemHoldPoint: {fileID: 2155900453410368202}
   indicator: {fileID: 4543865581652703415}
   tableType: 4
-  workbenchType: 1
   startItemType: 0
   startIngridient: 0
   startContainer: 0

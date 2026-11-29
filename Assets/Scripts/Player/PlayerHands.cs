@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 public class PlayerHands : NetworkBehaviour
@@ -10,6 +11,8 @@ public class PlayerHands : NetworkBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (!IsOwner) return;
+
         if (other.gameObject.CompareTag("Table"))
         {
             currentTableCollider = other;
@@ -20,6 +23,8 @@ public class PlayerHands : NetworkBehaviour
 
     void OnTriggerExit(Collider other)
     {
+        if (!IsOwner) return;
+
         if (other == currentTableCollider)
         {
             currentTableCollider = null;
@@ -49,6 +54,15 @@ public class PlayerHands : NetworkBehaviour
             {
                 UseHold();
             }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (heldItem != null && itemHoldPoint != null)
+        {
+            heldItem.transform.position = itemHoldPoint.transform.position;
+            heldItem.transform.rotation = itemHoldPoint.transform.rotation;
         }
     }
 
@@ -117,17 +131,72 @@ public class PlayerHands : NetworkBehaviour
 
     void RemoveItemFromHands()
     {
-        
-        heldItem.transform.parent = null;
+        if (heldItem == null) return;
+        ulong oldItemId = heldItem.GetComponent<NetworkObject>().NetworkObjectId;
+        if (heldItem.TryGetComponent(out NetworkTransform netTransform))
+        {
+            netTransform.enabled = true;
+        }
         heldItem = null;
+        ClearHeldItemServerRpc(oldItemId);
     }
-    
+
+    [Rpc(SendTo.Server)]
+    private void ClearHeldItemServerRpc(ulong oldItemId)
+    {
+        ClearHeldItemClientRpc(oldItemId);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClearHeldItemClientRpc(ulong oldItemId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(oldItemId, out NetworkObject oldNetObj))
+        {
+            if (oldNetObj.TryGetComponent(out NetworkTransform netTransform))
+            {
+                netTransform.enabled = true;
+            }
+        }
+        if (heldItem != null && heldItem.GetComponent<NetworkObject>().NetworkObjectId == oldItemId)
+        {
+            heldItem = null;
+        }
+    }
+
     void AddItemToHands(GameObject item)
     {
+        if (item == null) return;
         heldItem = item;
-        heldItem.transform.position = itemHoldPoint.transform.position;
-        heldItem.transform.rotation = itemHoldPoint.transform.rotation;
-        heldItem.transform.parent = itemHoldPoint.transform;
+        if (heldItem.TryGetComponent(out NetworkTransform netTransform))
+        {
+            netTransform.enabled = false;
+        }
+        AddItemToHandsServerRpc(item.GetComponent<NetworkObject>().NetworkObjectId);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncHeldItemClientRpc(ulong itemNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject itemNetObj))
+        {
+            heldItem = itemNetObj.gameObject;
+            if (heldItem.TryGetComponent(out NetworkTransform netTransform))
+            {
+                netTransform.enabled = false;
+            }
+            heldItem.transform.position = itemHoldPoint.transform.position;
+            heldItem.transform.rotation = itemHoldPoint.transform.rotation;
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void AddItemToHandsServerRpc(ulong itemNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject itemNetObj))
+        {
+            itemNetObj.TrySetParent(NetworkObject, false);
+            SyncHeldItemClientRpc(itemNetId);
+        }
     }
 
     void UsePress()

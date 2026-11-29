@@ -239,6 +239,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3781456084269141551, guid: 82fbcf9ef0afe7848a2d07847b0f7bf6, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3781456084269141551, guid: 82fbcf9ef0afe7848a2d07847b0f7bf6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3544826016
+      objectReference: {fileID: 0}
+    - target: {fileID: -3781456084269141551, guid: 82fbcf9ef0afe7848a2d07847b0f7bf6, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3781456084269141551, guid: 82fbcf9ef0afe7848a2d07847b0f7bf6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 4113445329
+      objectReference: {fileID: 0}
     - target: {fileID: 359710274005348677, guid: 82fbcf9ef0afe7848a2d07847b0f7bf6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.48224103
@@ -308,6 +324,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4012521835463393697, guid: 8a46eb35a375f2947a6b47980fa37279, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4012521835463393697, guid: 8a46eb35a375f2947a6b47980fa37279, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2607824877
+      objectReference: {fileID: 0}
+    - target: {fileID: -4012521835463393697, guid: 8a46eb35a375f2947a6b47980fa37279, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4012521835463393697, guid: 8a46eb35a375f2947a6b47980fa37279, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 4155427162
+      objectReference: {fileID: 0}
     - target: {fileID: 359710274005348677, guid: 8a46eb35a375f2947a6b47980fa37279, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.057484
@@ -1280,6 +1312,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -6569725418114887593, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6569725418114887593, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3802761517
+      objectReference: {fileID: 0}
+    - target: {fileID: -6569725418114887593, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6569725418114887593, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2928257500
+      objectReference: {fileID: 0}
     - target: {fileID: 5858653941460138188, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
       propertyPath: m_Name
       value: Table
@@ -1589,10 +1637,11 @@ GameObject:
   - component: {fileID: 1314375818}
   - component: {fileID: 1314375819}
   - component: {fileID: 1314375820}
+  - component: {fileID: 1314375825}
   - component: {fileID: 1314375824}
   - component: {fileID: 1314375823}
   - component: {fileID: 1314375822}
-  - component: {fileID: 1314375825}
+  - component: {fileID: 1314375821}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -1656,7 +1705,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
   playerPrefab: {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
---- !u!114 &1314375822
+--- !u!114 &1314375821
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1665,11 +1714,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1314375817}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78f89ad275005084c9cd31df3d3268c3, type: 3}
+  m_Script: {fileID: 11500000, guid: edd473fce236a3c4c978604f52a5eb88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TableManager
-  masterManager: {fileID: 1314375824}
---- !u!114 &1314375823
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeChecker
+  masterManager: {fileID: 1314375825}
+--- !u!114 &1314375822
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1681,8 +1730,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91b001ba94b9e24d9a59c06b7f171cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TableValidityChecker
-  masterManager: {fileID: 1314375824}
---- !u!114 &1314375824
+  ShowTopMostFoldoutHeaderGroup: 1
+  masterManager: {fileID: 1314375825}
+--- !u!114 &1314375823
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1691,14 +1741,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1314375817}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b76ff2ba9d3462499b82e93fb8d743c, type: 3}
+  m_Script: {fileID: 11500000, guid: 78f89ad275005084c9cd31df3d3268c3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MasterManager
-  itemDatabaseSO: {fileID: 11400000, guid: 114b33f466272204285b7dacf2b83800, type: 2}
-  orderManager: {fileID: 1314375825}
-  tableValidityChecker: {fileID: 1314375823}
-  tableManager: {fileID: 1314375822}
---- !u!114 &1314375825
+  m_EditorClassIdentifier: Assembly-CSharp::TableManager
+  masterManager: {fileID: 1314375825}
+--- !u!114 &1314375824
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1710,9 +1757,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b502d367ced7fa04cb1aec9e241c0127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderManager
-  masterManager: {fileID: 1314375824}
-  diningTables:
-  - {fileID: 1605583831}
+  ShowTopMostFoldoutHeaderGroup: 1
+  masterManager: {fileID: 1314375825}
+  diningTables: []
+--- !u!114 &1314375825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314375817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b76ff2ba9d3462499b82e93fb8d743c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MasterManager
+  itemDatabaseSO: {fileID: 11400000, guid: b42ad6d73a7c61242b4c1baa523d467b, type: 2}
+  recipeDatabaseSO: {fileID: 11400000, guid: 5cabb72025038dc41bc2113f98f07e19, type: 2}
+  orderDatabaseSO: {fileID: 11400000, guid: 1767d3c16dcc9e440b0d89bc72ac9808, type: 2}
+  orderManager: {fileID: 1314375824}
+  tableManager: {fileID: 1314375823}
+  tableValidityChecker: {fileID: 1314375822}
+  recipeChecker: {fileID: 1314375821}
 --- !u!1001 &1342900396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1773,13 +1839,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4176944661432047392, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4176944661432047392, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1727769772
+      objectReference: {fileID: 0}
+    - target: {fileID: 4176944661432047392, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4176944661432047392, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3887721811
+      objectReference: {fileID: 0}
     - target: {fileID: 4408844181721023240, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
       propertyPath: spawnItem
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168688047305420350, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: startItemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168688047305420350, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: startContainer
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6533148905749233575, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
       propertyPath: m_Name
       value: Spawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 7332601722350891482, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: spawnItemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7332601722350891482, guid: a8f9b76ae892cd84ab5422f53d01d813, type: 3}
+      propertyPath: spawnContainerID
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2259,17 +2357,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1591793455}
   m_CullTransparentMesh: 1
---- !u!114 &1605583831 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 877532867957978183, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
-  m_PrefabInstance: {fileID: 2134812246}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89fc48221b6751a42aefff44f191e48f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiningTable
 --- !u!1001 &1658760102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2278,6 +2365,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -5672151939200568171, guid: ff787c8338d8cad4eb32e06be831fae6, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5672151939200568171, guid: ff787c8338d8cad4eb32e06be831fae6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1394083091
+      objectReference: {fileID: 0}
+    - target: {fileID: -5672151939200568171, guid: ff787c8338d8cad4eb32e06be831fae6, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5672151939200568171, guid: ff787c8338d8cad4eb32e06be831fae6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1816420275
+      objectReference: {fileID: 0}
     - target: {fileID: 1862609906472858983, guid: ff787c8338d8cad4eb32e06be831fae6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.285446
@@ -2425,6 +2528,22 @@ PrefabInstance:
     - target: {fileID: 821761979575997378, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
       propertyPath: m_Name
       value: Bin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381563268025314966, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381563268025314966, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2720161805
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381563268025314966, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381563268025314966, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3038668217
       objectReference: {fileID: 0}
     - target: {fileID: 9176508726815540255, guid: 9c6b52e661834d348bca35d6aafef412, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2724,6 +2843,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3623324111
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 287467958
+      objectReference: {fileID: 0}
     - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_Name
       value: Dining Table
