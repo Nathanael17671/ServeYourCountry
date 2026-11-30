@@ -216,6 +216,6 @@ public class ContainerScript : NetworkBehaviour
         point.SetActive(true);
         item.transform.position = point.transform.position;
         item.transform.rotation = point.transform.rotation;
-        item.transform.localScale = Vector3.one;
+        item.transform.localScale = point.transform.localScale;
     }
 }
