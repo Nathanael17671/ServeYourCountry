@@ -204,18 +204,24 @@ public class MainTableScript : MonoBehaviour
 
     public void InteractPress()
     {
-        if (tableType != TableType.Workbench)
-            return;
-        workbenchScript.ToggleActivation();
+        if (tableType == TableType.Delivery)
+        {
+            DiningTable diningTable = GetComponent<DiningTable>();
+            diningTable.TakeOrder();
+        }
+        if (tableType == TableType.Workbench)
+        {
+            workbenchScript.ToggleActivation();
+        }
     }
 
     public void InteractHold()
     {
-        if (tableType != TableType.Workbench)
-            return;
         if (!HasItemOnTable())
             return;
-        workbenchScript.ProssesWorkbench();
+        if (tableType == TableType.Workbench)
+        {
+            workbenchScript.ProssesWorkbench();
+        }
     }
-
 }

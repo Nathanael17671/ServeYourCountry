@@ -12,6 +12,7 @@ public class AlwaysActiveTable : MonoBehaviour
 
     void Update()
     {
+        if (mainTableScript.masterManager.pauseManager.isPaused) return;
         if (!mainTableScript.HasItemOnTable()) return;
         if (!mainTableScript.workbenchScript.hasValidRecipe) return;
 

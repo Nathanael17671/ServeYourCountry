@@ -46,6 +46,7 @@ public class ItemManager : MonoBehaviour
 
     void Update()
     {
+        if (masterManager.pauseManager.isPaused) return;
         if (currentTableScript == null) return;
         if (currentTableScript.tableType != TableType.Workbench) return;
 

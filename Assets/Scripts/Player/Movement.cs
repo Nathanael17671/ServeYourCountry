@@ -18,15 +18,18 @@ public class Movement : MonoBehaviour
     private float speedSmoothVelocity;
     private Vector3 lastMoveDirection;
     private float verticalVelocity;
+    private MasterManager masterManager;
 
     void Start()
     {
+        masterManager = FindAnyObjectByType<MasterManager>();
         controller = GetComponent<CharacterController>();
         mainCamera = Camera.main;
     }
 
     void Update()
     {
+        if (masterManager.pauseManager.isPaused) return;
         //Movement
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
