@@ -118,6 +118,8 @@ GameObject:
   - component: {fileID: 839048391988694635}
   - component: {fileID: 8876059473433622519}
   - component: {fileID: 1034974588899013743}
+  - component: {fileID: 4740299746509352515}
+  - component: {fileID: 3486227378690934691}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -172,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 79577212
+  GlobalObjectIdHash: 3884452862
   InScenePlacedSourceGlobalObjectIdHash: 3884452862
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -257,6 +259,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
   playerPrefab: {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
+--- !u!114 &4740299746509352515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1fa79224cbc0fc45b21a83d96bea4c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Menu
+--- !u!114 &3486227378690934691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 552dce94556cead44a2d0b2028ada624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInGameMenu
+  ShowTopMostFoldoutHeaderGroup: 1
+  inGameMenu: {fileID: 0}
 --- !u!1 &4490276991281725842
 GameObject:
   m_ObjectHideFlags: 0
