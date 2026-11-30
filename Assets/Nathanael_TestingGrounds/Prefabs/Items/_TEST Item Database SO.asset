@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bcdff81e12c98349b522b8d86a2a20f, type: 3}
+  m_Name: _TEST Item Database SO
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDatabaseSO
+  containers:
+  - Name: Plate
+    containerID: 1
+    Prefab: {fileID: 3941924154638449452, guid: bcf8a54516b4412418511d731c1e0318, type: 3}
+    isForDelivery: 1
+    storageSpace: 4
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 0
+      counter: 1
+      stove: 0
+      mixer: 0
+      toolBench: 0
+  ingridients:
+  - Name: Bread
+    ingridientID: 9
+    Prefab: {fileID: 3414891189287419699, guid: 6123ea5929228484880f3fcdea064ab0, type: 3}
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 1
+      counter: 1
+      stove: 1
+      mixer: 1
+      toolBench: 1
+    canBeStoredIn: 
+  - Name: Toast
+    ingridientID: 10
+    Prefab: {fileID: 3414891189287419699, guid: a105f8eb883cb564b999f3076aacc570, type: 3}
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 1
+      counter: 1
+      stove: 1
+      mixer: 1
+      toolBench: 1
+    canBeStoredIn: 01000000
+  - Name: Burnt
+    ingridientID: 12
+    Prefab: {fileID: 3414891189287419699, guid: 0d5d3de42ddaead47ab3c35d8324098b, type: 3}
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 1
+      counter: 1
+      stove: 1
+      mixer: 1
+      toolBench: 1
+    canBeStoredIn: 
+  - Name: Wheat
+    ingridientID: 5
+    Prefab: {fileID: 3414891189287419699, guid: 94a47590c0826ea4394727737f3a771f, type: 3}
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 1
+      counter: 1
+      stove: 1
+      mixer: 1
+      toolBench: 1
+    canBeStoredIn: 
+  - Name: Burnt Wheat
+    ingridientID: 6
+    Prefab: {fileID: 3414891189287419699, guid: 8b75bb6f26edafc4baa78bcdc3c7ff58, type: 3}
+    placementData:
+      normalTable: 1
+      binTable: 1
+      deliveryTable: 1
+      oven: 1
+      counter: 1
+      stove: 1
+      mixer: 1
+      toolBench: 1
+    canBeStoredIn: 01000000
