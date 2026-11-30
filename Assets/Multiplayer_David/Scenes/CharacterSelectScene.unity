@@ -626,7 +626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectReady
   ShowTopMostFoldoutHeaderGroup: 1
-  desiredScene: SampleScene
+  desiredScene: Serve_My_Resturaunt
 --- !u!4 &902188685
 Transform:
   m_ObjectHideFlags: 0
