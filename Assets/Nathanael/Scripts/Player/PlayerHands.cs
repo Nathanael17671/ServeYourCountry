@@ -41,7 +41,7 @@ public class PlayerHands : NetworkBehaviour
 
     void Update()
     {
-        if (masterManager.pauseManager.isPaused) return;
+        // if (masterManager.pauseManager.isPaused) return;
         if (!IsOwner)
         {
             return;

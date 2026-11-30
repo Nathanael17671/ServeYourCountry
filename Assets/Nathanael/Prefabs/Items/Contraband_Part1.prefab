@@ -158,6 +158,22 @@ PrefabInstance:
       propertyPath: itemID
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 5589856526118351521, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: itemType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589856526118351521, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: fillImage
+      value: 
+      objectReference: {fileID: 3459539549177736039}
+    - target: {fileID: 5589856526118351521, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: progressBar
+      value: 
+      objectReference: {fileID: 4079494868372694607}
+    - target: {fileID: 5589856526118351521, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: itemDatabaseSO
+      value: 
+      objectReference: {fileID: 11400000, guid: b42ad6d73a7c61242b4c1baa523d467b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7776304091466309830, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
@@ -167,6 +183,22 @@ PrefabInstance:
       addedObject: {fileID: 6860299033307346626}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+--- !u!114 &3459539549177736039 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3013584008105734008, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+  m_PrefabInstance: {fileID: 1860169524550550559}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &4079494868372694607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2399821172657480272, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+  m_PrefabInstance: {fileID: 1860169524550550559}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7071699003941305351 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8931516112994072600, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
