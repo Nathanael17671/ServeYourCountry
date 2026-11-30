@@ -46,6 +46,7 @@ public class PlayerHands : NetworkBehaviour
         {
             return;
         }
+
         if (currentTableCollider != null)
         {
             if (Input.GetKeyDown(KeyCode.E))

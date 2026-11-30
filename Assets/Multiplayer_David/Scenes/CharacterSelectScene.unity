@@ -626,6 +626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectReady
   ShowTopMostFoldoutHeaderGroup: 1
+  desiredScene: SampleScene
 --- !u!4 &902188685
 Transform:
   m_ObjectHideFlags: 0
@@ -992,6 +993,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyButtonManager
   lobbyCreateui: {fileID: 0}
   joinCodeInputField: {fileID: 0}
+  lobbyContainer: {fileID: 0}
+  lobbyTemplate: {fileID: 0}
 --- !u!4 &1039186252
 Transform:
   m_ObjectHideFlags: 0
