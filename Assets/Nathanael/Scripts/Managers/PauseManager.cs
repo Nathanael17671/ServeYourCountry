@@ -13,6 +13,7 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {
+        /*/
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isPaused) 
@@ -23,7 +24,7 @@ public class PauseManager : MonoBehaviour
             {
                 Pause();
             }
-        }
+        }/*/
     }
     void Pause()
     {
