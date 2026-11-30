@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 9176508726815540255}
   - component: {fileID: 1381563268025314966}
   - component: {fileID: 1850670675936817166}
-  - component: {fileID: 3987689376904097526}
   m_Layer: 0
   m_Name: Bin
   m_TagString: Untagged
@@ -84,18 +83,6 @@ MonoBehaviour:
   startItemType: 0
   startIngridient: 0
   startContainer: 0
---- !u!114 &3987689376904097526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821761979575997378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1541413c3cb04844bb0e4c4e86384f0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrashTable
 --- !u!1 &1186106814727802215
 GameObject:
   m_ObjectHideFlags: 0

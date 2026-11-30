@@ -24,7 +24,8 @@ public class PauseManager : MonoBehaviour
             {
                 Pause();
             }
-        }/*/
+        }
+        /*/
     }
     void Pause()
     {
