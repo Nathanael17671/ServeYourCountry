@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class CharacterSelectReady : NetworkBehaviour
 {
+    [SerializeField] private string desiredScene;
+
     private Dictionary<ulong, bool> playerReadyDictionary;
 
     private void Awake()
@@ -17,8 +19,8 @@ public class CharacterSelectReady : NetworkBehaviour
         SetPlayerReadyServerRpc();
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    private void SetPlayerReadyServerRpc(ServerRpcParams serverRpcparams = default)
+    [Rpc(SendTo.Server)]
+    private void SetPlayerReadyServerRpc(RpcParams serverRpcparams = default)
     {
         playerReadyDictionary[serverRpcparams.Receive.SenderClientId] = true;
 
@@ -32,13 +34,14 @@ public class CharacterSelectReady : NetworkBehaviour
                 allClientReady = false;
                 break;
             }
+
+            Debug.Log("Player ready: " + clientId);
         }
 
         if (allClientReady)
         {
             ServeYourCountryLobbyScript.Instance.DeleteLobby();
-            NetworkManager.Singleton.SceneManager.LoadScene("SampleScene", LoadSceneMode.Single);
+            NetworkManager.Singleton.SceneManager.LoadScene(desiredScene, LoadSceneMode.Single);
         }
-
     }
 }
