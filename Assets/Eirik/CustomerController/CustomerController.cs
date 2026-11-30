@@ -242,6 +242,11 @@ public class CustomerController : MonoBehaviour
                 agent.isStopped = true;
                 break;
 
+            case CustomerState.WaitingForFood:
+
+                currentPatience = maxPatience;
+                break;
+
             case CustomerState.Eating:
 
                 eatingTime = Random.Range(5f, 15f);

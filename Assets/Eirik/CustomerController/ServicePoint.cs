@@ -21,6 +21,7 @@ public class ServicePoint : MonoBehaviour
 
     [SerializeField] private CustomerController currentCustomer;
 
+    public CustomerController CurrentCustomer => currentCustomer;
     public CustomerController.ServiceType ServiceType => serviceType;
     public PointState CurrentState => currentState;
     public bool IsAvailable => currentState == PointState.Available;

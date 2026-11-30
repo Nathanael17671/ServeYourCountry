@@ -10,8 +10,13 @@ public class DiningTable : NetworkBehaviour
     OrderDatabaseSO orderDatabaseSO;
     private OrderManager orderManager;
     public SpriteRenderer spriteRenderer;
-    internal bool hasCustomer = true;
+    //internal bool hasCustomer = true;
     [SerializeField] private List<IngridientID> customerOrder;
+
+    [SerializeField] private ServicePoint servicePoint;
+    private CustomerController Customer => servicePoint.CurrentCustomer;
+    internal bool hasCustomer => servicePoint.CurrentState == ServicePoint.PointState.Occupied;
+    
     
     void Start()
     {
@@ -35,6 +40,10 @@ public class DiningTable : NetworkBehaviour
 
     public void OrderFulfilled(GameObject fullfilledItem)
     {
+        if (Customer == null || !Customer.CanBeServed) return;
+
+        Customer.ServeCustomer();
+
         StartCoroutine(FloatToSky(fullfilledItem));
         ClearOrder();
     }
@@ -65,16 +74,24 @@ public class DiningTable : NetworkBehaviour
 
     bool CanTakeOrder()
     {
+        return customerOrder.Count == 0 && hasCustomer && Customer != null && Customer.CanTakeOrder;
+
+        /*
         if (customerOrder.Count == 0 && hasCustomer) 
             return true;
         else
             return false;
+        */
     }
 
     public void TakeOrder()
     {
         if (CanTakeOrder())
+        {
             NewOrder();
+
+            Customer.TakeOrder();
+        } 
     }
 
 
