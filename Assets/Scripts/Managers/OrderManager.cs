@@ -1,7 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Netcode;
 
-public class OrderManager : MonoBehaviour
+public class OrderManager : NetworkBehaviour
 {
     [SerializeField] internal MasterManager masterManager;
     private OrderDatabaseSO orderDatabaseSO;
@@ -35,18 +36,28 @@ public class OrderManager : MonoBehaviour
         }
     }
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
-        NewOrders();
+        if (IsServer)
+        {
+            NewOrders();
+        }
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.O))
         {
-            NewOrders();
+            NewOrdersServerRpc();
         }
     }
+
+    [Rpc(SendTo.Server)]
+    private void NewOrdersServerRpc()
+    {
+        NewOrders();
+    }
+
     void NewOrders()
     {
         if (orderDatabaseSO.orders.Count > 0)

@@ -2,8 +2,9 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Netcode;
 
-public class DiningTable : MonoBehaviour
+public class DiningTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
     OrderDatabaseSO orderDatabaseSO;
@@ -50,7 +51,10 @@ public class DiningTable : MonoBehaviour
             yield return new WaitForSeconds(0.01f);
         }
         yield return new WaitForSeconds(10);
-        Destroy(floater);
+        if (floater != null && floater.TryGetComponent(out NetworkObject netObj) && netObj.IsSpawned)
+        {
+            netObj.Despawn();
+        }
     }
 
     public void ClearOrder()
@@ -74,15 +78,25 @@ public class DiningTable : MonoBehaviour
             NewOrder();
     }
 
+
+    // changed to make it so all players dont generate differnt random numbers
+    // now the server generates it and the players get it.
     public void NewOrder()
     {
         ClearOrder();
+        if (!IsServer) return;
         int randomOrder = Random.Range(0, orderDatabaseSO.orders.Count);
+        SyncNewOrderClientRpc(randomOrder);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncNewOrderClientRpc(int randomOrder)
+    {
         OrderData orderData = orderDatabaseSO.orders[randomOrder];
 
         if (orderData.sprite != null || spriteRenderer != null)
             spriteRenderer.sprite = orderData.sprite;
-        for(int i = 0; i < orderData.ingridients.Count; i++)
+        for (int i = 0; i < orderData.ingridients.Count; i++)
         {
             customerOrder.Add(orderData.ingridients[i]);
         }

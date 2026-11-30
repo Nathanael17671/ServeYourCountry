@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Netcode;
 
 public class ContainedItem
 {
@@ -9,7 +10,7 @@ public class ContainedItem
 }
 
 [RequireComponent(typeof(ItemManager))]
-public class ContainerScript : MonoBehaviour
+public class ContainerScript : NetworkBehaviour
 {
     public ContainerID containerID;
 
@@ -55,10 +56,32 @@ public class ContainerScript : MonoBehaviour
 
     public void ClearItems()
     {
-        foreach (ContainedItem containedItem in containedItemList)
+        if (IsServer)
         {
-            Destroy(containedItem.ingridientGameobject);
+            foreach (ContainedItem containedItem in containedItemList)
+            {
+                if (containedItem.ingridientGameobject != null && containedItem.ingridientGameobject.TryGetComponent(out NetworkObject netObj))
+                {
+                    netObj.Despawn();
+                }
+            }
+            ClearItemsClientRpc();
         }
+        else
+        {
+            ClearItemsServerRpc();
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void ClearItemsServerRpc()
+    {
+        ClearItems();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClearItemsClientRpc()
+    {
         containedItemList.Clear();
         UpdateDisplay();
     }
@@ -92,13 +115,29 @@ public class ContainerScript : MonoBehaviour
 
     public void AddItem(GameObject newItem, bool canBeTakenOut)
     {
-        ItemManager itemManager = newItem.GetComponent<ItemManager>();
-        containedItemList.Add(new ContainedItem{
-            ingridientID = itemManager.ingridientScript.ingridientID,
-            ingridientGameobject = newItem,
-            ingridientTakeOut = canBeTakenOut});
-        containedItemList.Sort((a, b) => a.ingridientID.CompareTo(b.ingridientID));
-        UpdateDisplay();
+        if (!IsServer) return;
+
+        NetworkObject itemNetObj = newItem.GetComponent<NetworkObject>();
+        itemNetObj.TrySetParent(NetworkObject, false);
+        SyncAddItemClientRpc(itemNetObj.NetworkObjectId, canBeTakenOut);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncAddItemClientRpc(ulong itemNetId, bool canBeTakenOut)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject itemNetObj))
+        {
+            GameObject newItem = itemNetObj.gameObject;
+            ItemManager itemManager = newItem.GetComponent<ItemManager>();
+            containedItemList.Add(new ContainedItem
+            {
+                ingridientID = itemManager.ingridientScript.ingridientID,
+                ingridientGameobject = newItem,
+                ingridientTakeOut = canBeTakenOut
+            });
+            containedItemList.Sort((a, b) => a.ingridientID.CompareTo(b.ingridientID));
+            UpdateDisplay();
+        }
     }
 
     public GameObject TakeOutFirstAvailableItem()
@@ -109,13 +148,31 @@ public class ContainerScript : MonoBehaviour
             if (!containedItem.ingridientTakeOut)
                 continue;
 
-            containedItemList.RemoveAt(i);
             GameObject ingridientGameobject = containedItem.ingridientGameobject;
-            ingridientGameobject.transform.parent = null;
-            UpdateDisplay();
+            RemoveItemAtServerRpc(i, ingridientGameobject.GetComponent<NetworkObject>().NetworkObjectId);
             return ingridientGameobject;
         }
         return null;
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RemoveItemAtServerRpc(int index, ulong itemNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject itemNetObj))
+        {
+            itemNetObj.TryRemoveParent();
+        }
+        SyncRemoveItemAtClientRpc(index);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncRemoveItemAtClientRpc(int index)
+    {
+        if (index >= 0 && index < containedItemList.Count)
+        {
+            containedItemList.RemoveAt(index);
+            UpdateDisplay();
+        }
     }
 
     void UpdateDisplay()
@@ -157,10 +214,8 @@ public class ContainerScript : MonoBehaviour
     void SetOnPlate(GameObject point, GameObject item)
     {
         point.SetActive(true);
-        item.transform.parent = point.transform;
-        item.transform.localPosition = Vector3.zero;
-        item.transform.localRotation = Quaternion.identity;
+        item.transform.position = point.transform.position;
+        item.transform.rotation = point.transform.rotation;
         item.transform.localScale = Vector3.one;
-        
     }
 }

@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class SpawnerTable : MonoBehaviour
+public class SpawnerTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
     [SerializeField] internal ItemType spawnItemType;
@@ -13,7 +14,7 @@ public class SpawnerTable : MonoBehaviour
         mainTableScript = GetComponent<MainTableScript>();
     }
 
-    void Start()
+    public override void OnNetworkSpawn()
     {     
         ItemDatabaseSO itemDatabaseSO = mainTableScript.masterManager.itemDatabaseSO;
         switch (spawnItemType)
@@ -29,23 +30,50 @@ public class SpawnerTable : MonoBehaviour
         {
             Debug.LogError("Error Source: SpawnerTable. Item in database is missing prefab OR spawnItemType:" + spawnItemType + " / spawnIngridientID: " + spawnIngridientID + " / spawnContainerID: " + spawnContainerID + " is incorrect");
         }
-        SpawnNewItem();
+        if (IsServer)
+        {
+            SpawnNewItemServerRpc();
+        }
     }
 
-    public void SpawnNewItem()
+    // RequireOwnership = false allows ANY client (not just the host) to trigger a plate respawn when they pick one up!
+    [Rpc(SendTo.Server)]
+    public void SpawnNewItemServerRpc()
     {
-        //Remove current Item
-        Destroy(mainTableScript.tableItemGameobject);
-        mainTableScript.tableItemGameobject = null;
-        mainTableScript.tableItemScript = null;
+        if (mainTableScript.tableItemGameobject != null)
+        {
+            if (mainTableScript.tableItemGameobject.TryGetComponent(out NetworkObject oldNetObj) && oldNetObj.IsSpawned)
+            {
+                oldNetObj.Despawn(); // Destroys it for all clients
+            }
+            else
+            {
+                Destroy(mainTableScript.tableItemGameobject);
+            }
+        }
 
-        //Create new Item
-        mainTableScript.tableItemGameobject = Instantiate(spawnItemPrefab, mainTableScript.itemHoldPoint.transform.position, Quaternion.identity);
-        mainTableScript.tableItemGameobject.transform.parent = mainTableScript.itemHoldPoint.transform;
-        mainTableScript.tableItemScript = mainTableScript.tableItemGameobject.GetComponent<ItemManager>();
-        mainTableScript.tableItemScript.currentTableScript = mainTableScript;
-    
+        GameObject newItem = Instantiate(spawnItemPrefab, mainTableScript.itemHoldPoint.transform.position, Quaternion.identity);
+        NetworkObject newNetObj = newItem.GetComponent<NetworkObject>();
+
+        // this line makes it so everyone sees it
+        newNetObj.Spawn();
+        newNetObj.TrySetParent(this.NetworkObject, true);
+        SyncTableItemReferencesClientRpc(newNetObj.NetworkObjectId);
     }
 
-    
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncTableItemReferencesClientRpc(ulong spawnedItemNetworkId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(spawnedItemNetworkId, out NetworkObject itemNetObj))
+        {
+            GameObject itemObj = itemNetObj.gameObject;
+
+            itemObj.transform.position = mainTableScript.itemHoldPoint.transform.position;
+
+            // Update the script references on every players pc
+            mainTableScript.tableItemGameobject = itemObj;
+            mainTableScript.tableItemScript = itemObj.GetComponent<ItemManager>();
+            mainTableScript.tableItemScript.currentTableScript = mainTableScript;
+        }
+    }
 }

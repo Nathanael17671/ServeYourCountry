@@ -112,6 +112,7 @@ GameObject:
   m_Component:
   - component: {fileID: 38457406047405470}
   - component: {fileID: 4186887194004271658}
+  - component: {fileID: 8861968917322099589}
   - component: {fileID: 867757789132234166}
   - component: {fileID: 7433326199477073973}
   - component: {fileID: 839048391988694635}
@@ -159,6 +160,33 @@ MonoBehaviour:
   pauseManager: {fileID: 8876059473433622519}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}
+--- !u!114 &8861968917322099589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2267541686
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &867757789132234166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,6 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b502d367ced7fa04cb1aec9e241c0127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderManager
+  ShowTopMostFoldoutHeaderGroup: 1
   masterManager: {fileID: 4186887194004271658}
   diningTables: []
 --- !u!114 &7433326199477073973
@@ -185,6 +214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91b001ba94b9e24d9a59c06b7f171cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TableValidityChecker
+  ShowTopMostFoldoutHeaderGroup: 1
   masterManager: {fileID: 4186887194004271658}
 --- !u!114 &839048391988694635
 MonoBehaviour:
