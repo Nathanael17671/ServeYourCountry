@@ -1,0 +1,173 @@
+using Unity.Netcode;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ItemManager : NetworkBehaviour
+{
+    public ItemType itemType;
+
+    [Header("Data")]
+    [SerializeField] internal ItemDatabaseSO itemDatabaseSO;
+    internal MasterManager masterManager;
+    internal IngridientScript ingridientScript;
+    internal ContainerScript containerScript;
+
+    [Header("ProgressBar")]
+    [SerializeField] private Image fillImage;
+    [SerializeField] private GameObject progressBar;
+    private float progressBarTimeOut = 2;
+    private float currentProgressBarTimeOut;
+    private float currentBarFill;
+    private float neededBarFill;
+
+    [Header("Location")]
+    internal MainTableScript currentTableScript;
+    internal float currentTime;
+    private RecipeData currentRecipeData;
+
+    void Awake()
+    {
+        masterManager = FindAnyObjectByType<MasterManager>();
+        currentTableScript = null;
+        progressBar.SetActive(false);
+
+        Debug.Log("Hello1");
+
+        switch (itemType)
+        {
+            case ItemType.None:
+                Debug.LogError("No Itemtype Selected");
+            break;
+            case ItemType.Container:
+                containerScript = GetComponent<ContainerScript>();
+            break;
+            case ItemType.Ingridient:
+                ingridientScript = GetComponent<IngridientScript>();
+            break;
+        }
+    }
+
+    void Update()
+    {
+        // if (masterManager.pauseManager.isPaused) return;
+        if (currentTableScript == null) return;
+        if (currentTableScript.tableType != TableType.Workbench) return;
+
+        //Is there a valid recipe in the recipe database
+        
+        if (currentRecipeData == null) return;
+        
+        if (currentProgressBarTimeOut >= 0)
+        {
+            currentProgressBarTimeOut -= Time.deltaTime;
+        } 
+        else 
+        {
+            ResetTimers();
+        }
+        if (currentTime < currentRecipeData.time)
+        {
+            return;
+        }
+        
+        IngridientData newIngridient = null;
+        newIngridient = itemDatabaseSO.GetIngridient(currentRecipeData.result);
+        
+        if (newIngridient == null) 
+        {
+            Debug.LogError("Missing result asset");
+            return;
+        }
+        GameObject resultGameObject = Instantiate(newIngridient.Prefab, currentTableScript.itemHoldPoint.transform.position, Quaternion.identity);
+        NetworkObject resultNetObj = resultGameObject.GetComponent<NetworkObject>();
+        resultNetObj.Spawn();
+
+        switch (itemType)
+        {
+            case ItemType.Ingridient:
+                resultNetObj.TrySetParent(currentTableScript.NetworkObject, true);
+                SyncResultItemClientRpc(currentTableScript.NetworkObjectId, resultNetObj.NetworkObjectId);
+                currentRecipeData = null;
+                currentTableScript.workbenchScript.CheckHeldItemRecipe();
+                GetComponent<NetworkObject>().Despawn();
+                break;
+            case ItemType.Container:
+                containerScript.ClearItems();
+                containerScript.AddItem(resultGameObject);
+                currentRecipeData = null;
+                ResetTimersClientRpc();
+                currentTableScript.workbenchScript.CheckHeldItemRecipe();
+                break;
+        }
+
+    }
+
+    public void UpdateRecipeData(RecipeData newRecipeData)
+    {
+        currentRecipeData = newRecipeData;
+        if (IsServer && newRecipeData != null)
+        {
+            SyncRecipeTimeClientRpc(newRecipeData.time);
+        }
+    }
+
+    public void UpdateProgressBar(WorkbenchType workbenchType)
+    {
+        if (IsServer)
+        {
+            SyncProgressBarClientRpc(currentTime, currentRecipeData.time);
+        }
+    }
+
+    public void ResetTimers()
+    {
+        currentTime = 0f;
+        progressBar.SetActive(false);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncRecipeTimeClientRpc(float neededTime)
+    {
+        neededBarFill = neededTime;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncProgressBarClientRpc(float serverTime, float neededTime)
+    {
+        if (progressBar == null) return;
+        Quaternion lookRotation = Camera.main.transform.rotation;
+        progressBar.transform.rotation = lookRotation;
+
+        currentTime = serverTime;
+        currentBarFill = serverTime;
+        neededBarFill = neededTime;
+        if (currentBarFill / neededBarFill > 0)
+        {
+            progressBar.SetActive(true);
+            fillImage.fillAmount = currentBarFill / neededBarFill;
+        }
+        else progressBar.SetActive(false);
+        currentProgressBarTimeOut = progressBarTimeOut;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ResetTimersClientRpc()
+    {
+        ResetTimers();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SyncResultItemClientRpc(ulong tableNetId, ulong resultNetId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(tableNetId, out NetworkObject tableNetObj) &&
+            NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(resultNetId, out NetworkObject resultNetObj))
+        {
+            MainTableScript table = tableNetObj.GetComponent<MainTableScript>();
+            table.tableItemGameobject = resultNetObj.gameObject;
+            table.tableItemGameobject.transform.position = table.itemHoldPoint.transform.position;
+            table.tableItemScript = resultNetObj.GetComponent<ItemManager>();
+            table.tableItemScript.currentTableScript = table;
+        }
+    }
+}
