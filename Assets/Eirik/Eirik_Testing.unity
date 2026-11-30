@@ -2410,7 +2410,7 @@ PrefabInstance:
     - target: {fileID: 3486227378690934691, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: inGameMenu
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 999461543}
     - target: {fileID: 8861968917322099589, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -2432,6 +2432,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+--- !u!1 &999461543 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6415531364441275613, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+  m_PrefabInstance: {fileID: 999461542}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1009113019
 PrefabInstance:
   m_ObjectHideFlags: 0
