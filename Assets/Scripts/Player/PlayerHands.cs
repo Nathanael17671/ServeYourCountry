@@ -2,10 +2,16 @@ using UnityEngine;
 
 public class PlayerHands : MonoBehaviour
 {
+    private MasterManager masterManager;
     public GameObject heldItem;
     public GameObject itemHoldPoint;
     private Collider currentTableCollider;
     private MainTableScript tableScript;
+
+    void Awake()
+    {
+        masterManager = FindAnyObjectByType<MasterManager>();
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -29,6 +35,7 @@ public class PlayerHands : MonoBehaviour
 
     void Update()
     {
+        if (masterManager.pauseManager.isPaused) return;
         if (currentTableCollider != null)
         {
             if (Input.GetKeyDown(KeyCode.E))

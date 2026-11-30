@@ -54,6 +54,7 @@ public class ToggleActivationTable : MonoBehaviour
 
     void Update()
     {
+        if (mainTableScript.masterManager.pauseManager.isPaused) return;
         if (!tableIsActive) return;
         if (!mainTableScript.HasItemOnTable()) return;
         if (!mainTableScript.workbenchScript.hasValidRecipe)

@@ -1,3 +1,4 @@
+using UnityEditor.Search.Providers;
 using UnityEngine;
 
 public class MasterManager : MonoBehaviour
@@ -9,9 +10,10 @@ public class MasterManager : MonoBehaviour
 
     [Header("Managers")]
     [SerializeField] internal OrderManager orderManager;
-    [SerializeField] internal TableManager tableManager;
+    [SerializeField] internal PauseManager pauseManager;
 
     [Header("Other")]
     [SerializeField] internal TableValidityChecker tableValidityChecker;
     [SerializeField] internal RecipeChecker recipeChecker;
+    
 }

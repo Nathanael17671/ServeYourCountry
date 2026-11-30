@@ -9,7 +9,9 @@ public class DiningTable : MonoBehaviour
     OrderDatabaseSO orderDatabaseSO;
     private OrderManager orderManager;
     public SpriteRenderer spriteRenderer;
+    internal bool hasCustomer = true;
     [SerializeField] private List<IngridientID> customerOrder;
+
 
     
     void Start()
@@ -34,7 +36,7 @@ public class DiningTable : MonoBehaviour
     public void OrderFulfilled(GameObject fullfilledItem)
     {
         StartCoroutine(FloatToSky(fullfilledItem));
-        NewOrder();
+        ClearOrder();
     }
 
     IEnumerator FloatToSky(GameObject floater)
@@ -54,14 +56,30 @@ public class DiningTable : MonoBehaviour
     public void ClearOrder()
     {
         customerOrder.Clear();
+        if (spriteRenderer != null)
+            spriteRenderer.sprite = null;
+    }
+
+    bool CanTakeOrder()
+    {
+        if (customerOrder.Count == 0 && hasCustomer) 
+            return true;
+        else
+            return false;
+    }
+
+    public void TakeOrder()
+    {
+        if (CanTakeOrder())
+            NewOrder();
     }
 
     public void NewOrder()
     {
+        ClearOrder();
         int randomOrder = Random.Range(0, orderDatabaseSO.orders.Count);
         OrderData orderData = orderDatabaseSO.orders[randomOrder];
 
-        ClearOrder();
         if (orderData.sprite != null || spriteRenderer != null)
             spriteRenderer.sprite = orderData.sprite;
         for(int i = 0; i < orderData.ingridients.Count; i++)
