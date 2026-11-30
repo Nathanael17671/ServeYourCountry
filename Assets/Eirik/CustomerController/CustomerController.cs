@@ -65,6 +65,12 @@ public class CustomerController : MonoBehaviour
     public float CurrentPatience => currentPatience;
     public float MaxPatience => maxPatience;
     public float PatienceNormalized => maxPatience > 0f ? currentPatience / maxPatience : 0f;
+    public CustomerType Type => customerType;
+    public ServiceType Service => serviceType;
+    public CustomerState CurrentState => currentState;
+    public bool CanTakeOrder => currentState == CustomerState.WaitingToOrder;
+    public bool CanBeServed => currentState == CustomerState.WaitingForFood;
+        
 
     private void Awake()
     {
