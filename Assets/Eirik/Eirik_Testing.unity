@@ -1257,6 +1257,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
       value: 0
       objectReference: {fileID: 0}
@@ -1752,6 +1756,10 @@ PrefabInstance:
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -3498,6 +3506,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
       value: 0
       objectReference: {fileID: 0}
@@ -3589,6 +3601,10 @@ PrefabInstance:
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -4219,6 +4235,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
       value: 0
       objectReference: {fileID: 0}
@@ -4517,6 +4537,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
       value: 0
       objectReference: {fileID: 0}
@@ -4681,6 +4705,10 @@ PrefabInstance:
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -4967,12 +4995,6 @@ MonoBehaviour:
   servicePoints:
   - {fileID: 1549854100}
   - {fileID: 1239075062}
-  - {fileID: 635255612}
-  - {fileID: 1317635379}
-  - {fileID: 1060751610}
-  - {fileID: 563704283}
-  - {fileID: 1966516699}
-  - {fileID: 1758890757}
 --- !u!4 &2077006910
 Transform:
   m_ObjectHideFlags: 0
@@ -5015,6 +5037,10 @@ PrefabInstance:
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: tablePatience
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
