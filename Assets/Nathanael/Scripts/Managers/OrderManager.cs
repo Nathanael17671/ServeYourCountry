@@ -40,7 +40,7 @@ public class OrderManager : NetworkBehaviour
     {
         if (IsServer)
         {
-            NewOrders();
+            //NewOrders();
         }
     }
 
