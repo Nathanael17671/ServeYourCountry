@@ -12,8 +12,6 @@ public class DiningTable : NetworkBehaviour
     public SpriteRenderer spriteRenderer;
     internal bool hasCustomer = true;
     [SerializeField] private List<IngridientID> customerOrder;
-
-
     
     void Start()
     {
@@ -25,6 +23,7 @@ public class DiningTable : NetworkBehaviour
 
     public bool MatchingOrder(List<IngridientID> plateContents)
     {
+        if (customerOrder.Count == 0) return false;
         if (!customerOrder.SequenceEqual(plateContents))
         {
             //Debug.Log(customerOrder + " != " + plateContents);

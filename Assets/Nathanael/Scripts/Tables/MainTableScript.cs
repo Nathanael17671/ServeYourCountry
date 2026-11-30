@@ -227,24 +227,34 @@ public class MainTableScript : NetworkBehaviour
 
     public void InteractPress()
     {
-        if (tableType != TableType.Workbench)
-            return;
-        InteractPressServerRpc();
+        if (tableType == TableType.Workbench || tableType == TableType.Delivery)
+        {
+            InteractPressServerRpc();
+        }
     }
 
     [Rpc(SendTo.Server)]
     private void InteractPressServerRpc()
     {
-        workbenchScript.ToggleActivation();
+        if (tableType == TableType.Workbench)
+        {
+            workbenchScript.ToggleActivation();
+        }
+        if (tableType == TableType.Delivery)
+        {
+            DiningTable diningTable = GetComponent<DiningTable>();
+            diningTable.TakeOrder();
+        }
     }
 
     public void InteractHold()
     {
-        if (tableType != TableType.Workbench)
-            return;
         if (!HasItemOnTable())
             return;
-        InteractHoldServerRpc();
+        if (tableType != TableType.Workbench)
+        {
+            InteractHoldServerRpc();
+        }
     }
 
     [Rpc(SendTo.Server)]
