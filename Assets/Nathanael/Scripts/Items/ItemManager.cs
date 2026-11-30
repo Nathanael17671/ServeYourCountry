@@ -31,6 +31,9 @@ public class ItemManager : NetworkBehaviour
         masterManager = FindAnyObjectByType<MasterManager>();
         currentTableScript = null;
         progressBar.SetActive(false);
+
+        Debug.Log("Hello1");
+
         switch (itemType)
         {
             case ItemType.None:
@@ -47,7 +50,7 @@ public class ItemManager : NetworkBehaviour
 
     void Update()
     {
-        if (masterManager.pauseManager.isPaused) return;
+        // if (masterManager.pauseManager.isPaused) return;
         if (currentTableScript == null) return;
         if (currentTableScript.tableType != TableType.Workbench) return;
 

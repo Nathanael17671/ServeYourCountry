@@ -26,7 +26,7 @@ public class PlayerInteractionTable : MonoBehaviour
 
     void Update()
     {
-        if (mainTableScript.masterManager.pauseManager.isPaused) return;
+        // if (mainTableScript.masterManager.pauseManager.isPaused) return;
         if (currentProgressCooldown > 0)
             currentProgressCooldown -= Time.deltaTime;
     }

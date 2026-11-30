@@ -13,7 +13,7 @@ public class AlwaysActiveTable : NetworkBehaviour
 
     void Update()
     {
-        if (mainTableScript.masterManager.pauseManager.isPaused) return;
+        //  if (mainTableScript.masterManager.pauseManager.isPaused) return;
         if (!IsServer)
         {
             return;

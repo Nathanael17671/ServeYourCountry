@@ -29,7 +29,7 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
-        if (masterManager.pauseManager.isPaused) return;
+        // if (masterManager.pauseManager.isPaused) return;
         //Movement
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
