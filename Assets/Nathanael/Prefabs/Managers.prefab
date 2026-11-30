@@ -117,6 +117,7 @@ GameObject:
   - component: {fileID: 7433326199477073973}
   - component: {fileID: 839048391988694635}
   - component: {fileID: 8876059473433622519}
+  - component: {fileID: 1034974588899013743}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -157,7 +158,6 @@ MonoBehaviour:
   recipeDatabaseSO: {fileID: 11400000, guid: 5cabb72025038dc41bc2113f98f07e19, type: 2}
   orderDatabaseSO: {fileID: 11400000, guid: 1767d3c16dcc9e440b0d89bc72ac9808, type: 2}
   orderManager: {fileID: 867757789132234166}
-  pauseManager: {fileID: 8876059473433622519}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}
 --- !u!114 &8861968917322099589
@@ -172,16 +172,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2267541686
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 79577212
+  InScenePlacedSourceGlobalObjectIdHash: 3884452862
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -243,6 +243,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseManager
   isPaused: 0
   pauseScreen: {fileID: 7699493970417078738}
+--- !u!114 &1034974588899013743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aad4187fa72379843b645f370141d5f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerPrefab: {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
 --- !u!1 &4490276991281725842
 GameObject:
   m_ObjectHideFlags: 0
