@@ -251,7 +251,7 @@ public class MainTableScript : NetworkBehaviour
     {
         if (!HasItemOnTable())
             return;
-        if (tableType != TableType.Workbench)
+        if (tableType == TableType.Workbench)
         {
             InteractHoldServerRpc();
         }
