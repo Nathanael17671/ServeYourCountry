@@ -79,20 +79,46 @@ public class PlayerHands : NetworkBehaviour
 
     void Grab()
     {
-        //Check if hands are empty
-        if (heldItem == null)
+        if (tableScript == null) return;
+
+        bool hasHeldItem = heldItem != null;
+        ulong heldNetId = hasHeldItem ? heldItem.GetComponent<NetworkObject>().NetworkObjectId : 0;
+
+        GrabServerRpc(tableScript.NetworkObjectId, hasHeldItem, heldNetId);
+    }
+
+    [Rpc(SendTo.Server)]
+    private void GrabServerRpc(ulong tableNetId, bool hasHeldItem, ulong heldNetId)
+    {
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(tableNetId, out NetworkObject tableNetObj))
         {
-            if (tableScript.tableValidityChecker.CanPickup(tableScript))
-            {
-                //Move item from table to hands
-                GameObject newHandItem = tableScript.Pickup();
-                AddItemToHands(newHandItem);
-            }
+            return;
         }
 
-        //Check if item in hands
-        else if (heldItem != null)
+        MainTableScript serverTable = tableNetObj.GetComponent<MainTableScript>();
+
+        // Check if hands are empty
+        if (!hasHeldItem)
         {
+            if (serverTable.tableValidityChecker.CanPickup(serverTable))
+            {
+                GameObject newHandItem = serverTable.PickupOnServer();
+                if (newHandItem != null)
+                {
+                    AddItemToHandsOnServer(newHandItem);
+                }
+            }
+        }
+        // Check if item in hands
+        else
+        {
+            if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(heldNetId, out NetworkObject heldNetObj))
+            {
+                return;
+            }
+
+            GameObject newItem = heldNetObj.gameObject;
+
             // 0 = Do Nothing, 
             // 1 = Put on Table,
             // 2 = Put in Hand (Not in use), 
@@ -100,44 +126,68 @@ public class PlayerHands : NetworkBehaviour
             // 4 = Move to Plate, put in Hand
             // 5 = Combine Items, and put on Table
             // 6 = Combine Items, and put in Hands
-            GameObject newItem = heldItem;
-            switch (tableScript.tableValidityChecker.CanPutDown(tableScript, heldItem))
+            switch (serverTable.tableValidityChecker.CanPutDown(serverTable, newItem))
             {
                 case 0:
-                break;
+                    break;
                 case 1:
-                    RemoveItemFromHands();
-                    tableScript.PutDownItem(newItem, 0);
-                break;
+                    RemoveItemFromHandsOnServer(heldNetId);
+                    serverTable.PutDownOnServer(newItem, 0);
+                    break;
                 case 2:
                     Debug.Log("idk man. you should not be able to get this yet");
-                break;
+                    break;
                 case 3:
-                    RemoveItemFromHands();
-                    tableScript.PutDownItem(newItem,1);
-                    //Debug.Log("Can put down. PLATE!");
-                break;
+                    RemoveItemFromHandsOnServer(heldNetId);
+                    serverTable.PutDownOnServer(newItem, 1);
+                    break;
                 case 4:
-                    RemoveItemFromHands();
-                    tableScript.PutDownItem(newItem,1);
-                    newItem = tableScript.Pickup();
-                    AddItemToHands(newItem);
-                    //Debug.Log("Can pick up. PLATE!");
-                break;
+                    serverTable.PutDownOnServer(newItem, 1);
+                    newItem = serverTable.PickupOnServer();
+                    if (newItem != null)
+                    {
+                        AddItemToHandsOnServer(newItem);
+                    }
+                    break;
                 case 5:
-                    RemoveItemFromHands();
-                    tableScript.PutDownItem(newItem,2);
-                    //Debug.Log("Can put down. Combination");
-                break;
+                    RemoveItemFromHandsOnServer(heldNetId);
+                    serverTable.PutDownOnServer(newItem, 2);
+                    break;
                 case 6:
-                    RemoveItemFromHands();
-                    tableScript.PutDownItem(newItem,2);
-                    newItem = tableScript.Pickup();
-                    AddItemToHands(newItem);
-                    //Debug.Log("Can pick up. Combination");
-                break;
+                    RemoveItemFromHandsOnServer(heldNetId);
+                    serverTable.PutDownOnServer(newItem, 2);
+                    newItem = serverTable.PickupOnServer();
+                    if (newItem != null)
+                    {
+                        AddItemToHandsOnServer(newItem);
+                    }
+                    break;
             }
         }
+    }
+
+    private void RemoveItemFromHandsOnServer(ulong oldItemId)
+    {
+        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(oldItemId, out NetworkObject oldNetObj))
+        {
+            if (oldNetObj.TryGetComponent(out NetworkTransform netTransform))
+            {
+                netTransform.enabled = true;
+            }
+        }
+        if (heldItem != null && heldItem.GetComponent<NetworkObject>().NetworkObjectId == oldItemId)
+        {
+            heldItem = null;
+        }
+        ClearHeldItemClientRpc(oldItemId);
+    }
+
+    private void AddItemToHandsOnServer(GameObject item)
+    {
+        if (item == null) return;
+        NetworkObject itemNetObj = item.GetComponent<NetworkObject>();
+        itemNetObj.TrySetParent(NetworkObject, false);
+        SyncHeldItemClientRpc(itemNetObj.NetworkObjectId);
     }
 
     void RemoveItemFromHands()

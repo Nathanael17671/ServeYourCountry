@@ -45,8 +45,8 @@ public class MainTableScript : NetworkBehaviour
         SetIndicatorActive(false);
 
         if (tableType == TableType.Workbench)
-        {    
-            workbenchScript = GetComponent<WorkbenchScript>();          
+        {
+            workbenchScript = GetComponent<WorkbenchScript>();
         }
         if (startItemType != ItemType.None && IsServer)
         {
@@ -61,10 +61,10 @@ public class MainTableScript : NetworkBehaviour
         {
             case ItemType.Container:
                 spawnPrefab = masterManager.itemDatabaseSO.GetContainer(startContainer).Prefab;
-            break;
+                break;
             case ItemType.Ingridient:
                 spawnPrefab = masterManager.itemDatabaseSO.GetIngridient(startIngridient).Prefab;
-            break;
+                break;
         }
 
         if (spawnPrefab == null)
@@ -100,6 +100,44 @@ public class MainTableScript : NetworkBehaviour
         return true;
     }
 
+    public GameObject PickupOnServer()
+    {
+        if (!IsServer || !HasItemOnTable()) return null;
+
+        if (tableItemScript.itemType == ItemType.Container)
+        {
+            GameObject ingridientGameobject = tableItemScript.containerScript.TakeOutFirstAvailableItem();
+            if (ingridientGameobject != null)
+            {
+                ItemManager ingridientScript = ingridientGameobject.GetComponent<ItemManager>();
+                ingridientScript.UpdateRecipeData(null);
+                ingridientScript.ResetTimers();
+                ingridientScript.currentTableScript = null;
+                return ingridientGameobject;
+            }
+        }
+
+        //Take item from table
+        GameObject pickedUpItem = tableItemGameobject;
+        ItemManager pickedUpItemScript = tableItemScript;
+
+        pickedUpItemScript.UpdateRecipeData(null);
+        pickedUpItemScript.ResetTimers();
+        pickedUpItemScript.currentTableScript = null;
+
+        pickedUpItem.GetComponent<NetworkObject>().TryRemoveParent();
+        tableItemGameobject = null;
+        tableItemScript = null;
+        ClearTableClientRpc();
+
+        //Spawn new item
+        if (tableType == TableType.Spawner)
+        {
+            GetComponent<SpawnerTable>().SpawnNewItemServerRpc();
+        }
+        return pickedUpItem;
+    }
+
     public GameObject Pickup()
     {
         if (tableItemScript.itemType == ItemType.Container)
@@ -133,45 +171,35 @@ public class MainTableScript : NetworkBehaviour
         return pickedUpItem;
     }
 
-    public void PutDownItem(GameObject item, int action)
+    public void PutDownOnServer(GameObject item, int action)
     {
-        PutDownItemServerRpc(item.GetComponent<NetworkObject>().NetworkObjectId, action);
-    }
+        if (!IsServer || item == null) return;
 
-    [Rpc(SendTo.Server)]
-    public void PutDownItemServerRpc(ulong itemNetId, int action)
-    {
         // 0 = Put on Table,
         // 1 = Move to Container, put on Table, 
         // 2 = Combine Items, and put on Table
 
-        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject heldNetObj))
-        {
-            return;
-        }
-
-        GameObject item = heldNetObj.gameObject;
+        NetworkObject heldNetObj = item.GetComponent<NetworkObject>();
         ItemManager itemScript = item.GetComponent<ItemManager>();
-        
-        
+
         switch (action)
         {
             case 0:
                 tableItemGameobject = item;
-            break;
+                break;
             case 1: //Is it a Plate
                 if (tableItemScript.itemType == ItemType.Container)
                 {
                     ContainerScript containerScript = tableItemScript.containerScript;
                     containerScript.AddItem(item);
-                } 
+                }
                 else if (itemScript.itemType == ItemType.Container)
                 {
                     ContainerScript containerScript = itemScript.containerScript;
                     containerScript.AddItem(tableItemGameobject);
                     tableItemGameobject = item;
-                } 
-            break;
+                }
+                break;
             case 2: //Combine Ingridients
                 IngridientID combinationResult = masterManager.recipeChecker.CombinationRecipeCheck(itemScript.ingridientScript, tableItemScript.ingridientScript);
                 tableItemGameobject.GetComponent<NetworkObject>().Despawn();
@@ -225,6 +253,22 @@ public class MainTableScript : NetworkBehaviour
         }
     }
 
+    public void PutDownItem(GameObject item, int action)
+    {
+        PutDownItemServerRpc(item.GetComponent<NetworkObject>().NetworkObjectId, action);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void PutDownItemServerRpc(ulong itemNetId, int action)
+    {
+        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject heldNetObj))
+        {
+            return;
+        }
+
+        PutDownOnServer(heldNetObj.gameObject, action);
+    }
+
     public void InteractPress()
     {
         if (tableType == TableType.Workbench || tableType == TableType.Delivery)
@@ -233,7 +277,7 @@ public class MainTableScript : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void InteractPressServerRpc()
     {
         if (tableType == TableType.Workbench)
@@ -257,13 +301,13 @@ public class MainTableScript : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void InteractHoldServerRpc()
     {
         workbenchScript.ProssesWorkbench();
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void UnparentItemServerRpc(ulong itemNetId)
     {
         if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject netObj))
