@@ -8,12 +8,11 @@ public class Menu : MonoBehaviour
 {
     // [SerializeField] private GameObject menuObj;
 
-    private void Start()
+    private ServeYourCountryMultiplayer serveYourCountryMultiplayer;
+
+    private void Awake()
     {
-        /*
-        menuObj.SetActive(true);
-        Time.timeScale = 0f;
-        */
+        serveYourCountryMultiplayer = FindAnyObjectByType<ServeYourCountryMultiplayer>();
     }
 
     public void OnHostPressed()

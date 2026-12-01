@@ -32,8 +32,6 @@ public class ItemManager : NetworkBehaviour
         currentTableScript = null;
         progressBar.SetActive(false);
 
-        Debug.Log("Hello1");
-
         switch (itemType)
         {
             case ItemType.None:
@@ -50,7 +48,23 @@ public class ItemManager : NetworkBehaviour
 
     void Update()
     {
-        // if (masterManager.pauseManager.isPaused) return;
+        if (!IsServer)
+        {
+            // Clients only handle the visual timeout to hide the bar if updates stop
+            if (progressBar != null && progressBar.activeSelf)
+            {
+                if (currentProgressBarTimeOut >= 0)
+                {
+                    currentProgressBarTimeOut -= Time.deltaTime;
+                }
+                else
+                {
+                    ResetTimers();
+                }
+            }
+            return;
+        }
+
         if (currentTableScript == null) return;
         if (currentTableScript.tableType != TableType.Workbench) return;
 
@@ -90,6 +104,8 @@ public class ItemManager : NetworkBehaviour
                 SyncResultItemClientRpc(currentTableScript.NetworkObjectId, resultNetObj.NetworkObjectId);
                 currentRecipeData = null;
                 currentTableScript.workbenchScript.CheckHeldItemRecipe();
+
+                ResetTimersClientRpc();
                 GetComponent<NetworkObject>().Despawn();
                 break;
             case ItemType.Container:
@@ -106,9 +122,18 @@ public class ItemManager : NetworkBehaviour
     public void UpdateRecipeData(RecipeData newRecipeData)
     {
         currentRecipeData = newRecipeData;
-        if (IsServer && newRecipeData != null)
+        if (!IsServer)
+        {
+            return;
+        }
+
+        if (newRecipeData != null)
         {
             SyncRecipeTimeClientRpc(newRecipeData.time);
+        }
+        else
+        {
+            ResetTimersClientRpc();
         }
     }
 
