@@ -166,6 +166,9 @@ public class PlayerHands : NetworkBehaviour
         }
     }
 
+
+    // added here so the clients can detect stuff before doing them.
+    // before the joined players palced items down before checking if they were allowed to.
     private void RemoveItemFromHandsOnServer(ulong oldItemId)
     {
         if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(oldItemId, out NetworkObject oldNetObj))
