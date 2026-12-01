@@ -5333,6 +5333,8 @@ GameObject:
   - component: {fileID: 2108423126}
   - component: {fileID: 2108423127}
   - component: {fileID: 2108423128}
+  - component: {fileID: 2108423129}
+  - component: {fileID: 2108423130}
   m_Layer: 0
   m_Name: LobbyManager
   m_TagString: Untagged
@@ -5396,6 +5398,50 @@ MonoBehaviour:
   joinCodeInputField: {fileID: 889775704}
   lobbyContainer: {fileID: 666688379}
   lobbyTemplate: {fileID: 1613025954}
+--- !u!114 &2108423129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108423124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2336038257
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &2108423130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108423124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 400125ea27a6186419d4ee153db567dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServeYourCountryMultiplayer
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerDataNetworkList:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
 --- !u!1 &2118726412
 GameObject:
   m_ObjectHideFlags: 0

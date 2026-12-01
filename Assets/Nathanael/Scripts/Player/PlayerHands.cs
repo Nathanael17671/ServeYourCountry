@@ -17,7 +17,10 @@ public class PlayerHands : NetworkBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+        {
+            return;
+        }
 
         if (other.gameObject.CompareTag("Table"))
         {
@@ -41,7 +44,6 @@ public class PlayerHands : NetworkBehaviour
 
     void Update()
     {
-        // if (masterManager.pauseManager.isPaused) return;
         if (!IsOwner)
         {
             return;
@@ -53,10 +55,12 @@ public class PlayerHands : NetworkBehaviour
             {
                 Grab();
             }
+
             if (Input.GetKeyDown(KeyCode.Q))
             {
                 UsePress();
             }
+
             if (Input.GetKey(KeyCode.Q))
             {
                 UseHold();

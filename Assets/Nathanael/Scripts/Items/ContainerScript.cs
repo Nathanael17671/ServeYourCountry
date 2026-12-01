@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 
 public class ContainedItem
 {
@@ -128,6 +129,12 @@ public class ContainerScript : NetworkBehaviour
         if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(itemNetId, out NetworkObject itemNetObj))
         {
             GameObject newItem = itemNetObj.gameObject;
+
+            if (newItem.TryGetComponent(out NetworkTransform networkTransform))
+            {
+                networkTransform.enabled = false;
+            }
+
             ItemManager itemManager = newItem.GetComponent<ItemManager>();
             containedItemList.Add(new ContainedItem
             {
@@ -170,6 +177,12 @@ public class ContainerScript : NetworkBehaviour
     {
         if (index >= 0 && index < containedItemList.Count)
         {
+            GameObject removedItem = containedItemList[index].ingridientGameobject;
+            if (removedItem != null && removedItem.TryGetComponent(out NetworkTransform networkTransform))
+            {
+                networkTransform.enabled = true;
+            }
+
             containedItemList.RemoveAt(index);
             UpdateDisplay();
         }
