@@ -64,8 +64,8 @@ public class OrderManager : NetworkBehaviour
         {
             for (int i = 0; i < diningTables.Count; i++)
             {
-                
-                diningTables[i].NewOrder();
+
+                diningTables[i].TakeOrder();
             }
         }
     }

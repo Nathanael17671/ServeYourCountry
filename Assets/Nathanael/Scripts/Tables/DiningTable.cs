@@ -38,14 +38,18 @@ public class DiningTable : NetworkBehaviour
         return true;
     }
 
-    public void OrderFulfilled(GameObject fullfilledItem)
+    public bool OrderFulfilled(GameObject fullfilledItem)
     {
-        if (Customer == null || !Customer.CanBeServed) return;
+        if (!IsServer) return false;
 
-        Customer.ServeCustomer();
+        if (Customer == null || fullfilledItem == null) return false;
+
+        if (!Customer.ServeCustomer()) return false;
 
         StartCoroutine(FloatToSky(fullfilledItem));
         ClearOrder();
+
+        return true;
     }
 
     IEnumerator FloatToSky(GameObject floater)
@@ -95,6 +99,7 @@ public class DiningTable : NetworkBehaviour
 
     // changed to make it so all players dont generate differnt random numbers
     // now the server generates it and the players get it.
+    // Generates a random valid order based on the current customer type.
     public bool NewOrder()
     {
         if (!IsServer) return false;
@@ -116,12 +121,66 @@ public class DiningTable : NetworkBehaviour
         return true;
     }
 
+    public DeliveryResult EvaluateDelivery(ContainerScript container)
+    {
+        if (Customer == null || container == null) return DeliveryResult.Rejected;
+
+        if (!Customer.CanBeServed) return DeliveryResult.Rejected;
+
+        bool containsContraband = container.ContainsContraband();
+
+        if (Customer.Type == CustomerController.CustomerType.Nazi && containsContraband)
+        {
+            return DeliveryResult.Strike;
+        }
+
+        if (Customer.Type == CustomerController.CustomerType.Regular && containsContraband)
+        {
+            return DeliveryResult.Wasted;
+        }
+
+        if (MatchingOrder(container.ingridientIDList))
+        {
+            return DeliveryResult.Accepted;
+        }
+
+        return DeliveryResult.Rejected;
+    }
+
+    private void OnEnable()
+    {
+        if (servicePoint != null)
+        {
+            servicePoint.OnCustomerReleased += HandleCustomerReleased;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (servicePoint != null)
+        {
+            servicePoint.OnCustomerReleased -= HandleCustomerReleased;
+        }
+    }
+
+    // Clears any remaining order when a customer releases the service point.
+    // Prevents abandoned orders from blocking the next customer.
+    private void HandleCustomerReleased()
+    {
+        if (!IsServer) return;
+
+        ClearOrder();
+    }
+
+    // Returns a list of valid order indexes based on the current customer type.
     private List<int> GetValidOrders()
     {
         List<int> validOrders = new List<int>();
 
         if (Customer == null) return validOrders;
 
+        // Resistance customers require contraband.
+        // Regular and Nazi customers only request normal food.
         bool requiresContraband = Customer.Type == CustomerController.CustomerType.Resistance;
 
         for (int i = 0; i < orderDatabaseSO.orders.Count; i++)
@@ -141,7 +200,7 @@ public class DiningTable : NetworkBehaviour
     {
         OrderData orderData = orderDatabaseSO.orders[randomOrder];
 
-        if (orderData.sprite != null || spriteRenderer != null)
+        if (spriteRenderer != null)
             spriteRenderer.sprite = orderData.sprite;
         for (int i = 0; i < orderData.ingridients.Count; i++)
         {

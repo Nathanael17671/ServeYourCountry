@@ -1800,6 +1800,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1814,7 +1818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
@@ -1882,7 +1886,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -4470,6 +4474,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -4548,7 +4556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -6498,6 +6506,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -6576,7 +6588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -8254,6 +8266,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
   m_PrefabInstance: {fileID: 638316109}
+  m_PrefabAsset: {fileID: 0}
+--- !u!20 &638368979 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+  m_PrefabInstance: {fileID: 999461542}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &645402989
 PrefabInstance:
@@ -11599,6 +11616,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -11693,6 +11714,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -11771,7 +11796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -12785,6 +12810,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -15333,6 +15362,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -15411,7 +15444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -18020,6 +18053,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1818914291}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1427864340 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+  m_PrefabInstance: {fileID: 1818914291}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerController
 --- !u!1001 &1428064844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21079,6 +21123,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -21157,7 +21205,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -23368,6 +23416,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: canvas
+      value: 
+      objectReference: {fileID: 1973861098}
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: customer
+      value: 
+      objectReference: {fileID: 1427864340}
+    - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -25409,6 +25469,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6653365596322873585, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
   m_PrefabInstance: {fileID: 1971226686}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &1973861098 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 3566135478094998343, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+  m_PrefabInstance: {fileID: 1818914291}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1976717875
 PrefabInstance:

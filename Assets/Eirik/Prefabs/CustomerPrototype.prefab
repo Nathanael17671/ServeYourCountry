@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 7031271362953404325}
   - component: {fileID: 6570185527127530692}
   - component: {fileID: 8488298086065851593}
+  - component: {fileID: -180826693161136445}
   m_Layer: 0
   m_Name: CustomerPrototype
   m_TagString: Untagged
@@ -440,3 +441,21 @@ MonoBehaviour:
   testOrderTime: 3
   testDeliveryTime: 5
   currentState: 0
+--- !u!114 &-180826693161136445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9012572211676509412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e4204eaa3dd59749a29bdcc230386b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerPatienceUI
+  customer: {fileID: 8488298086065851593}
+  mainCamera: {fileID: 0}
+  canvas: {fileID: 3566135478094998343}
+  patienceFill: {fileID: 6843509583901467092}
+  lowPatienceColor: {r: 1, g: 0, b: 0, a: 1}
+  highPatienceColor: {r: 0, g: 1, b: 0, a: 1}

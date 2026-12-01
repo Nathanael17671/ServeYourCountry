@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class ServicePoint : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class ServicePoint : MonoBehaviour
     public CustomerController.ServiceType ServiceType => serviceType;
     public PointState CurrentState => currentState;
     public bool IsAvailable => currentState == PointState.Available;
+    public event Action OnCustomerReleased;
 
     public bool TryReserve(CustomerController customer)
     {
@@ -59,6 +61,8 @@ public class ServicePoint : MonoBehaviour
         {
             currentState = PointState.Available;
         }
+
+        OnCustomerReleased?.Invoke();
     }
 
     public void OnDrawGizmos()

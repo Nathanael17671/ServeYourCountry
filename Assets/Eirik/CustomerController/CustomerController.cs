@@ -372,6 +372,7 @@ public class CustomerController : MonoBehaviour
             if (currentPatience <= 0f)
             {
                 Debug.Log($"{gameObject.name} ran out of patience!");
+
                 ChangeState(CustomerState.Leaving); // add loss later
             }
         }

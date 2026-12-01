@@ -10,6 +10,14 @@ public enum TableType
     Workbench
 }
 
+public enum DeliveryResult
+{
+    Rejected,
+    Accepted,
+    Wasted,
+    Strike
+}
+
 public class MainTableScript : NetworkBehaviour
 {
     //[Header("Table References")]
@@ -238,17 +246,32 @@ public class MainTableScript : NetworkBehaviour
         {
             if (!tableItemScript.containerScript.containerData.isForDelivery)
                 return;
+
             DiningTable diningTableScript = GetComponent<DiningTable>();
-            if (diningTableScript.MatchingOrder(tableItemScript.containerScript.ingridientIDList))
+
+            DeliveryResult result = diningTableScript.EvaluateDelivery(tableItemScript.containerScript);
+
+            switch (result)
             {
-                Debug.Log("Matching");
-                diningTableScript.OrderFulfilled(tableItemGameobject);
-                ClearTableClientRpc();
-                return;
-            }
-            else
-            {
-                //Debug.Log("Not Matching");
+                case DeliveryResult.Rejected:
+                    Debug.Log("Delivery Rejected");
+                    break;
+                case DeliveryResult.Accepted:
+                    Debug.Log("Delivery Accepted");
+                    //diningTableScript.OrderFulfilled(tableItemGameobject);
+                    if (diningTableScript.OrderFulfilled(tableItemGameobject))
+                    {
+                        ClearTableClientRpc();
+                    }
+                    break;
+                case DeliveryResult.Wasted:
+                    Debug.Log("Delivery Wasted");
+                    tableItemScript.containerScript.ClearItems();
+                    break;
+                case DeliveryResult.Strike:
+                    Debug.Log("Delivery Strike");
+                    tableItemScript.containerScript.ClearItems();
+                    break;
             }
         }
     }

@@ -232,6 +232,8 @@ public class ContainerScript : NetworkBehaviour
         item.transform.localScale = point.transform.localScale;
     }
 
+    // Checks the ingredient data of each item inside the container.
+    // Returns true if any of the contained items contain contraband.
     public bool ContainsContraband()
     {
         foreach (var item in containedItemList)
