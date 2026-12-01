@@ -73,6 +73,7 @@ public class IngridientData
     public string Name;
     public IngridientID ingridientID;
     public GameObject Prefab;
+    public bool containsContraband;
     [Header("Placement")]
     public PlacementData placementData;
     public List<ContainerID> canBeStoredIn;

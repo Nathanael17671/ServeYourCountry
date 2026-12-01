@@ -143,6 +143,8 @@ public class CustomerController : MonoBehaviour
 
             case CustomerState.MovingToQueue:
 
+                UpdateQueuePosition();
+
                 if (HasReachedDestination())
                 {
                     transform.rotation = assignedQueuePoint.rotation;
@@ -154,6 +156,12 @@ public class CustomerController : MonoBehaviour
             case CustomerState.WaitingInQueue:
 
                 UpdateQueuePosition();
+
+                if (currentState == CustomerState.WaitingInQueue)
+                {
+                    TryReserveCounter();
+                }
+
                 break;
 
             case CustomerState.WaitingToOrder:
@@ -292,7 +300,9 @@ public class CustomerController : MonoBehaviour
             return;
         }
 
-        ChangeState(CustomerState.WaitingInQueue);
+        Debug.Log($"{gameObject.name} assigned to {assignedQueuePoint.name}");
+
+        ChangeState(CustomerState.MovingToQueue);
     }
 
     private bool HasReachedDestination()
@@ -304,16 +314,18 @@ public class CustomerController : MonoBehaviour
         return agent.remainingDistance <= agent.stoppingDistance && agent.velocity.sqrMagnitude < 0.01f;
     }
 
-    public void TakeOrder()
+    public bool TakeOrder()
     {
-        if (currentState != CustomerState.WaitingToOrder) return;
+        if (currentState != CustomerState.WaitingToOrder) return false;
 
         ChangeState(CustomerState.WaitingForFood);
+
+        return true;
     }
 
-    public void ServeCustomer()
+    public bool ServeCustomer()
     {
-        if (currentState != CustomerState.WaitingForFood) return;
+        if (currentState != CustomerState.WaitingForFood) return false;
 
         if (serviceType == ServiceType.Table)
         {
@@ -323,6 +335,8 @@ public class CustomerController : MonoBehaviour
         {
             ChangeState(CustomerState.Leaving);
         }
+
+        return true;
     }
 
     private void InitializePatience()
@@ -365,27 +379,33 @@ public class CustomerController : MonoBehaviour
 
     private void UpdateQueuePosition()
     {
-        Transform newQuueuePoint = counterQueueManager.GetQueuePoint(this);
+        Transform newQueuePoint = counterQueueManager.GetQueuePoint(this);
 
-        if (assignedQueuePoint == null) return;
+        if (newQueuePoint == null) return;
 
-        if (newQuueuePoint != assignedQueuePoint)
+        if (newQueuePoint != assignedQueuePoint)
         {
-            assignedQueuePoint = newQuueuePoint;
+            assignedQueuePoint = newQueuePoint;
 
             ChangeState(CustomerState.MovingToQueue);
         }
     }
 
-    private void TryReserveCounter() //--------------------------------------------
+    private void TryReserveCounter()
     {
         if (!counterQueueManager.IsFirstInQueue(this)) return;
 
+        assignedServicePoint = servicePointManager.RequestServicePoint(this, serviceType);
 
-        servicePointManager.RequestServicePoint(this, serviceType);
+        if (assignedServicePoint == null) return;
+
+        counterQueueManager .LeaveQueue(this);
+
+        assignedQueuePoint = null;
+
+        Debug.Log($"{gameObject.name} reserved {assignedServicePoint.name}");
 
         ChangeState(CustomerState.Entering);
-      
     }
 
     private void ReleaseServicePoint()
@@ -399,5 +419,10 @@ public class CustomerController : MonoBehaviour
     private void OnDestroy()
     {
         ReleaseServicePoint();
+
+        if (counterQueueManager != null)
+        {
+            counterQueueManager.LeaveQueue(this);
+        }
     }
 }

@@ -394,6 +394,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6653365596322873585, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
   m_PrefabInstance: {fileID: 24032147}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &26322479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 26322481}
+  - component: {fileID: 26322480}
+  m_Layer: 0
+  m_Name: CounterQueueManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &26322480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26322479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
+  queuePoints:
+  - {fileID: 563704282}
+  - {fileID: 1966516698}
+  - {fileID: 1758890756}
+  servicePointManager: {fileID: 2077006909}
+  waitingCustomers: []
+--- !u!4 &26322481
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26322479}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &30654440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1750,26 +1800,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
+    - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
+      objectReference: {fileID: 2100000, guid: 6f2e07c69315c984aaa355f317b36cf2, type: 2}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
@@ -1787,9 +1821,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 282829378}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -1838,7 +1880,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2106,6 +2153,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6653365596322873585, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
   m_PrefabInstance: {fileID: 1917720474}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &184225242
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 184225243}
+  - component: {fileID: 184225244}
+  m_Layer: 0
+  m_Name: TablePoint_05
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &184225243
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184225242}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: 11.86, y: 2.64, z: -2.32}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554938178}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!114 &184225244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184225242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116845b45f382024388db3a339280169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServicePoint
+  serviceType: 1
+  requiresReset: 0
+  currentState: 0
+  currentCustomer: {fileID: 0}
 --- !u!1001 &190679180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2474,6 +2569,92 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6653365596322873585, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
   m_PrefabInstance: {fileID: 249754138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &234319617
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1828176781}
+    m_Modifications:
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2503592019
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 287467958
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_Name
+      value: Dining Table (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 1549854100}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -88.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+--- !u!4 &234319618 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+  m_PrefabInstance: {fileID: 234319617}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &234783155 stripped
 Transform:
@@ -3068,17 +3249,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 137246153}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &282829378 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 137246153}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &285311892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4300,33 +4470,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
-      value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
@@ -4337,9 +4487,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 677572256}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -4388,7 +4546,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (7)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -4815,17 +4978,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 917346194}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &375240707 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 917346194}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!4 &382759895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 793102906989974199, guid: bf3e9e417f086ef46a015ce50d43847e, type: 3}
@@ -5655,6 +5807,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Counter
       objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7159619349851858179, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
+      propertyPath: tableType
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7989351433802209282, guid: e2c3d6532fdb7eb46b574fe73ca86dfd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -88.25
@@ -6338,33 +6498,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
-      value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
@@ -6375,9 +6515,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 885625122}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -6426,7 +6574,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (6)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6436,17 +6589,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1018149366}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &504050364 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 1018149366}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &511121160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7136,6 +7278,9 @@ Transform:
   - {fileID: 824591849}
   - {fileID: 287208952}
   - {fileID: 1888005795}
+  - {fileID: 184225243}
+  - {fileID: 1847010053}
+  - {fileID: 2081191975}
   m_Father: {fileID: 2143307938}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &559494123
@@ -7423,7 +7568,7 @@ Transform:
   m_GameObject: {fileID: 563704281}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.12, y: 2.94, z: -3.61}
+  m_LocalPosition: {x: -1.12, y: 2.94, z: -2.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8030,7 +8175,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -8052,6 +8197,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 2081191976}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -75
@@ -8350,17 +8503,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 330674439}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &677572256 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 330674439}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!4 &682673418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6653365596322873585, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
@@ -9701,7 +9843,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -9723,6 +9865,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 184225244}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -75
@@ -9784,7 +9934,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -9806,6 +9956,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 824591850}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -79.5
@@ -10701,17 +10855,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 502605826}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &885625122 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 502605826}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &888348487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10899,7 +11042,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -10921,6 +11064,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 5858653941460138188, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 1847010054}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -75
@@ -11448,46 +11599,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
+    - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
+      objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 1280729267}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -11536,7 +11679,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (1)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -11549,33 +11693,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
-      value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
@@ -11586,9 +11710,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 375240707}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -11637,7 +11769,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (4)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -12469,6 +12606,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 999461543}
     - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -12644,46 +12785,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
+    - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
+      objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 504050364}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -12732,7 +12865,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15199,33 +15333,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
-      value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
@@ -15236,9 +15350,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 1684864465}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -15287,7 +15409,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (5)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15948,17 +16075,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 916549042}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1280729267 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 916549042}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &1281673581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16237,13 +16353,6 @@ Transform:
   - {fileID: 601997832}
   - {fileID: 306062847}
   - {fileID: 1521269075}
-  - {fileID: 1739642593}
-  - {fileID: 823614133}
-  - {fileID: 1895208443}
-  - {fileID: 1714115388}
-  - {fileID: 819269681}
-  - {fileID: 898071131}
-  - {fileID: 638316110}
   - {fileID: 371716822}
   - {fileID: 382759895}
   - {fileID: 949248608}
@@ -17911,17 +18020,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1818914291}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1427864341 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 1818914291}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &1428064844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19565,7 +19663,7 @@ Transform:
   m_GameObject: {fileID: 1549854098}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: -1.05, y: 2.646, z: -6.13}
+  m_LocalPosition: {x: -1.16, y: 2.646, z: -5.33}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20981,33 +21079,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
-      value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
@@ -21018,9 +21096,17 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 2067766917}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -21069,7 +21155,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype (8)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -21141,17 +21232,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1236821894}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1684864465 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 1236821894}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &1690395445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21505,7 +21585,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -21527,6 +21607,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 1888005796}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -79.5
@@ -22216,7 +22300,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -22238,6 +22322,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 1239075062}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -84
@@ -22661,7 +22749,7 @@ Transform:
   m_GameObject: {fileID: 1758890755}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.12, y: 2.94, z: -0.25}
+  m_LocalPosition: {x: -1.12, y: 2.94, z: 0.66999984}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23280,46 +23368,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: servicePointManager
+    - target: {fileID: 1926602813083533548, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2077006909}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: queuePoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 563704282}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1966516698}
-    - target: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-      propertyPath: 'queuePoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1758890756}
+      objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: customerType
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: counterPatience
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: automaticService
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterQueueManager
       value: 
-      objectReference: {fileID: 1427864341}
+      objectReference: {fileID: 26322480}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: servicePointManager
       value: 
@@ -23368,7 +23448,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: CustomerPrototype
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -23583,6 +23664,14 @@ Transform:
   - {fileID: 1746359168}
   - {fileID: 955183116}
   - {fileID: 1819042072}
+  - {fileID: 1739642593}
+  - {fileID: 823614133}
+  - {fileID: 1895208443}
+  - {fileID: 1714115388}
+  - {fileID: 819269681}
+  - {fileID: 898071131}
+  - {fileID: 638316110}
+  - {fileID: 234319618}
   m_Father: {fileID: 875908749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1832481535
@@ -23658,6 +23747,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf27eb352c82d7c489ceb5ed7f0313a1, type: 3}
+--- !u!1 &1847010052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1847010053}
+  - component: {fileID: 1847010054}
+  m_Layer: 0
+  m_Name: TablePoint_06
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1847010053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847010052}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: 11.86, y: 2.64, z: -6.86}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554938178}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!114 &1847010054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847010052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116845b45f382024388db3a339280169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServicePoint
+  serviceType: 1
+  requiresReset: 0
+  currentState: 0
+  currentCustomer: {fileID: 0}
 --- !u!1001 &1850325890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24062,7 +24199,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1288671625}
+    m_TransformParent: {fileID: 1828176781}
     m_Modifications:
     - target: {fileID: 3776354202930700521, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_InScenePlaced
@@ -24084,6 +24221,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dining Table
       objectReference: {fileID: 0}
+    - target: {fileID: 6373364941069834867, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
+      propertyPath: servicePoint
+      value: 
+      objectReference: {fileID: 287208953}
     - target: {fileID: 7989351433802209282, guid: 8e2166e5c53780c4fbf49932f11d16c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -79.5
@@ -25123,7 +25264,7 @@ Transform:
   m_GameObject: {fileID: 1966516697}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.12, y: 2.94, z: -1.9300001}
+  m_LocalPosition: {x: -1.12, y: 2.94, z: -1.0100002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26315,17 +26456,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1668518704}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2067766917 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4919312854280953316, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
-  m_PrefabInstance: {fileID: 1668518704}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
 --- !u!1001 &2069437606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26418,14 +26548,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServicePointManager
   servicePoints:
-  - {fileID: 1549854100}
   - {fileID: 1239075062}
   - {fileID: 824591850}
   - {fileID: 287208953}
   - {fileID: 1888005796}
-  - {fileID: 563704283}
-  - {fileID: 1966516699}
-  - {fileID: 1758890757}
+  - {fileID: 1549854100}
 --- !u!4 &2077006910
 Transform:
   m_ObjectHideFlags: 0
@@ -26508,6 +26635,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 793102906989974199, guid: bf3e9e417f086ef46a015ce50d43847e, type: 3}
   m_PrefabInstance: {fileID: 72389137}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2081191974
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2081191975}
+  - component: {fileID: 2081191976}
+  m_Layer: 0
+  m_Name: TablePoint_07
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2081191975
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081191974}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: 11.86, y: 2.64, z: -11.42}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554938178}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!114 &2081191976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081191974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116845b45f382024388db3a339280169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServicePoint
+  serviceType: 1
+  requiresReset: 0
+  currentState: 0
+  currentCustomer: {fileID: 0}
 --- !u!1001 &2083371977
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27254,6 +27429,7 @@ SceneRoots:
   - {fileID: 693338956}
   - {fileID: 999461542}
   - {fileID: 2077006910}
+  - {fileID: 26322481}
   - {fileID: 2036739049}
   - {fileID: 2143307938}
   - {fileID: 195324111}

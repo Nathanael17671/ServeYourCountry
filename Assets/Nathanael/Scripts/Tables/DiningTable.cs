@@ -84,25 +84,56 @@ public class DiningTable : NetworkBehaviour
         */
     }
 
-    public void TakeOrder()
+    public bool TakeOrder()
     {
-        if (CanTakeOrder())
-        {
-            NewOrder();
+        if (!CanTakeOrder()) return false;
 
-            Customer.TakeOrder();
-        } 
+        if (!NewOrder()) return false;
+
+        return Customer.TakeOrder();
     }
-
 
     // changed to make it so all players dont generate differnt random numbers
     // now the server generates it and the players get it.
-    public void NewOrder()
+    public bool NewOrder()
     {
+        if (!IsServer) return false;
+
+        List<int> validOrders = GetValidOrders();
+
+        if (validOrders.Count == 0)
+        {
+            Debug.LogWarning("No valid orders available for this customer.");
+            return false;
+        }
+
+        int randomOrder = validOrders[Random.Range(0, validOrders.Count)];
+
         ClearOrder();
-        if (!IsServer) return;
-        int randomOrder = Random.Range(0, orderDatabaseSO.orders.Count);
+        
         SyncNewOrderClientRpc(randomOrder);
+
+        return true;
+    }
+
+    private List<int> GetValidOrders()
+    {
+        List<int> validOrders = new List<int>();
+
+        if (Customer == null) return validOrders;
+
+        bool requiresContraband = Customer.Type == CustomerController.CustomerType.Resistance;
+
+        for (int i = 0; i < orderDatabaseSO.orders.Count; i++)
+        {
+            OrderData order = orderDatabaseSO.orders[i];
+            if (requiresContraband == order.containsContraband)
+            {
+                validOrders.Add(i);
+            }
+        }
+
+        return validOrders;
     }
 
     [Rpc(SendTo.ClientsAndHost)]

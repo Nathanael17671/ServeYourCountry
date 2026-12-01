@@ -231,4 +231,16 @@ public class ContainerScript : NetworkBehaviour
         item.transform.rotation = point.transform.rotation;
         item.transform.localScale = point.transform.localScale;
     }
+
+    public bool ContainsContraband()
+    {
+        foreach (var item in containedItemList)
+        {
+            IngridientData data = itemManager.itemDatabaseSO.GetIngridient(item.ingridientID);
+
+            if (data != null && data.containsContraband)
+                return true;
+        }
+        return false;
+    }
 }

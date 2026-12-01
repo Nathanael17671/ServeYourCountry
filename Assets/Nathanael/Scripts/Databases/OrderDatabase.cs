@@ -14,4 +14,5 @@ public class OrderData
     public string Name;
     public Sprite sprite;
     public List<IngridientID> ingridients;
+    public bool containsContraband;
 }
