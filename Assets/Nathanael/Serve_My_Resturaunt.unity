@@ -2651,6 +2651,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
+    - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8861968917322099589, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_InScenePlaced
       value: 1

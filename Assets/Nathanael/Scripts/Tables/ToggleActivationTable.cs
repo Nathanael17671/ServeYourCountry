@@ -8,6 +8,7 @@ public class ToggleActivationTable : NetworkBehaviour
     internal bool tableIsActive = false;
     [SerializeField] private GameObject tableActiveDisplay;
     [SerializeField] private GameObject tableInactiveDisplay;
+    [SerializeField] private SoundManager.Sound tableActiveSound;
 
     void Awake()
     {
@@ -60,6 +61,21 @@ public class ToggleActivationTable : NetworkBehaviour
         tableInactiveDisplay.SetActive(!isActive);
         tableIsActive = isActive;
         mainTableScript.workbenchScript.canPickupPutDown = !isActive;
+
+        if (isActive)
+        {
+            if (mainTableScript.HasItemOnTable() && mainTableScript.workbenchScript.hasValidRecipe)
+            {
+                SoundManager.PlayLoopingSound(
+                    tableActiveSound,
+                    mainTableScript.masterManager.audioDatabaseSO,
+                    gameObject);
+            }
+        }
+        else
+        {
+            SoundManager.StopLoopingSound(tableActiveSound, gameObject);
+        }
     }
 
     void Update()

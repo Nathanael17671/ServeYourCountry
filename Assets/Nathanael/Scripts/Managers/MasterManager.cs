@@ -6,6 +6,7 @@ public class MasterManager : MonoBehaviour
     [SerializeField] internal ItemDatabaseSO itemDatabaseSO;
     [SerializeField] internal RecipeDatabaseSO recipeDatabaseSO;
     [SerializeField] internal OrderDatabaseSO orderDatabaseSO;
+    [SerializeField] internal AudioDatabaseSO audioDatabaseSO;
 
     [Header("Managers")]
     [SerializeField] internal OrderManager orderManager;

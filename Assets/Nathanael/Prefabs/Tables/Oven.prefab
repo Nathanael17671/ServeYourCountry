@@ -258,6 +258,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   tableActiveDisplay: {fileID: 106837409631664590}
   tableInactiveDisplay: {fileID: 4162097702291647784}
+  tableActiveSound: 6
 --- !u!1 &1973248141792066132
 GameObject:
   m_ObjectHideFlags: 0

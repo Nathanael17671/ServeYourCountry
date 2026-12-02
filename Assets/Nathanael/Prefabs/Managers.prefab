@@ -160,6 +160,7 @@ MonoBehaviour:
   itemDatabaseSO: {fileID: 11400000, guid: b42ad6d73a7c61242b4c1baa523d467b, type: 2}
   recipeDatabaseSO: {fileID: 11400000, guid: 5cabb72025038dc41bc2113f98f07e19, type: 2}
   orderDatabaseSO: {fileID: 11400000, guid: 1767d3c16dcc9e440b0d89bc72ac9808, type: 2}
+  audioDatabaseSO: {fileID: 11400000, guid: c104e1b0196f8e64ba947ecf73fdef77, type: 2}
   orderManager: {fileID: 867757789132234166}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}

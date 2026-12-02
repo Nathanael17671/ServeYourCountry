@@ -5,6 +5,8 @@ using UnityEngine;
 public class AlwaysActiveTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
+    private bool isAudioPlaying = false;
+    [SerializeField] private SoundManager.Sound tableActiveSound;
 
     void Awake()
     {
@@ -18,11 +20,40 @@ public class AlwaysActiveTable : NetworkBehaviour
         {
             return;
         }
-        if (!mainTableScript.HasItemOnTable()) return;
-        if (!mainTableScript.workbenchScript.hasValidRecipe) return;
-
+        if (!mainTableScript.HasItemOnTable()) 
+        {
+            AudioOff();
+            return;
+        }
+        if (!mainTableScript.workbenchScript.hasValidRecipe) 
+        {
+            AudioOff();
+            return;
+        }
+        AudioOn();
         mainTableScript.tableItemScript.currentTime += Time.deltaTime;
         mainTableScript.tableItemScript.UpdateProgressBar(WorkbenchType.AlwaysActive); 
         
+    }
+
+    void AudioOn()
+    {
+        if (!isAudioPlaying)
+        {
+            isAudioPlaying = true;
+            SoundManager.PlayLoopingSound(
+                tableActiveSound,
+                mainTableScript.masterManager.audioDatabaseSO,
+                gameObject);
+        }
+    }
+
+    void AudioOff()
+    {
+        if (isAudioPlaying)
+        {
+            isAudioPlaying = false;
+            SoundManager.StopLoopingSound(tableActiveSound, gameObject);
+        }
     }
 }

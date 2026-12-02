@@ -142,7 +142,7 @@ public class PlayerHands : NetworkBehaviour
                     serverTable.PutDownOnServer(newItem, 0);
                     break;
                 case 2:
-                    Debug.Log("idk man. you should not be able to get this yet");
+                    Debug.LogError("idk man. you should not be able to get this yet");
                     break;
                 case 3:
                     RemoveItemFromHandsOnServer(heldNetId);
