@@ -10,7 +10,6 @@ public class DiningTable : NetworkBehaviour
     [Header("Eating Settings")]
     [SerializeField] private Transform eatingPoint;
     [SerializeField] private float plateMoveSpeed = 2f;
-    [SerializeField] private float plateMoveDistance = 0.1f;
 
     [Header("Eating State")]
     [SerializeField] private ContainerScript eatingPlate;
