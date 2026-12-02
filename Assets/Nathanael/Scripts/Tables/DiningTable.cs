@@ -60,6 +60,11 @@ public class DiningTable : NetworkBehaviour
 
         if (!Customer.ServeCustomer()) return false;
 
+        SoundManager.PlaySound(
+                 Sound.OrderComplete,
+                 mainTableScript.masterManager.audioDatabaseSO,
+                 gameObject);
+
         if (isCounterCustomer)
         {
             //container.ClearItems(); // Clears the items on the plate only

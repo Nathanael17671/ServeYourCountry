@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5374220011467980197}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 3/3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 973394625984448789}
   - component: {fileID: 6031834325514335191}
   - component: {fileID: 8096925838673918809}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Progress Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -142,7 +142,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6002189230623731795}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Dish Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183,7 +183,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4731792261612593001}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 3/2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,9 @@ GameObject:
   - component: {fileID: 7016013086451103954}
   - component: {fileID: 3609330808117739289}
   - component: {fileID: 2186965884250928597}
-  m_Layer: 0
+  - component: {fileID: -6358149126953316689}
+  - component: {fileID: 4221587058477877086}
+  m_Layer: 3
   m_Name: Plate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,6 +359,49 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!64 &-6358149126953316689
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941924154638449452}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
+--- !u!65 &4221587058477877086
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941924154638449452}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4072107010554024075
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,7 +411,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1948414612423504939}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 4/4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -397,7 +442,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5449683839998855273}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 4/2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -428,7 +473,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5939115370179675896}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -459,7 +504,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4762288701121009531}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 2/1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -490,7 +535,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8262282881491630139}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -522,7 +567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9005323251795404477}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 4/1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -555,7 +600,7 @@ GameObject:
   - component: {fileID: 7448480059453121383}
   - component: {fileID: 2777827964983104917}
   - component: {fileID: 2212501810636044678}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,7 +674,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1478921499786173876}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 4/3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -660,7 +705,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1706373576484588413}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 3/1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -693,7 +738,7 @@ GameObject:
   - component: {fileID: 7491587403773632764}
   - component: {fileID: 3862982241412725779}
   - component: {fileID: 7899166553175082863}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -768,7 +813,7 @@ GameObject:
   - component: {fileID: 171201506325420041}
   - component: {fileID: 6126582615059965467}
   - component: {fileID: 3066633770139386850}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -856,7 +901,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8931516112994072600}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -889,7 +934,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8683080478726103812}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point 2/2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -269,6 +269,7 @@ public class MainTableScript : NetworkBehaviour
                     break;
                 case DeliveryResult.Strike:
                     Debug.Log("Delivery Strike");
+                    masterManager.suspicionManager.AddStrike();
                     tableItemScript.containerScript.ClearItems();
                     break;
             }

@@ -11,6 +11,7 @@ public class MasterManager : MonoBehaviour
     [Header("Managers")]
     [SerializeField] internal OrderManager orderManager;
     // [SerializeField] internal PauseManager pauseManager;
+    [SerializeField] internal SuspicionManager suspicionManager;
 
     [Header("Other")]
     [SerializeField] internal TableValidityChecker tableValidityChecker;

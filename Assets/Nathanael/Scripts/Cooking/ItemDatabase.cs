@@ -74,6 +74,7 @@ public class IngridientData
     public IngridientID ingridientID;
     public GameObject Prefab;
     public bool containsContraband;
+    public bool isSuspicious;
     [Header("Placement")]
     public PlacementData placementData;
     public List<ContainerID> canBeStoredIn;

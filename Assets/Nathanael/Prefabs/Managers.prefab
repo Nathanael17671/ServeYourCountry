@@ -121,6 +121,7 @@ GameObject:
   - component: {fileID: 1034974588899013743}
   - component: {fileID: 4740299746509352515}
   - component: {fileID: 3486227378690934691}
+  - component: {fileID: 622146429535266259}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -162,6 +163,7 @@ MonoBehaviour:
   orderDatabaseSO: {fileID: 11400000, guid: 1767d3c16dcc9e440b0d89bc72ac9808, type: 2}
   audioDatabaseSO: {fileID: 11400000, guid: c104e1b0196f8e64ba947ecf73fdef77, type: 2}
   orderManager: {fileID: 867757789132234166}
+  suspicionManager: {fileID: 622146429535266259}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}
 --- !u!114 &8861968917322099589
@@ -287,6 +289,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInGameMenu
   ShowTopMostFoldoutHeaderGroup: 1
   inGameMenu: {fileID: 6415531364441275613}
+--- !u!114 &622146429535266259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f3436732bff2fd44b97ba32c3df5b6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuspicionManager
 --- !u!1 &2186816274731345418
 GameObject:
   m_ObjectHideFlags: 0

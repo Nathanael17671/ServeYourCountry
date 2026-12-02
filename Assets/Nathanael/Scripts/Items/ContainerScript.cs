@@ -245,4 +245,17 @@ public class ContainerScript : NetworkBehaviour
         }
         return false;
     }
+
+    // Checks whether the container holds any suspicious ingredients.
+    // Returns true if the container holds any visibly suspicious ingredients.
+    public bool ContainsSuspiciousItems()
+    {
+        foreach (var item in containedItemList)
+        {
+            IngridientData data = itemManager.itemDatabaseSO.GetIngridient(item.ingridientID);
+            if (data != null && data.isSuspicious)
+                return true;
+        }
+        return false;
+    }
 }

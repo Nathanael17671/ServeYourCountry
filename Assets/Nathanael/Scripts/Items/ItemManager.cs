@@ -195,4 +195,20 @@ public class ItemManager : NetworkBehaviour
             table.tableItemScript.currentTableScript = table;
         }
     }
+
+    // Determines whether this item is visibly suspicious.
+    public bool IsSuspicious()
+    {
+        switch (itemType)
+        {
+            case ItemType.Ingridient:
+                return ingridientScript != null && ingridientScript.ingridientData != null && ingridientScript.ingridientData.isSuspicious;
+
+            case ItemType.Container:
+                return containerScript != null && containerScript.ContainsSuspiciousItems();
+
+            default:
+                return false;
+        } 
+    }
 }
