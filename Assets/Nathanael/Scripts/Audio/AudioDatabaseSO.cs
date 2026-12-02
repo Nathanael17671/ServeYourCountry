@@ -1,15 +1,51 @@
 using UnityEngine;
 
+public enum Sound
+    {
+        None = 0,
+
+        [Header("Player")] // 1-10
+        [InspectorName("Player/PlayerMove")] PlayerMove = 1,
+        [InspectorName("Player/PlayerPickUp")] PickUpItem = 2,
+        [InspectorName("Player/PlayerPutDown")] PutDownItem = 3,
+
+        [Header("Kitchen")] // 11-30
+        [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11,
+        [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12,
+        [InspectorName("Kitchen/OvenActive")] OvenActive = 13,
+        [InspectorName("Kitchen/MixerActive")] MixerActive = 14,
+
+        [Header("Customer")] // 31-50
+        [InspectorName("Customer/CustomerWalk")] CustomerWalk = 31,
+        [InspectorName("Customer/NaziWalk")] NaziWalk = 32,
+        [InspectorName("Customer/TakeOrder")] TakeOrder = 33,
+        [InspectorName("Customer/OrderComplete")] OrderComplete = 34,
+        [InspectorName("Customer/OrderFail")] OrderFail = 35,
+
+        [Header("Music")] // 51-60
+        [InspectorName("Music/MainMenu")] MainMenu = 51,
+        [InspectorName("Music/VictoryMusic")] VictoryMusic = 52,
+        [InspectorName("Music/DefeatMusic")] DefeatMusic = 53,
+
+        [Header("UI/UX")]// 61-80
+        [InspectorName("UI/UX/Victory")] VictorySFX = 61,
+        [InspectorName("UI/UX/Defeat")] DefeatSFX = 62,
+        [InspectorName("UI/UX/Button")] Button = 63,
+    }
+
 [CreateAssetMenu(menuName = "Resturant/AudioDatabaseSO", order = 3)]
 public class AudioDatabaseSO : ScriptableObject
 {
-    public SoundAudioClip[] soundAudioClipArray;
+    public SoundAudioClips[] soundAudioClipArray;
 
     [System.Serializable]
-    public class SoundAudioClip
+    public class SoundAudioClips
     {
-        public SoundManager.Sound sound;
-        public AudioClip audioClip;
+        public Sound sound;
+        public float soundTimeOut;
+        public AudioClip[] audioClip;
     }
+
+    
 }
 

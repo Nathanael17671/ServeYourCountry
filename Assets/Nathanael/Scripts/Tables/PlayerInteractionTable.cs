@@ -4,7 +4,7 @@ public class PlayerInteractionTable : MonoBehaviour
 {
     private MainTableScript mainTableScript;
     public float progressAmount = 0.25f;
-    [SerializeField] private SoundManager.Sound progressSound;
+    [SerializeField] private Sound progressSound;
 
     void Awake()
     {

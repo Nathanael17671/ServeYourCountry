@@ -6,7 +6,7 @@ public class AlwaysActiveTable : NetworkBehaviour
 {
     private MainTableScript mainTableScript;
     private bool isAudioPlaying = false;
-    [SerializeField] private SoundManager.Sound tableActiveSound;
+    [SerializeField] private Sound tableActiveSound;
 
     void Awake()
     {
