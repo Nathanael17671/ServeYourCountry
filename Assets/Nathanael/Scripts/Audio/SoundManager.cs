@@ -4,20 +4,7 @@ using System.Collections.Generic;
 public static class SoundManager
 {
 
-    public enum Sound
-    {
-        None,
-        PlayerMove,
-        PlayerPickUp,
-        PlayerPutDown,
-        DoughKnead,
-        ContrabandAssemble,
-        OvenActive,
-        MixerActive,
-        Customer,
-        OrderComplete,
-        OrderFail
-    }
+    
 
     private static Dictionary<Sound, Dictionary<int, float>> soundTimerDictionary;
     private static Dictionary<Sound, Dictionary<int, AudioSource>> loopingSoundDictionary;
@@ -36,7 +23,7 @@ public static class SoundManager
         }
     }
     
-    private static AudioClip GetAudioClip(Sound sound, AudioDatabaseSO audioDatabase)
+    private static AudioDatabaseSO.SoundAudioClips GetSoundData(Sound sound, AudioDatabaseSO audioDatabase)
     {
         if (audioDatabase == null)
         {
@@ -50,32 +37,38 @@ public static class SoundManager
             return null;
         }
 
-        foreach (AudioDatabaseSO.SoundAudioClip soundAudioClip in audioDatabase.soundAudioClipArray)
+        foreach (AudioDatabaseSO.SoundAudioClips soundAudioClip in audioDatabase.soundAudioClipArray)
         {
             if (soundAudioClip != null && soundAudioClip.sound == sound)
             {
-                if (soundAudioClip.audioClip == null)
-                {
-                    Debug.LogError("Audio clip for sound " + sound + " is not assigned.");
-                    return null;
-                }
-
-                return soundAudioClip.audioClip;
+                return soundAudioClip;
             }
         }
         Debug.LogError("Sound " + sound + " not found!");
         return null;
     }
 
+    private static AudioClip GetAudioClip(AudioDatabaseSO.SoundAudioClips soundData)
+    {
+        if (soundData.audioClip == null || soundData.audioClip.Length == 0)
+        {
+            Debug.LogError("No audio clips are assigned for sound " + soundData.sound + ".");
+            return null;
+        }
+
+        return soundData.audioClip[Random.Range(0, soundData.audioClip.Length)];
+    }
+
     public static void PlaySound(Sound sound, AudioDatabaseSO audioDatabase, GameObject soundOwner = null)
     {
         EnsureInitialized();
-        if (!CanPlaySound(sound, soundOwner))
+        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        if (soundData == null || !CanPlaySound(sound, soundOwner, soundData.soundTimeOut))
         {
             return;
         }
 
-        AudioClip audioClip = GetAudioClip(sound, audioDatabase);
+        AudioClip audioClip = GetAudioClip(soundData);
         if (audioClip == null)
         {
             return;
@@ -86,7 +79,7 @@ public static class SoundManager
         audioSource.PlayOneShot(audioClip);
     }    
 
-    private static bool CanPlaySound(Sound sound, GameObject soundOwner)
+    private static bool CanPlaySound(Sound sound, GameObject soundOwner, float soundTimeOut)
     {
         switch (sound)
         {
@@ -106,9 +99,8 @@ public static class SoundManager
                     soundTimerDictionary[sound] = ownerTimers;
                 }
 
-                float playerMoveTimerMax = 0.05f;
                 if (ownerTimers.TryGetValue(playerId, out float lastTimePlayed)
-                    && lastTimePlayed + playerMoveTimerMax >= Time.time)
+                    && lastTimePlayed + soundTimeOut >= Time.time)
                 {
                     return false;
                 }
@@ -120,7 +112,6 @@ public static class SoundManager
 
     public static void PlayLoopingSound(Sound sound, AudioDatabaseSO audioDatabase, GameObject owner)
     {
-        Debug.Log("Play looping " + sound + " sound");
         EnsureInitialized();
 
         if (owner == null)
@@ -139,15 +130,19 @@ public static class SoundManager
                 {
                     existingAudioSource.Play();
                 }
-                Debug.Log("aaa");
                 return;
             }
 
             ownerSources.Remove(ownerId);
         }
 
-        AudioClip audioClip = GetAudioClip(sound, audioDatabase);
-        Debug.Log("Get audioclip " + audioClip + "!");
+        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        if (soundData == null)
+        {
+            return;
+        }
+
+        AudioClip audioClip = GetAudioClip(soundData);
         if (audioClip == null)
         {
             return;

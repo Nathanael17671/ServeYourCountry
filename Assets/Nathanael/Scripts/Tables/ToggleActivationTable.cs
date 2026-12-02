@@ -8,7 +8,7 @@ public class ToggleActivationTable : NetworkBehaviour
     internal bool tableIsActive = false;
     [SerializeField] private GameObject tableActiveDisplay;
     [SerializeField] private GameObject tableInactiveDisplay;
-    [SerializeField] private SoundManager.Sound tableActiveSound;
+    [SerializeField] private Sound tableActiveSound;
 
     void Awake()
     {

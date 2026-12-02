@@ -18,6 +18,12 @@ public class PlayerMovementScript : NetworkBehaviour
     private Vector3 move;
     private Rigidbody rb;
 
+    private MasterManager masterManager;
+
+    void Awake()
+    {
+        masterManager = FindAnyObjectByType<MasterManager>();
+    }
 
     void Start()
     {
@@ -72,6 +78,10 @@ public class PlayerMovementScript : NetworkBehaviour
         if (move.sqrMagnitude > 0.01f)
         {
             lookDir = move;
+            SoundManager.PlaySound(
+                Sound.PlayerMove,
+                masterManager.audioDatabaseSO,
+                gameObject);
         }
     }
 
