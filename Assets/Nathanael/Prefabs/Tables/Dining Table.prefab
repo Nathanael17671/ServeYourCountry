@@ -1009,6 +1009,7 @@ Transform:
   - {fileID: 3959597662062737186}
   - {fileID: 404889618467797943}
   - {fileID: 263347097559674159}
+  - {fileID: 538691481076193338}
   - {fileID: 7223623977349511407}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1071,8 +1072,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiningTable
   ShowTopMostFoldoutHeaderGroup: 1
+  eatingPoint: {fileID: 538691481076193338}
+  plateMoveSpeed: 2
+  plateMoveDistance: 0.1
+  eatingPlate: {fileID: 0}
   spriteRenderer: {fileID: 3415009453806317754}
   customerOrder: 
+  servicePoint: {fileID: 0}
+--- !u!1 &5930431737726328332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 538691481076193338}
+  m_Layer: 0
+  m_Name: Eating Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &538691481076193338
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5930431737726328332}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.47, y: 0.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7989351433802209282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7406583438778983758
 GameObject:
   m_ObjectHideFlags: 0
