@@ -257,11 +257,10 @@ public class MainTableScript : NetworkBehaviour
                     Debug.Log("Delivery Rejected");
                     break;
                 case DeliveryResult.Accepted:
-                    Debug.Log("Delivery Accepted");
-                    //diningTableScript.OrderFulfilled(tableItemGameobject);
                     if (diningTableScript.OrderFulfilled(tableItemGameobject))
                     {
-                        ClearTableClientRpc();
+                        Debug.Log("Delivery Accepted");
+                        //ClearTableClientRpc(); //Destroys plate. This is now handled in OrderFulfilled
                     }
                     break;
                 case DeliveryResult.Wasted:
@@ -357,5 +356,31 @@ public class MainTableScript : NetworkBehaviour
     {
         tableItemGameobject = null;
         tableItemScript = null;
+    }
+
+    // Removes the item from the game and clears the table inventory.
+    public void RemoveTableItem()
+    {
+        if (!IsServer) return;
+
+        if (!HasItemOnTable()) return;
+
+        // Remove contained ingredients before removing the container.
+        if (tableItemScript.itemType == ItemType.Container)
+        {
+            tableItemScript.containerScript.ClearItems();
+        }
+
+        NetworkObject netObj = tableItemGameobject.GetComponent<NetworkObject>();
+
+        if (netObj != null && netObj.IsSpawned)
+        {
+            netObj.Despawn();
+        }
+
+        tableItemGameobject = null;
+        tableItemScript = null;
+
+        ClearTableClientRpc();
     }
 }

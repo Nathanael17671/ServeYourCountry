@@ -1,11 +1,21 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
+using UnityEngine;
+
 
 public class DiningTable : NetworkBehaviour
 {
+    [Header("Eating Settings")]
+    [SerializeField] private Transform eatingPoint;
+    [SerializeField] private float plateMoveSpeed = 2f;
+    [SerializeField] private float plateMoveDistance = 0.1f;
+
+    [Header("Eating State")]
+    [SerializeField] private ContainerScript eatingPlate;
+    public bool IsEating => eatingPlate != null;
+
     private MainTableScript mainTableScript;
     OrderDatabaseSO orderDatabaseSO;
     private OrderManager orderManager;
@@ -44,14 +54,45 @@ public class DiningTable : NetworkBehaviour
 
         if (Customer == null || fullfilledItem == null) return false;
 
+        bool isCounterCustomer = Customer.Service == CustomerController.ServiceType.Counter;
+
+        ContainerScript container = fullfilledItem.GetComponent<ContainerScript>();
+        if (container == null) return false;
+
         if (!Customer.ServeCustomer()) return false;
 
-        StartCoroutine(FloatToSky(fullfilledItem));
+        if (isCounterCustomer)
+        {
+            //container.ClearItems(); // Clears the items on the plate only
+            mainTableScript.RemoveTableItem(); // Clears all items on the table, including the plate
+        }
+        else
+        {
+            eatingPlate = container;
+            StartCoroutine(MovePlateToCustomer(fullfilledItem));
+        }
+
         ClearOrder();
 
         return true;
     }
 
+    IEnumerator MovePlateToCustomer(GameObject plate)
+    {
+        if (plate == null || eatingPoint == null) yield break;
+
+        while (plate == null && eatingPoint == null && eatingPlate != null && eatingPlate.gameObject == plate && Vector3.Distance(plate.transform.position, eatingPoint.position) > 0.01f)
+        {
+            plate.transform.position = Vector3.MoveTowards(plate.transform.position, eatingPoint.position, plateMoveSpeed * Time.deltaTime);
+            yield return null;
+        }
+
+        if (plate != null && eatingPoint != null) 
+            plate.transform.position = eatingPoint.position;
+        
+    }
+
+    /*
     IEnumerator FloatToSky(GameObject floater)
     {
         Vector3 currentPosition = new Vector3(0, 0.05f, 0);
@@ -68,6 +109,7 @@ public class DiningTable : NetworkBehaviour
             netObj.Despawn();
         }
     }
+    */
 
     public void ClearOrder()
     {
@@ -170,6 +212,13 @@ public class DiningTable : NetworkBehaviour
         if (!IsServer) return;
 
         ClearOrder();
+
+        if (eatingPlate != null)
+        {
+            mainTableScript.RemoveTableItem(); // Clears all items on the table, including the plate
+            //eatingPlate.ClearItems(); // Clears the items on the plate only
+            eatingPlate = null;
+        }
     }
 
     // Returns a list of valid order indexes based on the current customer type.

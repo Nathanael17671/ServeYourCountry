@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class TableValidityChecker : NetworkBehaviour
 {
@@ -20,7 +21,18 @@ public class TableValidityChecker : NetworkBehaviour
                     {
                         return false;
                     }
-                break;
+                    break;
+                case TableType.Delivery:
+                    DiningTable diningTable = currentTableScript.GetComponent<DiningTable>();
+                
+                    if (diningTable == null) return false;
+
+                    if (diningTable.IsEating)
+                    {
+                    Debug.Log("Cannot pick up item from a " + mainTableTypeCheck + "!");
+                    return false;
+                    }
+                    break;
             }
         //Is item on table?
         if (!currentTableScript.HasItemOnTable())
@@ -48,7 +60,16 @@ public class TableValidityChecker : NetworkBehaviour
         {
             if (!currentTableScript.workbenchScript.canPickupPutDown) return 0;
         }
-        
+
+        if (currentTableType == TableType.Delivery)
+        {
+            DiningTable diningTable = currentTableScript.GetComponent<DiningTable>();
+
+            if (diningTable == null) return 0;
+
+            if (diningTable.IsEating) return 0;
+        }
+
         //Table type check
         if (currentTableScript.HasItemOnTable()) //There is something in both the hands and on the table
         {   
