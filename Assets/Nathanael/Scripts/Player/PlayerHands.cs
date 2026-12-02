@@ -10,6 +10,9 @@ public class PlayerHands : NetworkBehaviour
     private Collider currentTableCollider;
     private MainTableScript tableScript;
 
+    public float progressCooldown = 0.25f;
+    private float currentProgressCooldown;
+
     void Awake()
     {
         masterManager = FindAnyObjectByType<MasterManager>();
@@ -49,6 +52,10 @@ public class PlayerHands : NetworkBehaviour
             return;
         }
 
+        // if (mainTableScript.masterManager.pauseManager.isPaused) return;
+        if (currentProgressCooldown > 0)
+            currentProgressCooldown -= Time.deltaTime;
+        
         if (currentTableCollider != null)
         {
             if (Input.GetKeyDown(KeyCode.E))
@@ -270,6 +277,10 @@ public class PlayerHands : NetworkBehaviour
 
     void UseHold()
     {
-        tableScript.InteractHold();
+        if (currentProgressCooldown <= 0)
+        {
+            currentProgressCooldown = progressCooldown;
+            tableScript.InteractHold();
+        }
     }
 }
