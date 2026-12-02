@@ -6,8 +6,8 @@ public enum Sound
 
         [Header("Player")] // 1-10
         [InspectorName("Player/PlayerMove")] PlayerMove = 1,
-        [InspectorName("Player/PlayerPickUp")] PickUpItem = 2,
-        [InspectorName("Player/PlayerPutDown")] PutDownItem = 3,
+        [InspectorName("Player/PickUpItem")] PickUpItem = 2,
+        [InspectorName("Player/PutDownItem")] PutDownItem = 3,
 
         [Header("Kitchen")] // 11-30
         [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11,
