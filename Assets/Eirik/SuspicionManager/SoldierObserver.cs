@@ -23,6 +23,16 @@ public class SoldierObserver : MonoBehaviour
     [SerializeField] private Color normalVisionColor = new Color(1f, 0.85f, 0f, 0.3f);
     [SerializeField] private Color detectedVisionColor = new Color(1f, 0f, 0f, 0.3f);
 
+    [Header("Looking Settings")]
+    [SerializeField] private float maxLookAngle = 60f;
+    [SerializeField] private float lookSpeed = 45f;
+    [SerializeField] private float minLookInterval = 2f;
+    [SerializeField] private float maxLookInterval = 5f;
+
+    [Header("Looking State")]
+    [SerializeField] private float targetLookAngle;
+    [SerializeField] private float lookTimer;
+
     [Header("Detection Settings")]
     [SerializeField] private float detectionConfirmationTime = 1f;
 
@@ -40,11 +50,17 @@ public class SoldierObserver : MonoBehaviour
 
     private Mesh visionMesh;
     private Material visionMaterial;
+    private Quaternion defaultEyeRotation;
 
     private float detectionTimer;
 
     private void Start()
     {
+        if (eyePoint != null)
+        {
+            defaultEyeRotation = eyePoint.localRotation;
+        }
+
         if (visionMeshFilter == null) return;
 
         visionMesh = new Mesh();
@@ -61,26 +77,94 @@ public class SoldierObserver : MonoBehaviour
 
     private void Update()
     {
-        if (customer == null || suspicionManager == null) return;
-
-        if (customer.Type != CustomerController.CustomerType.Nazi) return;
-
         UpdateStrikeCooldown();
+
+        bool canObserve = CanObserve();
+
+        if (visionMeshRenderer != null)
+        {
+            visionMeshRenderer.enabled = canObserve;
+        }
+
+        if (!canObserve)
+        {
+            detectionProgress = 0f;
+            detectionTimer = 0f;
+            hasRegisteredStrike = false;
+            return;
+        }
+
+        UpdateLookDirection();
+        UpdateVisionMesh();
 
         detectionTimer += Time.deltaTime;
 
         if (detectionTimer >= detectionInterval)
         {
             float elapsedTime = detectionTimer;
-
             detectionTimer = 0f;
 
             bool detectedSuspiciousItem = DetectSuspiciousItems();
 
             UpdateDetectionProgress(detectedSuspiciousItem, elapsedTime);
-            UpdateVisionMesh();
+
             UpdateVisionColor();
         }
+    }
+
+    private bool CanObserve()
+    {
+        if (customer == null || eyePoint == null) return false;
+
+        if (customer.Type != CustomerController.CustomerType.Nazi) return false;
+
+        if (customer.CurrentState == CustomerController.CustomerState.WaitingForServicePoint || 
+            customer.CurrentState == CustomerController.CustomerState.Leaving) return false;
+
+        return true;
+    }
+
+    private bool CanLookAround()
+    {
+        if (customer == null) return false;
+
+        if (customer.CurrentState == CustomerController.CustomerState.WaitingInQueue ||
+            customer.CurrentState == CustomerController.CustomerState.WaitingToOrder || 
+            customer.CurrentState == CustomerController.CustomerState.WaitingForFood)
+            return true;
+
+        return false;
+    }
+
+    private void ChooseLookDirection()
+    {
+        targetLookAngle = Random.Range(-maxLookAngle, maxLookAngle);
+        lookTimer = Random.Range(minLookInterval, maxLookInterval);
+    }
+
+    // Controls the soldier's viewing direction.
+    private void UpdateLookDirection()
+    {
+        if (eyePoint == null) return;
+
+        if (CanLookAround())
+        {
+            lookTimer -= Time.deltaTime;
+
+            if (lookTimer <= 0f)
+            {
+                ChooseLookDirection();
+            }
+        }
+        else
+        {
+            targetLookAngle = 0f;
+            lookTimer = 0f;
+        }
+
+        Quaternion targetRotation = defaultEyeRotation * Quaternion.Euler(0f, targetLookAngle, 0f);
+
+        eyePoint.localRotation = Quaternion.RotateTowards(eyePoint.localRotation, targetRotation, lookSpeed * Time.deltaTime);
     }
 
     private void UpdateStrikeCooldown()
@@ -90,15 +174,20 @@ public class SoldierObserver : MonoBehaviour
 
     private void RegisterStrike()
     {
+        if (suspicionManager == null) return;
+
         if (hasRegisteredStrike) return;
 
         if (strikeCooldownTimer > 0f) return;
 
         hasRegisteredStrike = true;
 
-        strikeCooldownTimer = strikeCooldown;
+        bool strikeRegistered = suspicionManager.AddObservationStrike();
 
-        suspicionManager.AddStrike();
+        if (strikeRegistered)
+        {
+            strikeCooldownTimer = strikeCooldown;
+        }
     }
 
     private void UpdateDetectionProgress(bool suspiciousItemVisible, float elapsedTime)
@@ -153,9 +242,10 @@ public class SoldierObserver : MonoBehaviour
 
     private bool IsInFieldOfView(Vector3 targetPosition)
     {
-        Vector3 directionToTarget = targetPosition - eyePoint.position;
+        Vector3 horizontalForward = Vector3.ProjectOnPlane(eyePoint.forward, Vector3.up);
+        Vector3 directionToTarget = Vector3.ProjectOnPlane(targetPosition - eyePoint.position, Vector3.up);
 
-        float angle = Vector3.Angle(eyePoint.forward, directionToTarget);
+        float angle = Vector3.Angle(horizontalForward, directionToTarget);
 
         return angle <= fieldOfView / 2f;
     }
