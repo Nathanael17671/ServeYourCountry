@@ -113,6 +113,10 @@ public class PlayerHands : NetworkBehaviour
                 if (newHandItem != null)
                 {
                     AddItemToHandsOnServer(newHandItem);
+                    SoundManager.PlaySound(
+                        Sound.PickUpItem,
+                        masterManager.audioDatabaseSO,
+                        gameObject);
                 }
             }
         }
@@ -140,6 +144,10 @@ public class PlayerHands : NetworkBehaviour
                 case 1:
                     RemoveItemFromHandsOnServer(heldNetId);
                     serverTable.PutDownOnServer(newItem, 0);
+                    SoundManager.PlaySound(
+                        Sound.PutDownItem,
+                        masterManager.audioDatabaseSO,
+                        gameObject);
                     break;
                 case 2:
                     Debug.LogError("idk man. you should not be able to get this yet");
@@ -147,6 +155,10 @@ public class PlayerHands : NetworkBehaviour
                 case 3:
                     RemoveItemFromHandsOnServer(heldNetId);
                     serverTable.PutDownOnServer(newItem, 1);
+                    SoundManager.PlaySound(
+                        Sound.PutDownItem,
+                        masterManager.audioDatabaseSO,
+                        gameObject);
                     break;
                 case 4:
                     serverTable.PutDownOnServer(newItem, 1);
@@ -154,11 +166,19 @@ public class PlayerHands : NetworkBehaviour
                     if (newItem != null)
                     {
                         AddItemToHandsOnServer(newItem);
+                        SoundManager.PlaySound(
+                            Sound.PickUpItem,
+                            masterManager.audioDatabaseSO,
+                            gameObject);
                     }
                     break;
                 case 5:
                     RemoveItemFromHandsOnServer(heldNetId);
                     serverTable.PutDownOnServer(newItem, 2);
+                    SoundManager.PlaySound(
+                        Sound.PutDownItem,
+                        masterManager.audioDatabaseSO,
+                        gameObject);
                     break;
                 case 6:
                     RemoveItemFromHandsOnServer(heldNetId);
@@ -167,6 +187,10 @@ public class PlayerHands : NetworkBehaviour
                     if (newItem != null)
                     {
                         AddItemToHandsOnServer(newItem);
+                        SoundManager.PlaySound(
+                            Sound.PickUpItem,
+                            masterManager.audioDatabaseSO,
+                            gameObject);
                     }
                     break;
             }

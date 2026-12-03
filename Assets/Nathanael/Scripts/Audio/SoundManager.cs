@@ -4,8 +4,6 @@ using System.Collections.Generic;
 public static class SoundManager
 {
 
-    
-
     private static Dictionary<Sound, Dictionary<int, float>> soundTimerDictionary;
     private static Dictionary<Sound, Dictionary<int, AudioSource>> loopingSoundDictionary;
 
@@ -44,7 +42,7 @@ public static class SoundManager
                 return soundAudioClip;
             }
         }
-        Debug.LogError("Sound " + sound + " not found!");
+        //Debug.LogWarning("Sound " + sound + " not found!");
         return null;
     }
 
@@ -58,26 +56,6 @@ public static class SoundManager
 
         return soundData.audioClip[Random.Range(0, soundData.audioClip.Length)];
     }
-
-    public static void PlaySound(Sound sound, AudioDatabaseSO audioDatabase, GameObject soundOwner = null)
-    {
-        EnsureInitialized();
-        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
-        if (soundData == null || !CanPlaySound(sound, soundOwner, soundData.soundTimeOut))
-        {
-            return;
-        }
-
-        AudioClip audioClip = GetAudioClip(soundData);
-        if (audioClip == null)
-        {
-            return;
-        }
-
-        GameObject soundGameObject = new GameObject("Sound");
-        AudioSource audioSource = soundGameObject.AddComponent<AudioSource>();
-        audioSource.PlayOneShot(audioClip);
-    }    
 
     private static bool CanPlaySound(Sound sound, GameObject soundOwner, float soundTimeOut)
     {
@@ -109,6 +87,27 @@ public static class SoundManager
                 return true;
         }
     }
+
+    public static void PlaySound(Sound sound, AudioDatabaseSO audioDatabase, GameObject soundOwner = null)
+    {
+        EnsureInitialized();
+        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        if (soundData == null || !CanPlaySound(sound, soundOwner, soundData.soundTimeOut))
+        {
+            return;
+        }
+
+        AudioClip audioClip = GetAudioClip(soundData);
+        if (audioClip == null)
+        {
+            return;
+        }
+
+        GameObject soundGameObject = new GameObject("Sound");
+        AudioSource audioSource = soundGameObject.AddComponent<AudioSource>();
+        audioSource.volume = Mathf.Clamp01(soundData.volume / 100f);
+        audioSource.PlayOneShot(audioClip);
+    }    
 
     public static void PlayLoopingSound(Sound sound, AudioDatabaseSO audioDatabase, GameObject owner)
     {
@@ -152,6 +151,7 @@ public static class SoundManager
         AudioSource audioSource = soundGameObject.AddComponent<AudioSource>();
         audioSource.clip = audioClip;
         audioSource.loop = true;
+        audioSource.volume = Mathf.Clamp01(soundData.volume / 100f);
         if (ownerSources == null)
         {
             ownerSources = new Dictionary<int, AudioSource>();
@@ -188,6 +188,33 @@ public static class SoundManager
         {
             audioSource.Stop();
             Object.Destroy(audioSource.gameObject);
+        }
+    }
+
+    public static void SetSoundVolume(Sound sound, AudioDatabaseSO audioDatabase, float volume)
+    {
+        EnsureInitialized();
+
+        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        if (soundData == null)
+        {
+            return;
+        }
+
+        soundData.volume = Mathf.RoundToInt(Mathf.Clamp(volume, 0f, 100f));
+        float normalizedVolume = soundData.volume / 100f;
+
+        if (!loopingSoundDictionary.TryGetValue(sound, out Dictionary<int, AudioSource> ownerSources))
+        {
+            return;
+        }
+
+        foreach (AudioSource audioSource in ownerSources.Values)
+        {
+            if (audioSource != null)
+            {
+                audioSource.volume = normalizedVolume;
+            }
         }
     }
 }

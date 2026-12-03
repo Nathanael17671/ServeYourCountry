@@ -14,6 +14,8 @@ public enum Sound
         [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12,
         [InspectorName("Kitchen/OvenActive")] OvenActive = 13,
         [InspectorName("Kitchen/MixerActive")] MixerActive = 14,
+        [InspectorName("Kitchen/IngridientChange")] IngridientChange = 15,
+        [InspectorName("Kitchen/Trash")] Trash = 16,
 
         [Header("Customer")] // 31-50
         [InspectorName("Customer/CustomerWalk")] CustomerWalk = 31,
@@ -24,13 +26,14 @@ public enum Sound
 
         [Header("Music")] // 51-60
         [InspectorName("Music/MainMenu")] MainMenu = 51,
-        [InspectorName("Music/VictoryMusic")] VictoryMusic = 52,
-        [InspectorName("Music/DefeatMusic")] DefeatMusic = 53,
+        [InspectorName("Music/Gameplay")] Gameplay = 52,
+        [InspectorName("Music/VictoryMusic")] VictoryMusic = 53,
+        [InspectorName("Music/DefeatMusic")] DefeatMusic = 54,
 
         [Header("UI/UX")]// 61-80
-        [InspectorName("UI/UX/Victory")] VictorySFX = 61,
-        [InspectorName("UI/UX/Defeat")] DefeatSFX = 62,
-        [InspectorName("UI/UX/Button")] Button = 63,
+        [InspectorName("UI UX/Victory")] VictorySFX = 61,
+        [InspectorName("UI UX/Defeat")] DefeatSFX = 62,
+        [InspectorName("UI UX/Button")] Button = 63,
     }
 
 [CreateAssetMenu(menuName = "Resturant/AudioDatabaseSO", order = 3)]
@@ -41,7 +44,9 @@ public class AudioDatabaseSO : ScriptableObject
     [System.Serializable]
     public class SoundAudioClips
     {
+        public string Name;
         public Sound sound;
+        [Range(0, 100)] public int volume = 100;
         public float soundTimeOut;
         public AudioClip[] audioClip;
     }

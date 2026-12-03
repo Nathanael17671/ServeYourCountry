@@ -96,6 +96,10 @@ public class ItemManager : NetworkBehaviour
         GameObject resultGameObject = Instantiate(newIngridient.Prefab, currentTableScript.itemHoldPoint.transform.position, Quaternion.identity);
         NetworkObject resultNetObj = resultGameObject.GetComponent<NetworkObject>();
         resultNetObj.Spawn();
+        SoundManager.PlaySound(
+            Sound.IngridientChange,
+            masterManager.audioDatabaseSO,
+            gameObject);
 
         switch (itemType)
         {

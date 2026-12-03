@@ -546,7 +546,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractionTable
   progressAmount: 0.25
-  progressSound: 4
+  progressSound: 11
 --- !u!1 &7406583438778983758
 GameObject:
   m_ObjectHideFlags: 0

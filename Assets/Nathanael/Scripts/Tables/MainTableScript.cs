@@ -224,6 +224,10 @@ public class MainTableScript : NetworkBehaviour
         //Destroy item if bin
         if (tableType == TableType.Trash)
         {
+            SoundManager.PlaySound(
+                Sound.Trash,
+                masterManager.audioDatabaseSO,
+                gameObject);
             tableItemGameobject.GetComponent<NetworkObject>().Despawn();
             ClearTableClientRpc();
             return;

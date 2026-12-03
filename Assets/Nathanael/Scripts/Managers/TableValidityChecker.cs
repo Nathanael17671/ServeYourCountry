@@ -144,6 +144,13 @@ public class TableValidityChecker : NetworkBehaviour
                 case TableType.Trash:
                     if (handItemScript.itemType == ItemType.Container)
                     {
+                        if (!handItemScript.containerScript.IsEmpty())
+                        {
+                            SoundManager.PlaySound(
+                                Sound.Trash,
+                                masterManager.audioDatabaseSO,
+                                gameObject);
+                        }
                         handItemScript.containerScript.ClearItems();
                         return 0;
                     }
