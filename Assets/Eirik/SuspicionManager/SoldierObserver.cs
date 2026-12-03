@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class SoldierObserver : MonoBehaviour
 {
@@ -18,7 +19,27 @@ public class SoldierObserver : MonoBehaviour
     [SerializeField] private MeshFilter visionMeshFilter;
     [SerializeField] private int visionSegments = 50;
 
+    [SerializeField] private MeshRenderer visionMeshRenderer;
+    [SerializeField] private Color normalVisionColor = new Color(1f, 0.85f, 0f, 0.3f);
+    [SerializeField] private Color detectedVisionColor = new Color(1f, 0f, 0f, 0.3f);
+
+    [Header("Detection Settings")]
+    [SerializeField] private float detectionConfirmationTime = 1f;
+
+    [Header("Detection State")]
+    [SerializeField] private float detectionProgress = 0f;
+
+    [Header("Strike Settings")]
+    [SerializeField] private float strikeCooldown = 5f;
+
+    [Header("Strike State")]
+    [SerializeField] private float strikeCooldownTimer = 0f;
+    [SerializeField] private bool hasRegisteredStrike = false;
+
+    public float DetectionProgressNormalized => detectionConfirmationTime > 0f ? Mathf.Clamp01(detectionProgress / detectionConfirmationTime) : 0f;
+
     private Mesh visionMesh;
+    private Material visionMaterial;
 
     private float detectionTimer;
 
@@ -31,6 +52,11 @@ public class SoldierObserver : MonoBehaviour
         visionMesh.MarkDynamic();
 
         visionMeshFilter.mesh = visionMesh;
+
+        if (visionMeshRenderer != null)
+        {
+            visionMaterial = visionMeshRenderer.material;
+        }
     }
 
     private void Update()
@@ -39,25 +65,67 @@ public class SoldierObserver : MonoBehaviour
 
         if (customer.Type != CustomerController.CustomerType.Nazi) return;
 
+        UpdateStrikeCooldown();
+
         detectionTimer += Time.deltaTime;
 
         if (detectionTimer >= detectionInterval)
         {
+            float elapsedTime = detectionTimer;
+
             detectionTimer = 0f;
 
-            DetectSuspiciousItems();
+            bool detectedSuspiciousItem = DetectSuspiciousItems();
 
+            UpdateDetectionProgress(detectedSuspiciousItem, elapsedTime);
             UpdateVisionMesh();
+            UpdateVisionColor();
         }
     }
 
-    private void DetectSuspiciousItems()
+    private void UpdateStrikeCooldown()
     {
-        if (customer == null || eyePoint == null) return;
+        strikeCooldownTimer = Mathf.Max(0f, strikeCooldownTimer - Time.deltaTime);
+    }
+
+    private void RegisterStrike()
+    {
+        if (hasRegisteredStrike) return;
+
+        if (strikeCooldownTimer > 0f) return;
+
+        hasRegisteredStrike = true;
+
+        strikeCooldownTimer = strikeCooldown;
+
+        suspicionManager.AddStrike();
+    }
+
+    private void UpdateDetectionProgress(bool suspiciousItemVisible, float elapsedTime)
+    {
+        if (!suspiciousItemVisible)
+        {
+            hasRegisteredStrike = false;
+            detectionProgress = 0f;
+            return;
+        }
+
+        if (hasRegisteredStrike || strikeCooldownTimer > 0f) return;
+
+        detectionProgress += elapsedTime;
+        detectionProgress = Mathf.Min(detectionProgress, detectionConfirmationTime);
+
+        if (detectionProgress >= detectionConfirmationTime)
+        {
+            RegisterStrike();
+        }
+    }
+
+    private bool DetectSuspiciousItems()
+    {
+        if (customer == null || eyePoint == null) return false;
 
         Collider[] nearbyItems = Physics.OverlapSphere(eyePoint.position, observationRange, itemLayer, QueryTriggerInteraction.Collide);
-        
-        Debug.Log($"Nearby colliders: {nearbyItems.Length}");
 
         foreach (Collider item in nearbyItems)
         {
@@ -65,13 +133,9 @@ public class SoldierObserver : MonoBehaviour
 
             if (itemManager == null) continue;
 
-            //Debug.Log($"Found item: {itemManager.gameObject.name}");
-
             if (!itemManager.IsSuspicious()) continue;
 
             Vector3 targetPosition = item.bounds.center;
-
-            //Debug.Log($"Item is suspicious: {itemManager.gameObject.name}");
 
             if (!IsInFieldOfView(targetPosition)) continue;
 
@@ -81,14 +145,18 @@ public class SoldierObserver : MonoBehaviour
                 
             if (!hasLineOfSight) continue;
 
-            //Debug.Log($"Suspicious item visible: {itemManager.gameObject.name}");
+            return true;
         }
+
+        return false;
     }
 
     private bool IsInFieldOfView(Vector3 targetPosition)
     {
         Vector3 directionToTarget = targetPosition - eyePoint.position;
+
         float angle = Vector3.Angle(eyePoint.forward, directionToTarget);
+
         return angle <= fieldOfView / 2f;
     }
 
@@ -100,6 +168,16 @@ public class SoldierObserver : MonoBehaviour
 
         return !Physics.Raycast(eyePoint.position, directionToTarget.normalized, distance, obstacleLayer, QueryTriggerInteraction.Ignore);
             
+    }
+
+    // Changes the vision cone colour based on detection progress.
+    private void UpdateVisionColor()
+    {
+        if (visionMaterial == null) return;
+
+        Color currentColor = Color.Lerp(normalVisionColor, detectedVisionColor, DetectionProgressNormalized);
+
+        visionMaterial.color = currentColor;
     }
 
     // Generates a visible representation of the soldier's vision.
@@ -116,27 +194,19 @@ public class SoldierObserver : MonoBehaviour
 
         vertices[0] = Vector3.zero;
 
-        Vector3 forward = Vector3.ProjectOnPlane(
-            eyePoint.forward, Vector3.up).normalized;
-
+        Vector3 forward = Vector3.ProjectOnPlane(eyePoint.forward, Vector3.up).normalized;
+           
         for (int i = 0; i <= segments; i++)
         {
-            float angle = -fieldOfView / 2f +
-                          fieldOfView / segments * i;
-
-            Vector3 direction =
-                Quaternion.AngleAxis(angle, Vector3.up) * forward;
-
+            float angle = -fieldOfView / 2f + fieldOfView / segments * i;
+                          
+            Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * forward;
+                
             float distance = observationRange;
 
             // Shorten the cone if an obstacle blocks vision.
-            if (Physics.Raycast(
-                eyePoint.position,
-                direction,
-                out RaycastHit hit,
-                observationRange,
-                obstacleLayer,
-                QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(eyePoint.position, direction, out RaycastHit hit, observationRange, obstacleLayer, QueryTriggerInteraction.Ignore))
+            
             {
                 distance = hit.distance;
             }
@@ -146,9 +216,8 @@ public class SoldierObserver : MonoBehaviour
             // Project the vertex onto the floor.
             endPoint.y = meshTransform.position.y;
 
-            vertices[i + 1] =
-                meshTransform.InverseTransformPoint(endPoint);
-
+            vertices[i + 1] = meshTransform.InverseTransformPoint(endPoint);
+                
             if (i < segments)
             {
                 triangles[i * 3] = 0;
@@ -168,6 +237,9 @@ public class SoldierObserver : MonoBehaviour
     {
         if (visionMesh != null)
             Destroy(visionMesh);
+
+        if (visionMaterial != null)
+            Destroy(visionMaterial);
     }
 
     private void OnDrawGizmos()

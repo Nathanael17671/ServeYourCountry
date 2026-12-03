@@ -7740,9 +7740,25 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: fieldOfView
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: observationRange
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: suspicionManager
       value: 
       objectReference: {fileID: 246064232}
+    - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: detectionInterval
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: detectionConfirmationTime
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2773532805465082380, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -7757,7 +7773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4510114254124043163, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.95
       objectReference: {fileID: 0}
     - target: {fileID: 4695093795392826086, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: mainCamera

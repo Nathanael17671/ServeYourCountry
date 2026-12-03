@@ -169,6 +169,14 @@ MonoBehaviour:
     m_Bits: 64
   visionMeshFilter: {fileID: 5497956551753188696}
   visionSegments: 50
+  visionMeshRenderer: {fileID: 3131267834227784841}
+  normalVisionColor: {r: 1, g: 0.85, b: 0, a: 0.3}
+  detectedVisionColor: {r: 1, g: 0, b: 0, a: 0.3}
+  detectionConfirmationTime: 1
+  detectionProgress: 0
+  strikeCooldown: 5
+  strikeCooldownTimer: 0
+  hasRegisteredStrike: 0
 --- !u!114 &7835630723127525707
 MonoBehaviour:
   m_ObjectHideFlags: 0
