@@ -13,7 +13,51 @@ MonoBehaviour:
   m_Name: _Audio Database SO
   m_EditorClassIdentifier: Assembly-CSharp::AudioDatabaseSO
   soundAudioClipArray:
-  - sound: 1
+  - Name: Move
+    sound: 1
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 2
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 3
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 11
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 13
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 14
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 15
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 16
+    volume: 100
     soundTimeOut: 0.25
     audioClip:
     - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}

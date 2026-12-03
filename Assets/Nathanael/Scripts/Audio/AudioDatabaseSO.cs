@@ -39,18 +39,16 @@ public enum Sound
 [CreateAssetMenu(menuName = "Resturant/AudioDatabaseSO", order = 3)]
 public class AudioDatabaseSO : ScriptableObject
 {
-    public SoundAudioClips[] soundAudioClipArray;
+    public SoundAudioClip[] soundAudioClipArray;
+}
 
-    [System.Serializable]
-    public class SoundAudioClips
-    {
-        public string Name;
-        public Sound sound;
-        [Range(0, 100)] public int volume = 100;
-        public float soundTimeOut;
-        public AudioClip[] audioClip;
-    }
-
-    
+[System.Serializable]
+public class SoundAudioClip
+{
+    public string Name;
+    public Sound sound;
+    [Range(0, 100)] public int volume = 100;
+    public float soundTimeOut;
+    public AudioClip[] audioClip;
 }
 

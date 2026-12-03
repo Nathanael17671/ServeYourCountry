@@ -21,7 +21,7 @@ public static class SoundManager
         }
     }
     
-    private static AudioDatabaseSO.SoundAudioClips GetSoundData(Sound sound, AudioDatabaseSO audioDatabase)
+    private static SoundAudioClip GetSoundData(Sound sound, AudioDatabaseSO audioDatabase)
     {
         if (audioDatabase == null)
         {
@@ -35,7 +35,7 @@ public static class SoundManager
             return null;
         }
 
-        foreach (AudioDatabaseSO.SoundAudioClips soundAudioClip in audioDatabase.soundAudioClipArray)
+        foreach (SoundAudioClip soundAudioClip in audioDatabase.soundAudioClipArray)
         {
             if (soundAudioClip != null && soundAudioClip.sound == sound)
             {
@@ -46,7 +46,7 @@ public static class SoundManager
         return null;
     }
 
-    private static AudioClip GetAudioClip(AudioDatabaseSO.SoundAudioClips soundData)
+    private static AudioClip GetAudioClip(SoundAudioClip soundData)
     {
         if (soundData.audioClip == null || soundData.audioClip.Length == 0)
         {
@@ -91,7 +91,7 @@ public static class SoundManager
     public static void PlaySound(Sound sound, AudioDatabaseSO audioDatabase, GameObject soundOwner = null)
     {
         EnsureInitialized();
-        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        SoundAudioClip soundData = GetSoundData(sound, audioDatabase);
         if (soundData == null || !CanPlaySound(sound, soundOwner, soundData.soundTimeOut))
         {
             return;
@@ -135,7 +135,7 @@ public static class SoundManager
             ownerSources.Remove(ownerId);
         }
 
-        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        SoundAudioClip soundData = GetSoundData(sound, audioDatabase);
         if (soundData == null)
         {
             return;
@@ -195,7 +195,7 @@ public static class SoundManager
     {
         EnsureInitialized();
 
-        AudioDatabaseSO.SoundAudioClips soundData = GetSoundData(sound, audioDatabase);
+        SoundAudioClip soundData = GetSoundData(sound, audioDatabase);
         if (soundData == null)
         {
             return;
