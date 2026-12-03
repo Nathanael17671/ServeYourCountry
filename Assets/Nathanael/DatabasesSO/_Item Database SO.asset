@@ -46,6 +46,7 @@ MonoBehaviour:
     ingridientID: 1
     Prefab: {fileID: 3414891189287419699, guid: 40b4c3e00e1555d469fdbbb23a4a9197, type: 3}
     containsContraband: 1
+    isSuspicious: 1
     placementData:
       normalTable: 1
       binTable: 1
@@ -60,6 +61,7 @@ MonoBehaviour:
     ingridientID: 2
     Prefab: {fileID: 3414891189287419699, guid: 3cf40fe20ea077b4ba5bafaa2d9bbb5b, type: 3}
     containsContraband: 1
+    isSuspicious: 1
     placementData:
       normalTable: 1
       binTable: 1
@@ -74,6 +76,7 @@ MonoBehaviour:
     ingridientID: 3
     Prefab: {fileID: 3414891189287419699, guid: 38859af8502f15a4fb75256617d5ad6e, type: 3}
     containsContraband: 1
+    isSuspicious: 1
     placementData:
       normalTable: 1
       binTable: 1
@@ -88,6 +91,7 @@ MonoBehaviour:
     ingridientID: 6
     Prefab: {fileID: 3414891189287419699, guid: 7820c0725579a5a48b0570dd55275519, type: 3}
     containsContraband: 1
+    isSuspicious: 1
     placementData:
       normalTable: 1
       binTable: 1
@@ -102,6 +106,7 @@ MonoBehaviour:
     ingridientID: 4
     Prefab: {fileID: 3414891189287419699, guid: 1712880a3729af545a8cce008c358883, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -116,6 +121,7 @@ MonoBehaviour:
     ingridientID: 5
     Prefab: {fileID: 3414891189287419699, guid: ee5cca2987421fd479891c067b0d303c, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -130,6 +136,7 @@ MonoBehaviour:
     ingridientID: 11
     Prefab: {fileID: 3414891189287419699, guid: fb902af18f7c2b54cb3a3243e5779486, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -144,6 +151,7 @@ MonoBehaviour:
     ingridientID: 7
     Prefab: {fileID: 3414891189287419699, guid: 6cda9e287630add4d8ac4c3f460a34df, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -158,6 +166,7 @@ MonoBehaviour:
     ingridientID: 8
     Prefab: {fileID: 3414891189287419699, guid: ba4ad3359617f2b4889e42f2ad362de8, type: 3}
     containsContraband: 1
+    isSuspicious: 1
     placementData:
       normalTable: 1
       binTable: 1
@@ -172,6 +181,7 @@ MonoBehaviour:
     ingridientID: 9
     Prefab: {fileID: 3414891189287419699, guid: 664392d57cab5a34bb0b06d936766012, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -186,6 +196,7 @@ MonoBehaviour:
     ingridientID: 10
     Prefab: {fileID: 3414891189287419699, guid: 515486c27a8af3e479b9973c1616e97d, type: 3}
     containsContraband: 1
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
@@ -200,6 +211,7 @@ MonoBehaviour:
     ingridientID: 12
     Prefab: {fileID: 3414891189287419699, guid: 8cf3b3717e8d9eb429bc07b580682343, type: 3}
     containsContraband: 0
+    isSuspicious: 0
     placementData:
       normalTable: 1
       binTable: 1
