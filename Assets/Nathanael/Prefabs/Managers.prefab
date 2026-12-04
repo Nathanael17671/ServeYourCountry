@@ -319,6 +319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 783424647401dcb48a7c888dea4dc5cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServicePointManager
+  ShowTopMostFoldoutHeaderGroup: 1
   servicePoints: []
 --- !u!114 &5309896780579202387
 MonoBehaviour:

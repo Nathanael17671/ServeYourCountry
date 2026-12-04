@@ -1,0 +1,78 @@
+using System.Collections.Generic;
+using UnityEditor.Rendering;
+using UnityEngine;
+
+public class PlaytestWaveManager : MonoBehaviour
+{
+    [Header("Customer References")]
+    [SerializeField] private List<CustomerController> waitingCustomers = new();
+
+    [Header("Wave Settings")]
+    [SerializeField] private bool waveEnabled = true;
+    [SerializeField] private int maxActiveCustomers = 5;
+    [SerializeField] private float spawnInterval = 5f;
+    [SerializeField] private float preparationTime = 20f;
+
+    [Header("Wave State")]
+    [SerializeField] private List<CustomerController> activeCustomers = new();
+    [SerializeField] private float spawnTimer;
+
+    public int CurrentActiveCustomers => activeCustomers.Count;
+    public int RemainingCustomers => waitingCustomers.Count;
+
+    private void Start()
+    {
+        spawnTimer = preparationTime;
+    }
+
+    private void Update()
+    {
+        RemoveFinishedCustomers();
+
+        if (!CanReleaseCustomer()) return;
+
+        spawnTimer -= Time.deltaTime;
+        if (spawnTimer <= 0f)
+        {
+            ReleaseCustomer();
+            spawnTimer = spawnInterval;
+        }
+    }
+
+    private bool CanReleaseCustomer()
+    {
+        if (!waveEnabled) return false;
+        
+        if (waitingCustomers.Count <= 0) return false;
+
+        if (activeCustomers.Count >= maxActiveCustomers) return false;
+
+        return true;
+    }
+
+    private CustomerController GetNextCustomer()
+    {
+        if (waitingCustomers.Count == 0) return null;
+
+        CustomerController customer = waitingCustomers[0];
+
+        waitingCustomers.RemoveAt(0);
+
+        return customer;
+    }
+
+    private void ReleaseCustomer()
+    {
+        if (!CanReleaseCustomer()) return;
+
+        CustomerController customer = GetNextCustomer();
+
+        if (customer == null) return;
+
+        activeCustomers.Add(customer);
+
+        // Activate customer behaviour here.
+
+        Debug.Log($"Customer released: {customer.name}");
+    }
+}

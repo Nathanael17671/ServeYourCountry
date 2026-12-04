@@ -4553,6 +4553,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3698469433
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -4635,7 +4651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -6817,6 +6833,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3135613494
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -8004,6 +8040,10 @@ PrefabInstance:
     - target: {fileID: 3166628176193308790, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_Name
       value: NaziNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166628176193308790, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3918487061390457974, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12172,6 +12212,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2141171113
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -12274,6 +12334,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2228550672
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -13270,6 +13350,14 @@ PrefabInstance:
       propertyPath: waitingCustomers.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7038192001233122093, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7038192001233122093, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: spawnPoint
+      value: 
+      objectReference: {fileID: 1065825518}
     - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
@@ -13472,6 +13560,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3037212651
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -14120,6 +14228,10 @@ PrefabInstance:
     - target: {fileID: 3166628176193308790, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_Name
       value: NaziNPC (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166628176193308790, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3918487061390457974, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -16242,6 +16354,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3691001135
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -22338,6 +22470,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1612038283
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: mainCamera
       value: 
@@ -22420,7 +22568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -24691,6 +24839,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3460639010
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_InScenePlacedDisabledByDefault
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7051077294908779802, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2609922179
+      objectReference: {fileID: 0}
     - target: {fileID: -180826693161136445, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: canvas
       value: 
