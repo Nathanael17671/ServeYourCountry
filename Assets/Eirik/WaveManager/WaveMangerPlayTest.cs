@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor.Rendering;
+using Unity.Netcode;
 using UnityEngine;
 
 public class PlaytestWaveManager : MonoBehaviour
@@ -27,7 +27,11 @@ public class PlaytestWaveManager : MonoBehaviour
 
     private void Update()
     {
-        // RemoveFinishedCustomers();
+        if (NetworkManager.Singleton == null) return;
+
+        if (!NetworkManager.Singleton.IsServer) return;
+
+        RemoveFinishedCustomers();
 
         if (!CanReleaseCustomer()) return;
 
@@ -48,6 +52,11 @@ public class PlaytestWaveManager : MonoBehaviour
         if (activeCustomers.Count >= maxActiveCustomers) return false;
 
         return true;
+    }
+
+    private void RemoveFinishedCustomers()
+    {
+        activeCustomers.RemoveAll(customer => customer == null);
     }
 
     private CustomerController GetNextCustomer()
