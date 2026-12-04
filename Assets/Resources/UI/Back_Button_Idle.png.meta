@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ede48ce1efaf5d8428ab175a46d3b63b
+guid: baaed0c6e3fd6ff41bb09deb33635213
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7540151402844130912
-    second: wa010_QuitButton_Idle_v1_0
+      213: 7089848822935358040
+    second: Back_Button_Idle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wa010_QuitButton_Idle_v1_0
+      name: Back_Button_Idle_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 476
-        height: 232
+        width: 506
+        height: 189
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0a1ffc0af300c5790800000000000000
-      internalID: -7540151402844130912
+      spriteID: 85a884ad0f3346260800000000000000
+      internalID: 7089848822935358040
       vertices: []
       indices: 
       edges: []

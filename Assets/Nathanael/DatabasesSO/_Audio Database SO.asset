@@ -38,6 +38,12 @@ MonoBehaviour:
     audioClip:
     - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
   - Name: Move
+    sound: 12
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
     sound: 13
     volume: 100
     soundTimeOut: 0.25
