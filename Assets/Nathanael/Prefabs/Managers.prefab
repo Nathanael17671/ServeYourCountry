@@ -122,6 +122,8 @@ GameObject:
   - component: {fileID: 4740299746509352515}
   - component: {fileID: 3486227378690934691}
   - component: {fileID: 622146429535266259}
+  - component: {fileID: 5302517195216450476}
+  - component: {fileID: 5309896780579202387}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -302,7 +304,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuspicionManager
   maxStrikes: 3
+  globalStrikeCooldown: 5
+  globalStrikeCooldownTimer: 0
   currentStrikes: 0
+--- !u!114 &5302517195216450476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783424647401dcb48a7c888dea4dc5cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServicePointManager
+  servicePoints: []
+--- !u!114 &5309896780579202387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be06011411a7fe443ba7de283ffe4082, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CounterQueueManager
+  queuePoints: []
+  servicePointManager: {fileID: 5302517195216450476}
+  waitingCustomers: []
 --- !u!1 &2186816274731345418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1125,7 +1157,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 30
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1436,7 +1468,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 30
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1523,7 +1555,7 @@ Transform:
   m_GameObject: {fileID: 8629124777286282585}
   serializedVersion: 2
   m_LocalRotation: {x: 0.53729916, y: 0.0008459419, z: -0.0006963737, w: 0.84339106}
-  m_LocalPosition: {x: -0.44583, y: 28.92, z: -13.16}
+  m_LocalPosition: {x: -0.44583, y: 12.58, z: -6.3795204}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
