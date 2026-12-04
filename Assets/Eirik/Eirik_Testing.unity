@@ -4705,21 +4705,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -4996,6 +5004,71 @@ MonoBehaviour:
   - {fileID: 222358731}
   inactiveTransparentColor: {r: 0.5, g: 0.5, b: 0.5, a: 0}
   activeColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!1001 &358730510
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1288671625}
+    m_Modifications:
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -95.144
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -23.746
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2925191817140552835, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223311881833500295, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Name
+      value: Wall2x1.5 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223311881833500295, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
 --- !u!1001 &360345030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7277,21 +7350,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -7354,6 +7435,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8706144601610171245, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
   m_PrefabInstance: {fileID: 1018149366}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &506722913 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+  m_PrefabInstance: {fileID: 358730510}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &511121160
 PrefabInstance:
@@ -7420,6 +7506,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: 588364196310445926, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1709080606775377162, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.45
@@ -7474,7 +7564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: observationRange
-      value: 13
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: suspicionManager
@@ -7537,6 +7627,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: serviceType
       value: 0
       objectReference: {fileID: 0}
@@ -7546,11 +7640,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -7664,17 +7758,25 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -8698,6 +8800,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: 588364196310445926, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1709080606775377162, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.61
@@ -8752,7 +8858,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: observationRange
-      value: 13
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: suspicionManager
@@ -8815,6 +8921,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: serviceType
       value: 0
       objectReference: {fileID: 0}
@@ -8824,11 +8934,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -9336,7 +9446,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 515794801}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -10263,17 +10373,25 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -12804,10 +12922,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
+    - target: {fileID: 4021024765128290781, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
       value: 0
@@ -12818,11 +12944,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -12878,7 +13004,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_Name
-      value: ResistanceNPC
+      value: ResistanceNPC_04
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
@@ -13028,7 +13154,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 521941967}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -13624,10 +13750,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
+    - target: {fileID: 4021024765128290781, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
       value: 0
@@ -13638,11 +13772,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -13698,7 +13832,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_Name
-      value: ResistanceNPC
+      value: ResistanceNPC_03
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
@@ -13738,17 +13872,25 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -14672,43 +14814,43 @@ PrefabInstance:
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[2]'
       value: 
-      objectReference: {fileID: 1983016528}
+      objectReference: {fileID: 1427864340}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[3]'
       value: 
-      objectReference: {fileID: 896222296}
+      objectReference: {fileID: 1670421830}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[4]'
       value: 
-      objectReference: {fileID: 1670421830}
+      objectReference: {fileID: 1920227112}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[5]'
       value: 
-      objectReference: {fileID: 1920227112}
+      objectReference: {fileID: 2013009059}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[6]'
       value: 
-      objectReference: {fileID: 2048999096}
+      objectReference: {fileID: 1274643651}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[7]'
       value: 
-      objectReference: {fileID: 2122724923}
+      objectReference: {fileID: 2048999096}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[8]'
       value: 
-      objectReference: {fileID: 2067766923}
+      objectReference: {fileID: 1983016528}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[9]'
       value: 
-      objectReference: {fileID: 1695160403}
+      objectReference: {fileID: 2122724923}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[10]'
       value: 
-      objectReference: {fileID: 1427864340}
+      objectReference: {fileID: 2067766923}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[11]'
       value: 
-      objectReference: {fileID: 1274643651}
+      objectReference: {fileID: 1696150776}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[12]'
       value: 
@@ -14716,23 +14858,23 @@ PrefabInstance:
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[13]'
       value: 
-      objectReference: {fileID: 2074861900}
+      objectReference: {fileID: 614149832}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[14]'
       value: 
-      objectReference: {fileID: 1184133615}
+      objectReference: {fileID: 2074861900}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[15]'
       value: 
-      objectReference: {fileID: 2013009059}
+      objectReference: {fileID: 1695160403}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[16]'
       value: 
-      objectReference: {fileID: 614149832}
+      objectReference: {fileID: 1184133615}
     - target: {fileID: 2504784526467005451, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'waitingCustomers.Array.data[17]'
       value: 
-      objectReference: {fileID: 1696150776}
+      objectReference: {fileID: 896222296}
     - target: {fileID: 3486227378690934691, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: inGameMenu
       value: 
@@ -15027,10 +15169,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
+    - target: {fileID: 4021024765128290781, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
       value: 0
@@ -15041,11 +15191,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -15101,7 +15251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_Name
-      value: ResistanceNPC
+      value: ResistanceNPC_05
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
@@ -17212,7 +17362,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1018149366}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -17881,17 +18031,25 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -18579,10 +18737,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
+    - target: {fileID: 4021024765128290781, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
       value: 0
@@ -18593,11 +18759,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -18653,7 +18819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_Name
-      value: ResistanceNPC
+      value: ResistanceNPC_02
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
@@ -18676,7 +18842,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1274643649}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -18963,6 +19129,8 @@ Transform:
   - {fileID: 1667275772}
   - {fileID: 1089948215}
   - {fileID: 278812739}
+  - {fileID: 506722913}
+  - {fileID: 1504979797}
   - {fileID: 2128612162}
   - {fileID: 496964104}
   - {fileID: 1809386927}
@@ -20858,7 +21026,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1818914291}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -22375,6 +22543,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 793102906989974199, guid: bf3e9e417f086ef46a015ce50d43847e, type: 3}
   m_PrefabInstance: {fileID: 301565537}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1504979797 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+  m_PrefabInstance: {fileID: 1550844196}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1510284205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22866,6 +23039,71 @@ MonoBehaviour:
   requiresReset: 0
   currentState: 0
   currentCustomer: {fileID: 0}
+--- !u!1001 &1550844196
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1288671625}
+    m_Modifications:
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -95.144
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -27.727
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2925191817140552835, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223311881833500295, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Name
+      value: Wall2x1.5 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223311881833500295, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
 --- !u!1001 &1557524245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24282,7 +24520,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 711041070}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -24538,21 +24776,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -24617,7 +24863,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 502605826}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -24841,21 +25087,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -24925,7 +25179,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1695160394}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -24938,6 +25192,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 195324111}
     m_Modifications:
+    - target: {fileID: 588364196310445926, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 1709080606775377162, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.96
@@ -24987,6 +25245,10 @@ PrefabInstance:
       value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: observationRange
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2169078206050296560, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: suspicionManager
       value: 
       objectReference: {fileID: 246064232}
@@ -25031,6 +25293,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 692935534}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
@@ -25040,11 +25306,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -25075,7 +25341,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1696150774}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -26907,7 +27173,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 916549042}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -27323,10 +27589,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8d952b3329b33548b36b93c37a17c0c, type: 2}
+    - target: {fileID: 4021024765128290781, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: serviceType
       value: 0
@@ -27337,11 +27611,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -27397,7 +27671,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_Name
-      value: ResistanceNPC
+      value: ResistanceNPC_01
       objectReference: {fileID: 0}
     - target: {fileID: 9012572211676509412, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: m_IsActive
@@ -28473,21 +28747,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -28557,7 +28839,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1920227103}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -29348,7 +29630,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 917346194}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -29648,7 +29930,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1236821894}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -29977,7 +30259,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 564264246}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -30196,7 +30478,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -94.64
+      value: -95.144
       objectReference: {fileID: 0}
     - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30204,7 +30486,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.93
+      value: -25.732
       objectReference: {fileID: 0}
     - target: {fileID: 793102906989974199, guid: 784d236defcc53e4c91c52269bf1e694, type: 3}
       propertyPath: m_LocalRotation.w
@@ -30555,7 +30837,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 330674439}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -30716,7 +30998,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1668518704}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -30797,7 +31079,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 889543653}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
@@ -31612,21 +31894,29 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 638368979}
+    - target: {fileID: 4021024765128290781, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 638368979}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: exitPoint
       value: 
       objectReference: {fileID: 692935534}
+    - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: serviceType
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 5
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -31696,7 +31986,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 2122724914}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
   m_Name: 
