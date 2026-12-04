@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 973394625984448789}
   - component: {fileID: 6031834325514335191}
   - component: {fileID: 8096925838673918809}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Progress Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -600,7 +600,7 @@ GameObject:
   - component: {fileID: 7448480059453121383}
   - component: {fileID: 2777827964983104917}
   - component: {fileID: 2212501810636044678}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -738,7 +738,7 @@ GameObject:
   - component: {fileID: 7491587403773632764}
   - component: {fileID: 3862982241412725779}
   - component: {fileID: 7899166553175082863}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -80,7 +80,8 @@ public class PlaytestWaveManager : MonoBehaviour
 
         activeCustomers.Add(customer);
 
-        // Activate customer behaviour here.
+        // Enable customer behaviour.
+        customer.enabled = true;
 
         Debug.Log($"Customer released: {customer.name}");
     }
