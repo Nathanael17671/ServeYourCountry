@@ -40,6 +40,10 @@ public class PlayerMovementScript : NetworkBehaviour
         {
             return;
         }
+        if (transform.position.y < -50f)
+        {
+            rb.transform.position = Vector3.zero;
+        }
 
         PlayerMoveWalk();
     }
