@@ -27,7 +27,7 @@ public class PlaytestWaveManager : MonoBehaviour
 
     private void Update()
     {
-        RemoveFinishedCustomers();
+        // RemoveFinishedCustomers();
 
         if (!CanReleaseCustomer()) return;
 
