@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,8 +18,20 @@ public class CustomerPatienceUI : MonoBehaviour
             return;
         }
 
+        CustomerPatienceMeterServerRpc();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    public void CustomerPatienceClientRpc()
+    {
+        CustomerPatienceMeterServerRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    public void CustomerPatienceMeterServerRpc()
+    {
         canvas.enabled = customer.ShouldDecreasePatience();
-       
+
         patienceFill.fillAmount = customer.PatienceNormalized;
         patienceFill.color = Color.Lerp(lowPatienceColor, highPatienceColor, customer.PatienceNormalized);
     }
