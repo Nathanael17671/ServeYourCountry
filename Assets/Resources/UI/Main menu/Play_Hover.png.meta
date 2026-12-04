@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bb2041c00cb56cb40a5fa9c33c1bc610
+guid: 8d11488a5acd88e419c606e5d0afcc31
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 523186317206686895
-    second: wa010_QuitButton_Pressed_v1_0
+      213: -4081110531502038704
+    second: Play_Hover_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wa010_QuitButton_Pressed_v1_0
+      name: Play_Hover_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 476
-        height: 182
+        width: 450
+        height: 190
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fac037cfe2bb24700800000000000000
-      internalID: 523186317206686895
+      spriteID: 05127b0289bfc57c0800000000000000
+      internalID: -4081110531502038704
       vertices: []
       indices: 
       edges: []
