@@ -9,7 +9,7 @@ public class SuspicionUI : MonoBehaviour
 
     [Header("Visual Settings")]
     //[SerializeField] private Color inactiveColor = Color.gray;
-    [SerializeField] private Color inactiveTransparentColor = new Color(1f, 1f, 1f, 1f);
+    [SerializeField] private Color inactiveTransparentColor = new Color(1f, 1f, 1f, 0f);
     [SerializeField] private Color activeColor = Color.red;
 
     private void RefreshUI()
