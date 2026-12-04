@@ -45,6 +45,20 @@ public class ServicePointManager : NetworkBehaviour
         return null;
     }
 
+    [ClientRpc]
+    private void AssignServicePointClientRpc(NetworkObjectReference customerRef, int pointIndex)
+    {
+        // Clients receive the index and look up the matching ServicePoint locally
+        if (customerRef.TryGet(out NetworkObject customerNetObj))
+        {
+            CustomerController customer = customerNetObj.GetComponent<CustomerController>();
+            ServicePoint assignedPoint = servicePoints[pointIndex];
+
+            // Update the customer on all clients (e.g., set NavMesh destination or state)
+            // customer.SetAssignedServicePoint(assignedPoint);
+        }
+    }
+
     public bool HasAvailablePoint(CustomerController.ServiceType serviceType)
     {
         foreach (ServicePoint point in servicePoints)
