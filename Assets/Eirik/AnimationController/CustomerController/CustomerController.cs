@@ -1,8 +1,8 @@
-using System.Runtime.CompilerServices;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class CustomerController : MonoBehaviour
+public class CustomerController : NetworkBehaviour
 {
     public enum CustomerType
     {
@@ -58,6 +58,10 @@ public class CustomerController : MonoBehaviour
 
     [Header("Current State")]
     [SerializeField] private CustomerState currentState;
+
+
+    public NetworkVariable<float> NetPatienceNormalized = new NetworkVariable<float>(1f);
+    public NetworkVariable<bool> NetShowPatience = new NetworkVariable<bool>(false);
 
     private NavMeshAgent agent;
     private float stateTimer;

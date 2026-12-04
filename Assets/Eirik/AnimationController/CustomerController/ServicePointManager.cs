@@ -37,7 +37,12 @@ public class ServicePointManager : NetworkBehaviour
         if (selectedPoint.TryReserve(customer))
         {
             int pointIndex = servicePoints.IndexOf(selectedPoint);
-            // AssignServicePointClientRpc(customer.NetworkObject, pointIndex);
+
+            if (customer.TryGetComponent(out NetworkObject netObj))
+            {
+                // Sync the reservation to all clients so ServicePoint.currentState matches everywhere
+                SyncReserveClientRpc(netObj, pointIndex);
+            }
 
             return selectedPoint;
         }
@@ -45,17 +50,58 @@ public class ServicePointManager : NetworkBehaviour
         return null;
     }
 
-    [ClientRpc]
-    private void AssignServicePointClientRpc(NetworkObjectReference customerRef, int pointIndex)
+    // Call this from CustomerController (on the server) when the customer arrives at the point
+    public void OccupyServicePoint(ServicePoint point, CustomerController customer)
     {
-        // Clients receive the index and look up the matching ServicePoint locally
-        if (customerRef.TryGet(out NetworkObject customerNetObj))
+        if (!IsServer || point == null || customer == null) return;
+
+        point.Occupy(customer);
+        int pointIndex = servicePoints.IndexOf(point);
+        if (pointIndex >= 0 && customer.TryGetComponent(out NetworkObject netObj))
+        {
+            SyncOccupyClientRpc(netObj, pointIndex);
+        }
+    }
+    // Call this from CustomerController (on the server) when the customer leaves the point
+    public void ReleaseServicePoint(ServicePoint point, CustomerController customer)
+    {
+        if (!IsServer || point == null || customer == null) return;
+
+        point.Release(customer);
+        int pointIndex = servicePoints.IndexOf(point);
+        if (pointIndex >= 0 && customer.TryGetComponent(out NetworkObject netObj))
+        {
+            SyncReleaseClientRpc(netObj, pointIndex);
+        }
+    }
+
+    [Rpc(SendTo.NotServer)]
+    private void SyncReserveClientRpc(NetworkObjectReference customerRef, int pointIndex)
+    {
+        if (customerRef.TryGet(out NetworkObject customerNetObj) && pointIndex >= 0 && pointIndex < servicePoints.Count)
         {
             CustomerController customer = customerNetObj.GetComponent<CustomerController>();
-            ServicePoint assignedPoint = servicePoints[pointIndex];
+            servicePoints[pointIndex].TryReserve(customer);
+        }
+    }
 
-            // Update the customer on all clients (e.g., set NavMesh destination or state)
-            // customer.SetAssignedServicePoint(assignedPoint);
+    [Rpc(SendTo.NotServer)]
+    private void SyncOccupyClientRpc(NetworkObjectReference customerRef, int pointIndex)
+    {
+        if (customerRef.TryGet(out NetworkObject customerNetObj) && pointIndex >= 0 && pointIndex < servicePoints.Count)
+        {
+            CustomerController customer = customerNetObj.GetComponent<CustomerController>();
+            servicePoints[pointIndex].Occupy(customer);
+        }
+    }
+
+    [Rpc(SendTo.NotServer)]
+    private void SyncReleaseClientRpc(NetworkObjectReference customerRef, int pointIndex)
+    {
+        if (customerRef.TryGet(out NetworkObject customerNetObj) && pointIndex >= 0 && pointIndex < servicePoints.Count)
+        {
+            CustomerController customer = customerNetObj.GetComponent<CustomerController>();
+            servicePoints[pointIndex].Release(customer);
         }
     }
 

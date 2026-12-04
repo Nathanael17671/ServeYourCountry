@@ -266,6 +266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e4204eaa3dd59749a29bdcc230386b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerPatienceUI
+  ShowTopMostFoldoutHeaderGroup: 1
   customer: {fileID: 8488298086065851593}
   mainCamera: {fileID: 0}
   canvas: {fileID: 3566135478094998343}
@@ -285,9 +286,9 @@ GameObject:
   - component: {fileID: 1926602813083533548}
   - component: {fileID: 7031271362953404325}
   - component: {fileID: 6570185527127530692}
+  - component: {fileID: -7051077294908779802}
   - component: {fileID: 8488298086065851593}
   - component: {fileID: -180826693161136445}
-  - component: {fileID: -7051077294908779802}
   - component: {fileID: -6604525886218396288}
   m_Layer: 0
   m_Name: CustomerPrototype
@@ -414,53 +415,6 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &8488298086065851593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9012572211676509412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CustomerController
-  customerType: 1
-  serviceType: 0
-  counterQueueManager: {fileID: 0}
-  servicePointManager: {fileID: 0}
-  assignedServicePoint: {fileID: 0}
-  exitPoint: {fileID: 0}
-  decisionTime: 3
-  eatingTime: 10
-  retryInterval: 1
-  counterPatience: 10
-  tablePatience: 15
-  maxPatience: 0
-  currentPatience: 0
-  automaticService: 0
-  testOrderTime: 3
-  testDeliveryTime: 5
-  currentState: 0
---- !u!114 &-180826693161136445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9012572211676509412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e4204eaa3dd59749a29bdcc230386b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CustomerPatienceUI
-  customer: {fileID: 8488298086065851593}
-  mainCamera: {fileID: 0}
-  canvas: {fileID: 3566135478094998343}
-  patienceFill: {fileID: 6843509583901467092}
-  lowPatienceColor: {r: 1, g: 0, b: 0, a: 1}
-  highPatienceColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!114 &-7051077294908779802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,6 +442,65 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &8488298086065851593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9012572211676509412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf8b868a7fc0e50429b84356d9057459, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  customerType: 1
+  serviceType: 0
+  counterQueueManager: {fileID: 0}
+  servicePointManager: {fileID: 0}
+  assignedServicePoint: {fileID: 0}
+  exitPoint: {fileID: 0}
+  decisionTime: 3
+  eatingTime: 10
+  retryInterval: 1
+  counterPatience: 10
+  tablePatience: 15
+  maxPatience: 0
+  currentPatience: 0
+  automaticService: 0
+  testOrderTime: 3
+  testDeliveryTime: 5
+  currentState: 0
+  NetPatienceNormalized:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  NetShowPatience:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+--- !u!114 &-180826693161136445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9012572211676509412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e4204eaa3dd59749a29bdcc230386b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerPatienceUI
+  ShowTopMostFoldoutHeaderGroup: 1
+  customer: {fileID: 8488298086065851593}
+  mainCamera: {fileID: 0}
+  canvas: {fileID: 3566135478094998343}
+  patienceFill: {fileID: 6843509583901467092}
+  lowPatienceColor: {r: 1, g: 0, b: 0, a: 1}
+  highPatienceColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!114 &-6604525886218396288
 MonoBehaviour:
   m_ObjectHideFlags: 0

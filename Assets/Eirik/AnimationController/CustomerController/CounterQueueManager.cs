@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.Hierarchy;
 using UnityEngine;
 
 public class CounterQueueManager : MonoBehaviour
