@@ -301,6 +301,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f3436732bff2fd44b97ba32c3df5b6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuspicionManager
+  maxStrikes: 3
+  currentStrikes: 0
 --- !u!1 &2186816274731345418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,7 +1125,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1434,7 +1436,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1521,7 +1523,7 @@ Transform:
   m_GameObject: {fileID: 8629124777286282585}
   serializedVersion: 2
   m_LocalRotation: {x: 0.53729916, y: 0.0008459419, z: -0.0006963737, w: 0.84339106}
-  m_LocalPosition: {x: -0.44583, y: 12.58, z: -6.3795204}
+  m_LocalPosition: {x: -0.44583, y: 28.92, z: -13.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
