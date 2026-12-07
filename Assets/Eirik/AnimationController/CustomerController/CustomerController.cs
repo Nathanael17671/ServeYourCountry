@@ -71,18 +71,33 @@ public class CustomerController : NetworkBehaviour
     public float PatienceNormalized => maxPatience > 0f ? currentPatience / maxPatience : 0f;
     public CustomerType Type => customerType;
     public ServiceType Service => serviceType;
-    public CustomerState CurrentState => currentState;
-    public bool CanTakeOrder => currentState == CustomerState.WaitingToOrder;
-    public bool CanBeServed => currentState == CustomerState.WaitingForFood;
-        
+
+    public NetworkVariable<CustomerState> NetCurrentState = new NetworkVariable<CustomerState>(CustomerState.WaitingForServicePoint);
+    public CustomerState CurrentState => NetCurrentState.Value;
+    public bool CanTakeOrder => NetCurrentState.Value == CustomerState.WaitingToOrder;
+    public bool CanBeServed => NetCurrentState.Value == CustomerState.WaitingForFood;
+
+    private bool hasStarted = false;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
     }
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
+        if (!IsServer)
+        {
+            agent.enabled = false;
+            return;
+        }
+    }
+
+    public void StartCustomer()
+    {
+        if (!IsServer || hasStarted) return;
+        hasStarted = true;
+
         if (customerType == CustomerType.Resistance)
         {
             serviceType = ServiceType.Counter;
@@ -101,20 +116,25 @@ public class CustomerController : NetworkBehaviour
             enabled = false;
             return;
         }
-        
+
         InitializePatience();
 
         ChangeState(CustomerState.WaitingForServicePoint);
-        FindServicePoint();        
+        FindServicePoint();
     }
 
     private void Update()
     {
+        if (!IsServer || !hasStarted)
+        {
+            return;
+        }
+
         stateTimer += Time.deltaTime;
 
         UpdatePatience();
 
-        switch (currentState)
+        switch (NetCurrentState.Value)
         {
             case CustomerState.WaitingForServicePoint:
 
@@ -161,7 +181,7 @@ public class CustomerController : NetworkBehaviour
 
                 UpdateQueuePosition();
 
-                if (currentState == CustomerState.WaitingInQueue)
+                if (NetCurrentState.Value == CustomerState.WaitingInQueue)
                 {
                     TryReserveCounter();
                 }
@@ -196,7 +216,7 @@ public class CustomerController : NetworkBehaviour
 
                 if (HasReachedDestination())
                 {
-                    Destroy(gameObject);
+                    NetworkObject.Despawn(true);
                 }
                 break;
         }
@@ -224,7 +244,7 @@ public class CustomerController : NetworkBehaviour
 
     private void ChangeState(CustomerState newState)
     {
-        currentState = newState;
+        NetCurrentState.Value = newState;
         stateTimer = 0f;
 
         switch (newState)
@@ -236,12 +256,12 @@ public class CustomerController : NetworkBehaviour
 
             case CustomerState.Entering:
 
-                MoveTo(assignedServicePoint.transform.position);
+                MoveToServerRpc(assignedServicePoint.transform.position);
                 break;
 
             case CustomerState.MovingToQueue:
 
-                MoveTo(assignedQueuePoint.position);
+                MoveToServerRpc(assignedQueuePoint.position);
                 break;
 
             case CustomerState.WaitingInQueue:
@@ -267,29 +287,33 @@ public class CustomerController : NetworkBehaviour
             case CustomerState.Leaving:
 
                 ReleaseServicePoint();
-                MoveTo(exitPoint.position);
+                MoveToServerRpc(exitPoint.position);
                 break;
         }
 
-        Debug.Log($"{gameObject.name}: {currentState}");
+        Debug.Log($"{gameObject.name}: {NetCurrentState.Value}");
     }
 
-    private void MoveTo(Vector3 destination)
+    [Rpc(SendTo.Server)]
+    private void MoveToServerRpc(Vector3 destination)
     {
-        NavMeshPath path = new NavMeshPath();
+        NavMeshPath calculatedPath = new NavMeshPath();
 
-        if (!agent.CalculatePath(destination, path) || path.status != NavMeshPathStatus.PathComplete)
+        if (!agent.CalculatePath(destination, calculatedPath) || calculatedPath.status != NavMeshPathStatus.PathComplete)
         {
             Debug.LogError("Customer destination unreachable.", this);
 
             ReleaseServicePoint();
-            Destroy(gameObject);
 
+            if (TryGetComponent(out NetworkObject netObj) && netObj.IsSpawned)
+            {
+                netObj.Despawn(true);
+            }
             return;
         }
 
         agent.isStopped = false;
-        agent.SetPath(path);
+        agent.SetPath(calculatedPath);
     }
 
     private void TryJoinQueue()
@@ -320,7 +344,7 @@ public class CustomerController : NetworkBehaviour
 
     public bool TakeOrder()
     {
-        if (currentState != CustomerState.WaitingToOrder) return false;
+        if (NetCurrentState.Value != CustomerState.WaitingToOrder) return false;
 
         ChangeState(CustomerState.WaitingForFood);
 
@@ -329,7 +353,7 @@ public class CustomerController : NetworkBehaviour
 
     public bool ServeCustomer()
     {
-        if (currentState != CustomerState.WaitingForFood) return false;
+        if (NetCurrentState.Value != CustomerState.WaitingForFood) return false;
 
         if (serviceType == ServiceType.Table)
         {
@@ -359,7 +383,7 @@ public class CustomerController : NetworkBehaviour
 
     public bool ShouldDecreasePatience()
     {
-        if (currentState == CustomerState.WaitingToOrder || currentState == CustomerState.WaitingForFood) 
+        if (NetCurrentState.Value == CustomerState.WaitingToOrder || NetCurrentState.Value == CustomerState.WaitingForFood) 
         {
             return true;
         }
@@ -369,9 +393,12 @@ public class CustomerController : NetworkBehaviour
 
     private void UpdatePatience()
     {
+        NetShowPatience.Value = ShouldDecreasePatience();
+
         if (ShouldDecreasePatience())
         {
             currentPatience = Mathf.Max(0f, currentPatience - Time.deltaTime);
+            NetPatienceNormalized.Value = PatienceNormalized;
 
             if (currentPatience <= 0f)
             {

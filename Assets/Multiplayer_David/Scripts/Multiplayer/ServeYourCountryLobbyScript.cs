@@ -30,10 +30,14 @@ public class ServeYourCountryLobbyScript : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            // Destroy the OLD instance from the previous load so the NEW one keeps its UI button links
+            DestroyImmediate(Instance.gameObject);
+        }
+
         Instance = this;
-
         DontDestroyOnLoad(gameObject);
-
         InitializeUnityAuthentication();
     }
 

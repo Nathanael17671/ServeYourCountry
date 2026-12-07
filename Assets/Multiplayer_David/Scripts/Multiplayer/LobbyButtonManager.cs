@@ -26,7 +26,7 @@ public class LobbyButtonManager : MonoBehaviour
     {
         await ServeYourCountryLobbyScript.Instance.LeaveLobby();
 
-        SceneManager.LoadScene("LobbyScene");
+        SceneManager.LoadScene("MainMenuLobby");
     }
 
     public void OnCreateLobby()

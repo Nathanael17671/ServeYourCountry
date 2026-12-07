@@ -59,6 +59,6 @@ public class Menu : MonoBehaviour
             NetworkManager.Singleton.Shutdown();
         }
 
-        SceneManager.LoadScene("LobbyScene");
+        SceneManager.LoadScene("MainMenuLobby");
     }
 }

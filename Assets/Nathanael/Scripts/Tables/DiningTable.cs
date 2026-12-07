@@ -117,6 +117,24 @@ public class DiningTable : NetworkBehaviour
 
     public void ClearOrder()
     {
+        if (IsServer)
+        {
+            ClearOrderClientRpc();
+        }
+        else
+        {
+            ClearOrderLocal();
+        }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ClearOrderClientRpc()
+    {
+        ClearOrderLocal();
+    }
+
+    private void ClearOrderLocal()
+    {
         customerOrder.Clear();
         if (spriteRenderer != null)
             spriteRenderer.sprite = null;
@@ -148,7 +166,10 @@ public class DiningTable : NetworkBehaviour
     // Generates a random valid order based on the current customer type.
     public bool NewOrder()
     {
-        if (!IsServer) return false;
+        if (!IsServer)
+        {
+            return false;
+        }
 
         List<int> validOrders = GetValidOrders();
 
@@ -251,6 +272,8 @@ public class DiningTable : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     private void SyncNewOrderClientRpc(int randomOrder)
     {
+        ClearOrderLocal();
+
         OrderData orderData = orderDatabaseSO.orders[randomOrder];
 
         if (spriteRenderer != null)
