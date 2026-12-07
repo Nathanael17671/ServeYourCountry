@@ -107,6 +107,7 @@ public static class SoundManager
         AudioSource audioSource = soundGameObject.AddComponent<AudioSource>();
         audioSource.volume = Mathf.Clamp01(soundData.volume / 100f);
         audioSource.PlayOneShot(audioClip);
+        Object.Destroy(audioSource.gameObject, audioClip.length);
     }    
 
     public static void PlayLoopingSound(Sound sound, AudioDatabaseSO audioDatabase, GameObject owner)
