@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using Unity.Netcode;
 
-public class SoldierObserver : MonoBehaviour
+public class SoldierObserver : NetworkBehaviour
 {
     [Header("References")]
     [SerializeField] private CustomerController customer;
@@ -46,7 +47,11 @@ public class SoldierObserver : MonoBehaviour
     [SerializeField] private float strikeCooldownTimer = 0f;
     [SerializeField] private bool hasRegisteredStrike = false;
 
-    public float DetectionProgressNormalized => detectionConfirmationTime > 0f ? Mathf.Clamp01(detectionProgress / detectionConfirmationTime) : 0f;
+    private readonly NetworkVariable<float> netTargetLookAngle = new(0f);
+    private readonly NetworkVariable<float> netDetectionProgress = new(0f);
+    private readonly NetworkVariable<bool> netCanObserve = new(false);
+
+    public float DetectionProgressNormalized => detectionConfirmationTime > 0f ? Mathf.Clamp01(netDetectionProgress.Value / detectionConfirmationTime) : 0f;
 
     private Mesh visionMesh;
     private Material visionMaterial;
@@ -54,7 +59,7 @@ public class SoldierObserver : MonoBehaviour
 
     private float detectionTimer;
 
-    private void Start()
+private void Start()
     {
         if (eyePoint != null)
         {
@@ -77,39 +82,67 @@ public class SoldierObserver : MonoBehaviour
 
     private void Update()
     {
-        UpdateStrikeCooldown();
+        // Server handles logic & timers
+        if (IsServer)
+        {
+            UpdateStrikeCooldown();
 
-        bool canObserve = CanObserve();
+            bool canObserve = CanObserve();
+            netCanObserve.Value = canObserve;
+
+            if (!canObserve)
+            {
+                detectionProgress = 0f;
+                netDetectionProgress.Value = 0f;
+                detectionTimer = 0f;
+                hasRegisteredStrike = false;
+                targetLookAngle = 0f;
+                netTargetLookAngle.Value = 0f;
+                lookTimer = 0f;
+            }
+            else
+            {
+                if (CanLookAround())
+                {
+                    lookTimer -= Time.deltaTime;
+                    if (lookTimer <= 0f)
+                    {
+                        ChooseLookDirection();
+                    }
+                }
+                else
+                {
+                    targetLookAngle = 0f;
+                    netTargetLookAngle.Value = 0f;
+                    lookTimer = 0f;
+                }
+
+                detectionTimer += Time.deltaTime;
+
+                if (detectionTimer >= detectionInterval)
+                {
+                    float elapsedTime = detectionTimer;
+                    detectionTimer = 0f;
+
+                    bool detectedSuspiciousItem = DetectSuspiciousItems();
+                    UpdateDetectionProgress(detectedSuspiciousItem, elapsedTime);
+                }
+            }
+        }
+
+        // Host & Clients handle visual rendering
+        bool active = netCanObserve.Value;
 
         if (visionMeshRenderer != null)
         {
-            visionMeshRenderer.enabled = canObserve;
+            visionMeshRenderer.enabled = active;
         }
 
-        if (!canObserve)
-        {
-            detectionProgress = 0f;
-            detectionTimer = 0f;
-            hasRegisteredStrike = false;
-            return;
-        }
+        if (!active) return;
 
-        UpdateLookDirection();
+        UpdateLookDirectionVisual();
         UpdateVisionMesh();
-
-        detectionTimer += Time.deltaTime;
-
-        if (detectionTimer >= detectionInterval)
-        {
-            float elapsedTime = detectionTimer;
-            detectionTimer = 0f;
-
-            bool detectedSuspiciousItem = DetectSuspiciousItems();
-
-            UpdateDetectionProgress(detectedSuspiciousItem, elapsedTime);
-
-            UpdateVisionColor();
-        }
+        UpdateVisionColor();
     }
 
     private bool CanObserve()
@@ -139,31 +172,15 @@ public class SoldierObserver : MonoBehaviour
     private void ChooseLookDirection()
     {
         targetLookAngle = Random.Range(-maxLookAngle, maxLookAngle);
+        netTargetLookAngle.Value = targetLookAngle;
         lookTimer = Random.Range(minLookInterval, maxLookInterval);
     }
 
-    // Controls the soldier's viewing direction.
-    private void UpdateLookDirection()
+    private void UpdateLookDirectionVisual()
     {
         if (eyePoint == null) return;
 
-        if (CanLookAround())
-        {
-            lookTimer -= Time.deltaTime;
-
-            if (lookTimer <= 0f)
-            {
-                ChooseLookDirection();
-            }
-        }
-        else
-        {
-            targetLookAngle = 0f;
-            lookTimer = 0f;
-        }
-
-        Quaternion targetRotation = defaultEyeRotation * Quaternion.Euler(0f, targetLookAngle, 0f);
-
+        Quaternion targetRotation = defaultEyeRotation * Quaternion.Euler(0f, netTargetLookAngle.Value, 0f);
         eyePoint.localRotation = Quaternion.RotateTowards(eyePoint.localRotation, targetRotation, lookSpeed * Time.deltaTime);
     }
 
@@ -172,12 +189,10 @@ public class SoldierObserver : MonoBehaviour
         strikeCooldownTimer = Mathf.Max(0f, strikeCooldownTimer - Time.deltaTime);
     }
 
-    private void RegisterStrike()
+    private void RegisterStrikeServer()
     {
         if (suspicionManager == null) return;
-
         if (hasRegisteredStrike) return;
-
         if (strikeCooldownTimer > 0f) return;
 
         hasRegisteredStrike = true;
@@ -196,6 +211,7 @@ public class SoldierObserver : MonoBehaviour
         {
             hasRegisteredStrike = false;
             detectionProgress = 0f;
+            netDetectionProgress.Value = 0f;
             return;
         }
 
@@ -203,10 +219,11 @@ public class SoldierObserver : MonoBehaviour
 
         detectionProgress += elapsedTime;
         detectionProgress = Mathf.Min(detectionProgress, detectionConfirmationTime);
+        netDetectionProgress.Value = detectionProgress;
 
         if (detectionProgress >= detectionConfirmationTime)
         {
-            RegisterStrike();
+            RegisterStrikeServer();
         }
     }
 
@@ -230,7 +247,7 @@ public class SoldierObserver : MonoBehaviour
 
             bool hasLineOfSight = HasLineOfSight(targetPosition);
 
-            Debug.DrawLine(eyePoint.position,targetPosition,hasLineOfSight ? Color.green : Color.red,detectionInterval,false);
+            Debug.DrawLine(eyePoint.position, targetPosition, hasLineOfSight ? Color.green : Color.red, detectionInterval, false);
                 
             if (!hasLineOfSight) continue;
 
@@ -257,10 +274,8 @@ public class SoldierObserver : MonoBehaviour
         float distance = directionToTarget.magnitude;
 
         return !Physics.Raycast(eyePoint.position, directionToTarget.normalized, distance, obstacleLayer, QueryTriggerInteraction.Ignore);
-            
     }
 
-    // Changes the vision cone colour based on detection progress.
     private void UpdateVisionColor()
     {
         if (visionMaterial == null) return;
@@ -270,7 +285,6 @@ public class SoldierObserver : MonoBehaviour
         visionMaterial.color = currentColor;
     }
 
-    // Generates a visible representation of the soldier's vision.
     private void UpdateVisionMesh()
     {
         if (visionMesh == null || eyePoint == null) return;
@@ -294,16 +308,12 @@ public class SoldierObserver : MonoBehaviour
                 
             float distance = observationRange;
 
-            // Shorten the cone if an obstacle blocks vision.
             if (Physics.Raycast(eyePoint.position, direction, out RaycastHit hit, observationRange, obstacleLayer, QueryTriggerInteraction.Ignore))
-            
             {
                 distance = hit.distance;
             }
 
             Vector3 endPoint = eyePoint.position + direction * distance;
-
-            // Project the vertex onto the floor.
             endPoint.y = meshTransform.position.y;
 
             vertices[i + 1] = meshTransform.InverseTransformPoint(endPoint);
@@ -336,24 +346,17 @@ public class SoldierObserver : MonoBehaviour
     {
         if (eyePoint == null) return;
 
-        // Observation range
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(eyePoint.position, observationRange);
 
-        // Forward direction
         Gizmos.color = Color.blue;
         Gizmos.DrawRay(
             eyePoint.position,
             eyePoint.forward * observationRange);
 
-        // Field of view boundaries
-        Vector3 leftDirection =
-            Quaternion.AngleAxis(-fieldOfView / 2f, eyePoint.up)
-            * eyePoint.forward;
+        Vector3 leftDirection = Quaternion.AngleAxis(-fieldOfView / 2f, eyePoint.up) * eyePoint.forward;
 
-        Vector3 rightDirection =
-            Quaternion.AngleAxis(fieldOfView / 2f, eyePoint.up)
-            * eyePoint.forward;
+        Vector3 rightDirection = Quaternion.AngleAxis(fieldOfView / 2f, eyePoint.up) * eyePoint.forward;
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawRay(eyePoint.position, leftDirection * observationRange);

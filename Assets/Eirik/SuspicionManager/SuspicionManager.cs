@@ -1,7 +1,8 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 
-public class SuspicionManager : MonoBehaviour
+public class SuspicionManager : NetworkBehaviour
 {
     [Header("Suspicion Settings")]
     [SerializeField] private int maxStrikes = 3;
@@ -13,27 +14,31 @@ public class SuspicionManager : MonoBehaviour
     [Header("Current State")]
     [SerializeField] private int currentStrikes = 0;
 
+    private readonly NetworkVariable<int> netCurrentStrikes = new(0);
+
     public int CurrentStrikes => currentStrikes;
     public int MaxStrikes => maxStrikes;
 
     public event Action OnStrikeReceived;
     public event Action OnMaxStrikesReached;
 
-    private void Update()
+    public override void OnNetworkSpawn()
     {
-        globalStrikeCooldownTimer = Mathf.Max(0f, globalStrikeCooldownTimer - Time.deltaTime);
+        netCurrentStrikes.OnValueChanged += OnStrikesChanged;
+        OnStrikeReceived?.Invoke();
     }
 
-    public bool CanReceiveObservationStrike => globalStrikeCooldownTimer <= 0f && currentStrikes < maxStrikes;
-
-    public void AddStrike()
+    public override void OnNetworkDespawn()
     {
-        if (currentStrikes >= maxStrikes) return;
+        netCurrentStrikes.OnValueChanged -= OnStrikesChanged;
+    }
 
-        currentStrikes++;
+    private void OnStrikesChanged(int previousValue, int newValue)
+    {
+        currentStrikes = newValue;
 
         Debug.Log($"Strikes: {currentStrikes}/{maxStrikes}");
-            
+
         OnStrikeReceived?.Invoke();
 
         if (currentStrikes >= maxStrikes)
@@ -42,8 +47,26 @@ public class SuspicionManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!IsServer) return;
+
+        globalStrikeCooldownTimer = Mathf.Max(0f, globalStrikeCooldownTimer - Time.deltaTime);
+    }
+
+    public bool CanReceiveObservationStrike => globalStrikeCooldownTimer <= 0f && netCurrentStrikes.Value < maxStrikes;
+
+    public void AddStrike()
+    {
+        if (!IsServer) return;
+        if (netCurrentStrikes.Value >= maxStrikes) return;
+
+        netCurrentStrikes.Value++;
+    }
+
     public bool AddObservationStrike()
     {
+        if (!IsServer) return false;
         if (!CanReceiveObservationStrike) return false;
 
         globalStrikeCooldownTimer = globalStrikeCooldown;
