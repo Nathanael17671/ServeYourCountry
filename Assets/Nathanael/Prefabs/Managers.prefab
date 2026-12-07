@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 5302517195216450476}
   - component: {fileID: 5309896780579202387}
   - component: {fileID: 2504784526467005451}
+  - component: {fileID: 8058558033444951904}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -167,6 +168,7 @@ MonoBehaviour:
   audioDatabaseSO: {fileID: 11400000, guid: c104e1b0196f8e64ba947ecf73fdef77, type: 2}
   orderManager: {fileID: 867757789132234166}
   suspicionManager: {fileID: 622146429535266259}
+  economyManager: {fileID: 0}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}
 --- !u!114 &8861968917322099589
@@ -188,7 +190,7 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -304,6 +306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f3436732bff2fd44b97ba32c3df5b6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuspicionManager
+  ShowTopMostFoldoutHeaderGroup: 1
   maxStrikes: 3
   globalStrikeCooldown: 5
   globalStrikeCooldownTimer: 0
@@ -356,6 +359,22 @@ MonoBehaviour:
   preparationTime: 20
   activeCustomers: []
   spawnTimer: 0
+--- !u!114 &8058558033444951904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27862733b80249b4fb2bf5a276d95b56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EconomyManager
+  requiredMoney: 100
+  currentMoney: 0
+  baseOrderReward: 10
+  maxPatienceBonus: 2
 --- !u!1 &2186816274731345418
 GameObject:
   m_ObjectHideFlags: 0

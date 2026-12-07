@@ -58,7 +58,11 @@ public class DiningTable : NetworkBehaviour
         ContainerScript container = fullfilledItem.GetComponent<ContainerScript>();
         if (container == null) return false;
 
+        float patienceNormalized = Customer.PatienceNormalized;
+
         if (!Customer.ServeCustomer()) return false;
+
+        mainTableScript.masterManager.economyManager.RewardOrder(patienceNormalized);
 
         SoundManager.PlaySound(
                  Sound.OrderComplete,
