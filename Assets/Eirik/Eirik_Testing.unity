@@ -878,6 +878,118 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8909c33bd8f4eb94fb5771b855cf503e, type: 3}
+--- !u!1 &62260282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 62260286}
+  - component: {fileID: 62260285}
+  - component: {fileID: 62260284}
+  - component: {fileID: 62260283}
+  m_Layer: 6
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &62260283
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62260282}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &62260284
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62260282}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &62260285
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62260282}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &62260286
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62260282}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.30159, y: 0.43, z: 1.872}
+  m_LocalScale: {x: 0.14896, y: 1.8836, z: 1.522074}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &72389137
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4723,11 +4835,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -6199,7 +6311,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50
+      value: 50.000015
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalScale.y
@@ -6207,35 +6319,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 50
+      value: 50.000015
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.06
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.02
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.04
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.48059714
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.87694156
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6243,7 +6355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 237.449
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -7368,11 +7480,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -7640,11 +7752,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -7772,11 +7884,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -8934,11 +9046,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -10387,11 +10499,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -12936,11 +13048,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -13764,11 +13876,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -13878,11 +13990,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -14788,6 +14900,22 @@ PrefabInstance:
       value: Managers
       objectReference: {fileID: 0}
     - target: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2347964444891436804, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_CullingMask.m_Bits
       value: 95
       objectReference: {fileID: 0}
@@ -15183,11 +15311,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -18037,11 +18165,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -18751,11 +18879,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -24786,11 +24914,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -25097,11 +25225,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -25298,11 +25426,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7835630723127525707, guid: 78ffb40375c9838498b1deb922b415fd, type: 3}
       propertyPath: automaticService
@@ -27603,11 +27731,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 63b6474d06ca2bc4d821df89ea6f6451, type: 3}
       propertyPath: automaticService
@@ -28757,11 +28885,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -31904,11 +32032,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: tablePatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterPatience
-      value: 60
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8488298086065851593, guid: 492bc7762a226654ea2633f60533c53f, type: 3}
       propertyPath: counterQueueManager
@@ -32292,3 +32420,4 @@ SceneRoots:
   - {fileID: 2143307938}
   - {fileID: 195324111}
   - {fileID: 348896622}
+  - {fileID: 62260286}
