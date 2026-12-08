@@ -22,7 +22,7 @@ public class PlaytestWaveManager : MonoBehaviour
 
     private void Start()
     {
-        spawnTimer = preparationTime;
+        spawnTimer = spawnInterval;
     }
 
     private void Update()
@@ -86,4 +86,11 @@ public class PlaytestWaveManager : MonoBehaviour
 
         Debug.Log($"Customer released: {customer.name}");
     }
+
+    public void SetWaveEnabled(bool enabled)
+    {
+        waveEnabled = enabled;
+    }
+
+    public bool HasActiveCustomers => activeCustomers.Count > 0;
 }
