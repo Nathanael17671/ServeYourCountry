@@ -11,7 +11,7 @@ public class PlaytestWaveManager : MonoBehaviour
     [SerializeField] private bool waveEnabled = true;
     [SerializeField] private int maxActiveCustomers = 5;
     [SerializeField] private float spawnInterval = 5f;
-    [SerializeField] private float preparationTime = 20f;
+    //[SerializeField] private float preparationTime = 20f;
 
     [Header("Wave State")]
     [SerializeField] private List<CustomerController> activeCustomers = new();
@@ -22,7 +22,7 @@ public class PlaytestWaveManager : MonoBehaviour
 
     private void Start()
     {
-        spawnTimer = preparationTime;
+        spawnTimer = spawnInterval;
     }
 
     private void Update()
@@ -85,5 +85,20 @@ public class PlaytestWaveManager : MonoBehaviour
         customer.StartCustomer();
 
         Debug.Log($"Customer released: {customer.name}");
+    }
+
+    public void SetWaveEnabled(bool enabled)
+    {
+        waveEnabled = enabled;
+    }
+
+    public bool HasActiveCustomers => activeCustomers.Count > 0;
+
+    public void SetWaveSettings(float interval, int maxCustomers)
+    {
+        spawnInterval = Mathf.Max(0.1f, interval);
+        maxActiveCustomers = Mathf.Max(0, maxCustomers);
+
+        spawnTimer = spawnInterval;
     }
 }

@@ -126,6 +126,7 @@ GameObject:
   - component: {fileID: 5309896780579202387}
   - component: {fileID: 2504784526467005451}
   - component: {fileID: 8058558033444951904}
+  - component: {fileID: 2121466826272212102}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -375,6 +376,29 @@ MonoBehaviour:
   currentMoney: 0
   baseOrderReward: 10
   maxPatienceBonus: 2
+--- !u!114 &2121466826272212102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735869079991376403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beb5d9c103cb5d94dafb56b69f288cb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
+  economyManager: {fileID: 0}
+  suspicionManager: {fileID: 0}
+  waveManager: {fileID: 0}
+  preparationDuration: 30
+  dayDuration: 300
+  currentState: 0
+  stateTimer: 0
+  victoryPanel: {fileID: 0}
+  discoveredPanel: {fileID: 0}
+  insufficientMoneyPanel: {fileID: 0}
+  customerPatiencePanel: {fileID: 0}
 --- !u!1 &2186816274731345418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,7 +1227,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 23
+    m_Bits: 31
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
