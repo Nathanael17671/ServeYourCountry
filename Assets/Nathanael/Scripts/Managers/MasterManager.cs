@@ -13,6 +13,7 @@ public class MasterManager : MonoBehaviour
     // [SerializeField] internal PauseManager pauseManager;
     [SerializeField] internal SuspicionManager suspicionManager;
     [SerializeField] internal EconomyManager economyManager;
+    [SerializeField] internal GameStateManager gameStateManager;
 
     [Header("Other")]
     [SerializeField] internal TableValidityChecker tableValidityChecker;

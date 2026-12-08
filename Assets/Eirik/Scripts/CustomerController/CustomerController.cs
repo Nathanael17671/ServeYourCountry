@@ -37,6 +37,7 @@ public class CustomerController : NetworkBehaviour
     [Header("References")]
     [SerializeField] private CounterQueueManager counterQueueManager;
     [SerializeField] private ServicePointManager servicePointManager;
+    [SerializeField] private MasterManager masterManager;
     [SerializeField] private ServicePoint assignedServicePoint;
     [SerializeField] private Transform exitPoint;
 
@@ -404,7 +405,9 @@ public class CustomerController : NetworkBehaviour
             {
                 Debug.Log($"{gameObject.name} ran out of patience!");
 
-                ChangeState(CustomerState.Leaving); // add loss later
+                ChangeState(CustomerState.Leaving);
+
+                masterManager.gameStateManager.LoseByPatience();
             }
         }
     }

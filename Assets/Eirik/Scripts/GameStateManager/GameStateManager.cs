@@ -6,7 +6,9 @@ public class GameStateManager : MonoBehaviour
     public enum GameState
     {
         Preparation,
-        Open,
+        OpeningRush,
+        RegularService,
+        ClosingRush,
         Closing,
         Victory,
         Defeat
@@ -17,9 +19,29 @@ public class GameStateManager : MonoBehaviour
     [SerializeField] private SuspicionManager suspicionManager;
     [SerializeField] private PlaytestWaveManager waveManager;
 
+    /*
     [Header("Day Settings")]
     [SerializeField] private float preparationDuration = 30f;
     [SerializeField] private float dayDuration = 300f;
+    */
+
+    [Header("Preparation Settings")]
+    [SerializeField] private float preparationDuration = 30f;
+
+    [Header("Opening Rush Settings")]
+    [SerializeField] private float openingRushDuration = 90f;
+    [SerializeField] private float openingRushInterval = 3f;
+    [SerializeField] private int openingRushMaxCustomers = 6;
+
+    [Header("Regular Service Settings")]
+    [SerializeField] private float regularServiceDuration = 120f;
+    [SerializeField] private float regularServiceInterval = 10f;
+    [SerializeField] private int regularServiceMaxCustomers = 3;
+
+    [Header("Closing Rush Settings")]
+    [SerializeField] private float closingRushDuration = 60f;
+    [SerializeField] private float closingRushInterval = 2f;
+    [SerializeField] private int closingRushMaxCustomers = 8;
 
     [Header("Game State")]
     [SerializeField] private GameState currentState;
@@ -53,17 +75,28 @@ public class GameStateManager : MonoBehaviour
             case GameState.Preparation:
                 stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
 
-                if (stateTimer <= 0f) ChangeState(GameState.Open);
+                if (stateTimer <= 0f) ChangeState(GameState.OpeningRush);
                 break;
 
-            case GameState.Open:
+            case GameState.OpeningRush:
+                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+
+                if (stateTimer <= 0f) ChangeState(GameState.RegularService);
+                break;
+
+            case GameState.RegularService:
+                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+
+                if (stateTimer <= 0f) ChangeState(GameState.ClosingRush);
+                break;
+
+            case GameState.ClosingRush:
                 stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
 
                 if (stateTimer <= 0f) ChangeState(GameState.Closing);
                 break;
 
             case GameState.Closing:
-
                 if (waveManager.HasActiveCustomers) break;
 
                 if (economyManager.HasEnoughMoney())
@@ -74,7 +107,6 @@ public class GameStateManager : MonoBehaviour
                 {
                     LoseByBankruptcy();
                 }
-
                 break;
         }
     }
@@ -89,28 +121,43 @@ public class GameStateManager : MonoBehaviour
         {
             case GameState.Preparation:
                 stateTimer = preparationDuration;
+
                 waveManager.SetWaveEnabled(false);
                 break;
 
-            case GameState.Open:
-                stateTimer = dayDuration;
+            case GameState.OpeningRush:
+                stateTimer = openingRushDuration;
+
+                waveManager.SetWaveSettings(openingRushInterval,openingRushMaxCustomers);
+
+                waveManager.SetWaveEnabled(true);
+                break;
+
+            case GameState.RegularService:
+                stateTimer = regularServiceDuration;
+
+                waveManager.SetWaveSettings(regularServiceInterval,regularServiceMaxCustomers);
+
+                waveManager.SetWaveEnabled(true);
+                break;
+
+            case GameState.ClosingRush:
+                stateTimer = closingRushDuration;
+
+                waveManager.SetWaveSettings(closingRushInterval,closingRushMaxCustomers);
+
                 waveManager.SetWaveEnabled(true);
                 break;
 
             case GameState.Closing:
-                waveManager.SetWaveEnabled(false);
-                break;
-
             case GameState.Victory:
-                waveManager.SetWaveEnabled(false);
-                break;
-
             case GameState.Defeat:
                 waveManager.SetWaveEnabled(false);
                 break;
         }
 
         OnGameStateChanged?.Invoke();
+
         Debug.Log($"Game state changed to: {currentState}");
     }
 
