@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2799004032
+  GlobalObjectIdHash: 1611384367
   InScenePlacedSourceGlobalObjectIdHash: 1435231819
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -304,7 +304,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7021411492435444354}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 56acf163a82942842b111f7919cc55c1, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

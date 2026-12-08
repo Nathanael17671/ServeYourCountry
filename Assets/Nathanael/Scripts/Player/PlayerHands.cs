@@ -24,13 +24,21 @@ public class PlayerHands : NetworkBehaviour
         {
             return;
         }
-
-        if (other.gameObject.CompareTag("Table"))
+        if (!other.gameObject.CompareTag("Table"))
         {
-            currentTableCollider = other;
-            tableScript = currentTableCollider.GetComponent<TableColider>().mainTableScript;
-            other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(true);
+            return;
         }
+
+        if (currentTableCollider != null && other != currentTableCollider)
+        {
+            currentTableCollider.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(false);
+            currentTableCollider = null;
+            tableScript = null;
+        }
+        currentTableCollider = other;
+        tableScript = currentTableCollider.GetComponent<TableColider>().mainTableScript;
+        other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(true);
+
     }
 
     void OnTriggerExit(Collider other)
