@@ -2072,7 +2072,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &184225243
 Transform:
   m_ObjectHideFlags: 0
@@ -14715,8 +14715,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 246064232}
     - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: closingRushDuration
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: openingRushDuration
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: preparationDuration
-      value: 10
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: customerPatiencePanel
@@ -14726,6 +14734,10 @@ PrefabInstance:
       propertyPath: insufficientMoneyPanel
       value: 
       objectReference: {fileID: 1563140489}
+    - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: regularServiceDuration
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 2121466826272212102, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: regularServiceInterval
       value: 7
@@ -14852,7 +14864,7 @@ PrefabInstance:
       objectReference: {fileID: 1810467322}
     - target: {fileID: 5302517195216450476, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: servicePoints.Array.size
-      value: 5
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5302517195216450476, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: 'servicePoints.Array.data[0]'
@@ -14874,6 +14886,18 @@ PrefabInstance:
       propertyPath: 'servicePoints.Array.data[4]'
       value: 
       objectReference: {fileID: 1549854100}
+    - target: {fileID: 5302517195216450476, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: 'servicePoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 184225244}
+    - target: {fileID: 5302517195216450476, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: 'servicePoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1847010054}
+    - target: {fileID: 5302517195216450476, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: 'servicePoints.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2081191976}
     - target: {fileID: 5309896780579202387, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: queuePoints.Array.size
       value: 3
@@ -28103,7 +28127,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1847010053
 Transform:
   m_ObjectHideFlags: 0
@@ -31233,7 +31257,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2081191975
 Transform:
   m_ObjectHideFlags: 0
