@@ -1,7 +1,10 @@
-using UnityEngine;
 using System;
+using Unity.Netcode;
+using Unity.Services.Relay.Models;
+using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
 
-public class GameStateManager : MonoBehaviour
+public class GameStateManager : NetworkBehaviour
 {
     public enum GameState
     {
@@ -13,6 +16,16 @@ public class GameStateManager : MonoBehaviour
         Victory,
         Defeat
     }
+
+    public enum EndGameReason
+    {
+        Victory,
+        Suspicion,
+        Bankruptcy,
+        Patience
+    }
+
+
 
     [Header("References")]
     [SerializeField] private EconomyManager economyManager;
@@ -44,8 +57,8 @@ public class GameStateManager : MonoBehaviour
     [SerializeField] private int closingRushMaxCustomers = 8;
 
     [Header("Game State")]
-    [SerializeField] private GameState currentState;
-    [SerializeField] private float stateTimer;
+    private NetworkVariable<GameState> currentState = new NetworkVariable<GameState>(GameState.Preparation);
+    private NetworkVariable<float> stateTimer = new NetworkVariable<float>(0f);
 
     [Header("End Game Panels")]
     [SerializeField] private GameObject victoryPanel;
@@ -53,47 +66,64 @@ public class GameStateManager : MonoBehaviour
     [SerializeField] private GameObject insufficientMoneyPanel;
     [SerializeField] private GameObject customerPatiencePanel;
 
-    public GameState CurrentState => currentState;
-    public float StateTimer => stateTimer;
+    public GameState CurrentState => currentState.Value;
+    public float StateTimer => stateTimer.Value;
 
-    public bool IsGameOver => currentState == GameState.Victory || currentState == GameState.Defeat;
+    public bool IsGameOver => currentState.Value == GameState.Victory || currentState.Value == GameState.Defeat;
                               
     public event Action OnGameStateChanged;
 
-
-    private void Start()
+    public override void OnNetworkSpawn()
     {
+        currentState.OnValueChanged += (oldState, newState) =>
+        {
+            OnGameStateChanged?.Invoke();
+        };
+
+        if (!IsServer)
+        {
+            return;
+        }
+
         ChangeState(GameState.Preparation);
     }
 
     private void Update()
     {
-        if (IsGameOver) return;
+        if (!IsServer)
+        {
+            return;
+        }
 
-        switch (currentState)
+        if (IsGameOver)
+        {
+            return;
+        }
+
+        switch (currentState.Value)
         {
             case GameState.Preparation:
-                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+                stateTimer.Value = Mathf.Max(0f, stateTimer.Value - Time.deltaTime);
 
-                if (stateTimer <= 0f) ChangeState(GameState.OpeningRush);
+                if (stateTimer.Value <= 0f) ChangeState(GameState.OpeningRush);
                 break;
 
             case GameState.OpeningRush:
-                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+                stateTimer.Value = Mathf.Max(0f, stateTimer.Value - Time.deltaTime);
 
-                if (stateTimer <= 0f) ChangeState(GameState.RegularService);
+                if (stateTimer.Value <= 0f) ChangeState(GameState.RegularService);
                 break;
 
             case GameState.RegularService:
-                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+                stateTimer.Value = Mathf.Max(0f, stateTimer.Value - Time.deltaTime);
 
-                if (stateTimer <= 0f) ChangeState(GameState.ClosingRush);
+                if (stateTimer.Value <= 0f) ChangeState(GameState.ClosingRush);
                 break;
 
             case GameState.ClosingRush:
-                stateTimer = Mathf.Max(0f, stateTimer - Time.deltaTime);
+                stateTimer.Value = Mathf.Max(0f, stateTimer.Value - Time.deltaTime);
 
-                if (stateTimer <= 0f) ChangeState(GameState.Closing);
+                if (stateTimer.Value <= 0f) ChangeState(GameState.Closing);
                 break;
 
             case GameState.Closing:
@@ -113,20 +143,20 @@ public class GameStateManager : MonoBehaviour
 
     private void ChangeState(GameState newState)
     {
-        currentState = newState;
+        currentState.Value = newState;
 
-        stateTimer = 0f;
+        stateTimer.Value = 0f;
 
         switch (newState)
         {
             case GameState.Preparation:
-                stateTimer = preparationDuration;
+                stateTimer.Value = preparationDuration;
 
                 waveManager.SetWaveEnabled(false);
                 break;
 
             case GameState.OpeningRush:
-                stateTimer = openingRushDuration;
+                stateTimer.Value = openingRushDuration;
 
                 waveManager.SetWaveSettings(openingRushInterval,openingRushMaxCustomers);
 
@@ -134,7 +164,7 @@ public class GameStateManager : MonoBehaviour
                 break;
 
             case GameState.RegularService:
-                stateTimer = regularServiceDuration;
+                stateTimer.Value = regularServiceDuration;
 
                 waveManager.SetWaveSettings(regularServiceInterval,regularServiceMaxCustomers);
 
@@ -142,7 +172,7 @@ public class GameStateManager : MonoBehaviour
                 break;
 
             case GameState.ClosingRush:
-                stateTimer = closingRushDuration;
+                stateTimer.Value = closingRushDuration;
 
                 waveManager.SetWaveSettings(closingRushInterval,closingRushMaxCustomers);
 
@@ -156,45 +186,39 @@ public class GameStateManager : MonoBehaviour
                 break;
         }
 
-        OnGameStateChanged?.Invoke();
-
-        Debug.Log($"Game state changed to: {currentState}");
+        Debug.Log($"Game state changed to: {currentState.Value}");
     }
 
     public void VictoryScreen()
     {
-        if (IsGameOver) return;
+        if (!IsServer || IsGameOver) return;
 
         ChangeState(GameState.Victory);
-
-        victoryPanel.SetActive(true);
+        ShowEndPanelClientRpc(EndGameReason.Victory);
     }
 
     public void LoseBySuspicion()
     {
-        if (IsGameOver) return;
+        if (!IsServer || IsGameOver) return;
 
         ChangeState(GameState.Defeat);
-
-        discoveredPanel.SetActive(true);
+        ShowEndPanelClientRpc(EndGameReason.Suspicion);
     }
 
     public void LoseByBankruptcy()
     {
-        if (IsGameOver) return;
+        if (!IsServer || IsGameOver) return;
 
         ChangeState(GameState.Defeat);
-
-        insufficientMoneyPanel.SetActive(true);
+        ShowEndPanelClientRpc(EndGameReason.Bankruptcy);
     }
 
     public void LoseByPatience()
     {
-        if (IsGameOver) return;
+        if (!IsServer || IsGameOver) return;
 
         ChangeState(GameState.Defeat);
-
-        customerPatiencePanel.SetActive(true);
+        ShowEndPanelClientRpc(EndGameReason.Patience);
     }
 
     private void OnEnable()
@@ -209,5 +233,25 @@ public class GameStateManager : MonoBehaviour
         if (suspicionManager == null) return;
 
         suspicionManager.OnMaxStrikesReached -= LoseBySuspicion;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ShowEndPanelClientRpc(EndGameReason reason)
+    {
+        switch (reason)
+        {
+            case EndGameReason.Victory:
+                victoryPanel.SetActive(true);
+                break;
+            case EndGameReason.Suspicion:
+                discoveredPanel.SetActive(true);
+                break;
+            case EndGameReason.Bankruptcy:
+                insufficientMoneyPanel.SetActive(true);
+                break;
+            case EndGameReason.Patience:
+                customerPatiencePanel.SetActive(true);
+                break;
+        }
     }
 }
