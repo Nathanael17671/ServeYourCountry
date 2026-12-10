@@ -1068,7 +1068,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fade
   imageRenderer: {fileID: 3561804992189798985}
-  fadeDuration: 10
+  fadeStartDelay: 5
+  fadeDuration: 7.5
   startColor: {r: 1, g: 1, b: 1, a: 1}
   endColor: {r: 1, g: 1, b: 1, a: 0}
 --- !u!1 &7516758809630664056

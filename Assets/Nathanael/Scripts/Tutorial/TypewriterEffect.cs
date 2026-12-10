@@ -115,7 +115,7 @@ public class Typewriter : MonoBehaviour
         
         if (loadNextLevel)
         {
-            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer);
+            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
             yield return new WaitForSeconds(fadeTimer);
             SceneManager.LoadScene(nextLevelName);
         }

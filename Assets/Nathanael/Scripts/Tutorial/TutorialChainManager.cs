@@ -41,7 +41,7 @@ public class TutorialChainManager : MonoBehaviour
         
         if (loadNextLevel)
         {
-            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer);
+            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
             Debug.Log("Wait for fade: " + fadeTimer + " Seconds");
             yield return new WaitForSeconds(fadeTimer);
             Debug.Log("Load scene: " + nextLevelName);

@@ -55,7 +55,7 @@ public class CharacterSelectReady : NetworkBehaviour
     {
         Debug.Log("Start Game");
         
-        fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer);
+        fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
         Debug.Log("Wait for fade: " + fadeTimer + " Seconds");
         yield return new WaitForSeconds(fadeTimer);
         Debug.Log("Load scene: " + desiredScene);
