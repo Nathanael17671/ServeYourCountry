@@ -19,8 +19,8 @@ public class WorkbenchScript : MonoBehaviour
     internal bool hasValidRecipe;
     internal bool canPickupPutDown = true;
 
-    private ToggleActivationTable toggleActivationTableScript;
-    private PlayerInteractionTable playerInteractionTableScript;
+    internal ToggleActivationTable toggleActivationTableScript;
+    internal PlayerInteractionTable playerInteractionTableScript;
     private AlwaysActiveTable alwaysActiveTableScript;
     
     void Start()

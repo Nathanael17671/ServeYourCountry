@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -6,6 +7,12 @@ using UnityEngine.SceneManagement;
 public class CharacterSelectReady : NetworkBehaviour
 {
     [SerializeField] private string desiredScene;
+    
+    [Header("Start Game - Fade")]
+    [SerializeField] private Fade fadeScript;
+    [SerializeField] private float fadeTimer = 2f;
+    [SerializeField] private Color fadeColorStart = new Color(0, 0, 0, 0);
+    [SerializeField] private Color fadeColorEnd = new Color(0, 0, 0, 1);
 
     private Dictionary<ulong, bool> playerReadyDictionary;
 
@@ -40,8 +47,19 @@ public class CharacterSelectReady : NetworkBehaviour
 
         if (allClientReady)
         {
-            ServeYourCountryLobbyScript.Instance.DeleteLobby();
-            NetworkManager.Singleton.SceneManager.LoadScene(desiredScene, LoadSceneMode.Single);
+            StartCoroutine(StartGame());
         }
+    }
+
+    public IEnumerator StartGame()
+    {
+        Debug.Log("Start Game");
+        
+        fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer);
+        Debug.Log("Wait for fade: " + fadeTimer + " Seconds");
+        yield return new WaitForSeconds(fadeTimer);
+        Debug.Log("Load scene: " + desiredScene);
+        ServeYourCountryLobbyScript.Instance.DeleteLobby();
+        NetworkManager.Singleton.SceneManager.LoadScene(desiredScene, LoadSceneMode.Single);
     }
 }
