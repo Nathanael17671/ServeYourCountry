@@ -124,6 +124,6 @@ public class PlayerMovementScript : NetworkBehaviour
             ? Mathf.Clamp01(velocity.magnitude / moveSpeed)
             : 0f;
 
-        animationController.SetMovement(normalizedSpeed);
+        animationController.SetMovement(Input.GetKey(KeyCode.T) ? 1f : normalizedSpeed);
     }
 }

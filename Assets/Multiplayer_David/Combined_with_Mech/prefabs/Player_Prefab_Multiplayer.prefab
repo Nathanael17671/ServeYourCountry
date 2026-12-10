@@ -159,7 +159,6 @@ GameObject:
   - component: {fileID: 760630816146219875}
   - component: {fileID: 4227511961028315904}
   - component: {fileID: 488741145561774984}
-  - component: {fileID: -791160830330696956}
   m_Layer: 0
   m_Name: Player_Prefab_Multiplayer
   m_TagString: Untagged
@@ -197,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1611384367
+  GlobalObjectIdHash: 2799004032
   InScenePlacedSourceGlobalObjectIdHash: 1435231819
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -337,6 +336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHands
   ShowTopMostFoldoutHeaderGroup: 1
+  animationController: {fileID: 488741145561774984}
   heldItem: {fileID: 0}
   itemHoldPoint: {fileID: 1757749604924162148}
   progressCooldown: 0.25
@@ -352,30 +352,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3649c485848c9e4f9a0d625f0dd1e96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
-  animator: {fileID: -791160830330696956}
+  animator: {fileID: 676584795823207004}
   speedDampTime: 0.1
---- !u!95 &-791160830330696956
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7021411492435444354}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 1f52b484df399c54c8a890239412d4e8, type: 3}
-  m_Controller: {fileID: 9100000, guid: 641c3d664e736094eb5d3fe4443930bc, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8337034148819051362
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,5 +517,10 @@ PrefabInstance:
 --- !u!4 &474602808909220893 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2877610088921059765, guid: 880d660f09e710b47b2e642a97bf7a9f, type: 3}
+  m_PrefabInstance: {fileID: 2412086190532959656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &676584795823207004 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2889839630422601716, guid: 880d660f09e710b47b2e642a97bf7a9f, type: 3}
   m_PrefabInstance: {fileID: 2412086190532959656}
   m_PrefabAsset: {fileID: 0}

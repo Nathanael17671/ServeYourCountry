@@ -17,7 +17,7 @@ public class Test : MonoBehaviour
     {
         if (animationController == null)
             return;
-
+        /*
         // Pickup
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -46,5 +46,7 @@ public class Test : MonoBehaviour
         {
             animationController.SetInteracting(false);
         }
+
+        */
     }
 }

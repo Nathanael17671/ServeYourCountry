@@ -16,6 +16,8 @@ public class PlayerHands : NetworkBehaviour
     public float progressCooldown = 0.25f;
     private float currentProgressCooldown;
 
+    private bool isHoldAnimationActive;
+
     void Awake()
     {
         masterManager = FindAnyObjectByType<MasterManager>();
@@ -55,38 +57,74 @@ public class PlayerHands : NetworkBehaviour
             currentTableCollider = null;
             tableScript = null;
             other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(false);
+            UpdateHoldAnimation(false);
         }
     }
+
 
     void Update()
     {
         if (!IsOwner)
+            return;
+
+        if (currentProgressCooldown > 0)
+            currentProgressCooldown -= Time.deltaTime;
+
+        // Stop the hold animation if Q is released,
+        // even when the player is no longer near a table.
+        if (Input.GetKeyUp(KeyCode.Q))
         {
+            UpdateHoldAnimation(false);
+        }
+
+        // No table available
+        if (currentTableCollider == null || tableScript == null)
+        {
+            UpdateHoldAnimation(false);
             return;
         }
 
-        // if (mainTableScript.masterManager.pauseManager.isPaused) return;
-        if (currentProgressCooldown > 0)
-            currentProgressCooldown -= Time.deltaTime;
-        
-        if (currentTableCollider != null)
+        // Pickup / Put down
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                Grab();
-            }
+            Grab();
+        }
 
-            if (Input.GetKeyDown(KeyCode.Q))
-            {
-                UsePress();
-            }
+        // Temporary check for hold interactions
+        bool canHold =
+            tableScript.tableType == TableType.Workbench &&
+            tableScript.HasItemOnTable();
 
-            if (Input.GetKey(KeyCode.Q))
+        // Q pressed
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            // Keep the existing gameplay behavior
+            UsePress();
+
+            // Only use the press animation when the
+            // hold animation isn't appropriate.
+            if (!canHold)
             {
-                UseHold();
+                PlayPressAnimationRpc();
             }
         }
+
+        // Q held
+        if (Input.GetKey(KeyCode.Q) && canHold)
+        {
+            // Keep the existing processing logic
+            UseHold();
+
+            // Start the hold animation
+            UpdateHoldAnimation(true);
+        }
+        else
+        {
+            // Stop when released or no longer valid
+            UpdateHoldAnimation(false);
+        }
     }
+
 
     private void LateUpdate()
     {
@@ -222,10 +260,14 @@ public class PlayerHands : NetworkBehaviour
                 netTransform.enabled = true;
             }
         }
+
         if (heldItem != null && heldItem.GetComponent<NetworkObject>().NetworkObjectId == oldItemId)
         {
             heldItem = null;
+
+            if (animationController != null) animationController.SetCarrying(false);  
         }
+
         ClearHeldItemClientRpc(oldItemId);
     }
 
@@ -265,11 +307,18 @@ public class PlayerHands : NetworkBehaviour
                 netTransform.enabled = true;
             }
         }
+
+        bool clearedItem = false;
+
         if (heldItem != null && heldItem.GetComponent<NetworkObject>().NetworkObjectId == oldItemId)
         {
             heldItem = null;
+            clearedItem = true;
+        }
 
-            if (animationController != null) animationController.SetCarrying(false);
+        if (clearedItem && animationController != null)
+        {
+            animationController.SetCarrying(false);
         }
     }
 
@@ -299,6 +348,7 @@ public class PlayerHands : NetworkBehaviour
 
             if (animationController != null)
             {
+                animationController.PlayPickup();
                 animationController.SetCarrying(true);
             }
         }
@@ -326,5 +376,29 @@ public class PlayerHands : NetworkBehaviour
             currentProgressCooldown = progressCooldown;
             tableScript.InteractHold();
         }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayPressAnimationRpc()
+    {
+        if (animationController != null)
+            animationController.PlayInteractPress();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SetHoldAnimationRpc(bool active)
+    {
+        if (animationController != null)
+            animationController.SetInteracting(active);
+    }
+
+    private void UpdateHoldAnimation(bool shouldHold)
+    {
+        if (isHoldAnimationActive == shouldHold)
+            return;
+
+        isHoldAnimationActive = shouldHold;
+
+        SetHoldAnimationRpc(shouldHold);
     }
 }
