@@ -1786,7 +1786,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2108423132}
         m_TargetAssemblyTypeName: ServeYourCountryLobbyScript, Assembly-CSharp
         m_MethodName: OnApplicationQuit
         m_Mode: 1
