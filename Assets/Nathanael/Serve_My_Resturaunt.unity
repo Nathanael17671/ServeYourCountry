@@ -1317,7 +1317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
-  playerPrefab: {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
+  playerPrefabs: []
 --- !u!1001 &1140109472
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2647,9 +2647,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1735869079991376403, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_Name
       value: Managers
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
