@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Unity.Netcode;
 
 public class InteractionDetector : MonoBehaviour
 {
@@ -100,6 +101,9 @@ public class InteractionDetector : MonoBehaviour
                     return;
                 if (mainTableScript.tableItemScript.containerScript.ingridientIDList[0] != IngridientID.Bread)
                     return;
+                mainTableScript.tableItemScript.containerScript.ClearItems();
+                mainTableScript.tableItemGameobject.GetComponent<NetworkObject>().Despawn();
+                mainTableScript.ClearTableClientRpc();
                 tutorialChain.interacted = true;
             break;
             case TutorialDetectionType.GatherContraband:
