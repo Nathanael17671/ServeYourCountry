@@ -6,24 +6,26 @@ using UnityEngine.UI;
 public class Fade : MonoBehaviour
 {
     [SerializeField] private Image imageRenderer;
-    [SerializeField] private float fadeDuration = 2; 
+    [SerializeField] private float fadeStartDelay = 0f; 
+    [SerializeField] private float fadeDuration = 2f; 
     [SerializeField] private Color startColor = new Color(1, 1, 1, 1);
     [SerializeField] private Color endColor = new Color(1, 1, 1, 0);
 
     void Start()
     {
         imageRenderer.gameObject.SetActive(true);
-        FadeColor(startColor, endColor, fadeDuration);
+        FadeColor(startColor, endColor, fadeDuration, fadeStartDelay);
     }
 
-    public void FadeColor(Color fromColor, Color toColor, float duration)
+    public void FadeColor(Color fromColor, Color toColor, float duration, float startDelay)
     {
         imageRenderer.gameObject.SetActive(true);
-        StartCoroutine(FadeColorCoroutine(fromColor, toColor, duration));
+        StartCoroutine(FadeColorCoroutine(fromColor, toColor, duration, startDelay));
     }
 
-    IEnumerator FadeColorCoroutine(Color fromColor, Color toColor, float duration)
+    IEnumerator FadeColorCoroutine(Color fromColor, Color toColor, float duration, float startDelay)
     {
+        yield return new WaitForSeconds(startDelay);
         float elapsed = 0f;
 
         while (elapsed < duration)
