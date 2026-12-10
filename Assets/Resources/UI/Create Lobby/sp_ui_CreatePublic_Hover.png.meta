@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c3722eed2bcfe744aab54f7bf6c3cff4
+guid: 39b94dc27f9b6044492b45dcb6695e46
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4987472303888777096
-    second: Options_Hover_0
+      213: -2896402254235852787
+    second: sp_ui_CreatePublic_Hover_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Options_Hover_0
+      name: sp_ui_CreatePublic_Hover_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 450
-        height: 190
+        width: 423
+        height: 144
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8704c974d50f8cab0800000000000000
-      internalID: -4987472303888777096
+      spriteID: d00a1adde79edc7d0800000000000000
+      internalID: -2896402254235852787
       vertices: []
       indices: 
       edges: []

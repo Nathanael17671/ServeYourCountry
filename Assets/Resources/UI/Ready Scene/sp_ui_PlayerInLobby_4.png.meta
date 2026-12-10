@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6a01d3c8319288141b2bbad1cf4add91
+guid: fbee0b744b2bda747824eac057e0741a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6928801907055697150
-    second: Options_Idle_0
+      213: -798819043346582998
+    second: sp_ui_PlayerInLobby_4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Options_Idle_0
+      name: sp_ui_PlayerInLobby_4_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 450
-        height: 190
+        width: 407
+        height: 337
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: efc9a15cf9c082060800000000000000
-      internalID: 6928801907055697150
+      spriteID: a227289ff460ae4f0800000000000000
+      internalID: -798819043346582998
       vertices: []
       indices: 
       edges: []
