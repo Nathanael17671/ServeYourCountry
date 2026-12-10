@@ -476,6 +476,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2666700544291667293}
     m_Modifications:
+    - target: {fileID: 1846867923232122971, guid: fb1e39336c3fe024f9cf65b829e3d8ac, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faa2dc4d9ddf4974ea585ffb01754959, type: 2}
     - target: {fileID: 2539053284192652174, guid: fb1e39336c3fe024f9cf65b829e3d8ac, type: 3}
       propertyPath: m_Name
       value: Toolbench01
