@@ -1,7 +1,4 @@
-using System;
-using System.Globalization;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Unity.Netcode;
 
 public class PlayerInGameMenu : NetworkBehaviour
