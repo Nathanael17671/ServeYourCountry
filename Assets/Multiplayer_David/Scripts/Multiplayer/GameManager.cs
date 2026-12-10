@@ -1,12 +1,11 @@
 using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.SceneManagement;
-using System;
 using System.Collections.Generic;
 
 public class GameManager : NetworkBehaviour
 {
-    [SerializeField] private Transform playerPrefab;
+    [SerializeField] private List<Transform> playerPrefabs;
 
     public override void OnNetworkSpawn()
     {
@@ -18,7 +17,7 @@ public class GameManager : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        if (IsServer)
+        if (IsServer && NetworkManager.Singleton != null)
         {
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= CheckAllReady;
         }
@@ -33,9 +32,27 @@ public class GameManager : NetworkBehaviour
             if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null)
                 continue;
 
-            Transform playerTransform = Instantiate(playerPrefab);
+            int playerIndex = GetPlayerIndexFromClientId(clientId);
+            Transform prefabToSpawn = playerPrefabs[playerIndex];
 
+            Transform playerTransform = Instantiate(prefabToSpawn);
             playerTransform.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
         }
+    }
+
+    private int GetPlayerIndexFromClientId(ulong clientId)
+    {
+        if (ServeYourCountryMultiplayer.Instance != null)
+        {
+            for (int i = 0; i < ServeYourCountryMultiplayer.Instance.playerDataNetworkList.Count; i++)
+            {
+                if (ServeYourCountryMultiplayer.Instance.playerDataNetworkList[i].clientId == clientId)
+                {
+                    return Mathf.Clamp(i, 0, playerPrefabs.Count - 1);
+                }
+            }
+        }
+
+        return 0;
     }
 }

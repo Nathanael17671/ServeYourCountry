@@ -160,7 +160,7 @@ GameObject:
   - component: {fileID: 4227511961028315904}
   - component: {fileID: 488741145561774984}
   m_Layer: 0
-  m_Name: Player_Prefab_Multiplayer
+  m_Name: Player_1_Prefab_Multiplayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2799004032
+  GlobalObjectIdHash: 1611384367
   InScenePlacedSourceGlobalObjectIdHash: 1435231819
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
