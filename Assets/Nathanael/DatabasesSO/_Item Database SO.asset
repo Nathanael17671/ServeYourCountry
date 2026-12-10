@@ -44,7 +44,7 @@ MonoBehaviour:
   ingridients:
   - Name: Contraband Part 1
     ingridientID: 1
-    Prefab: {fileID: 3414891189287419699, guid: 40b4c3e00e1555d469fdbbb23a4a9197, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: a1c3f743e2ef2664c91a14aff2d3515b, type: 3}
     containsContraband: 1
     isSuspicious: 1
     placementData:
@@ -59,7 +59,7 @@ MonoBehaviour:
     canBeStoredIn: 
   - Name: Contraband Part 2
     ingridientID: 2
-    Prefab: {fileID: 3414891189287419699, guid: 3cf40fe20ea077b4ba5bafaa2d9bbb5b, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: ed5947f25ce52e247b77c1dce49091d5, type: 3}
     containsContraband: 1
     isSuspicious: 1
     placementData:
@@ -134,7 +134,7 @@ MonoBehaviour:
     canBeStoredIn: 02000000
   - Name: Unbeat Dough
     ingridientID: 11
-    Prefab: {fileID: 3414891189287419699, guid: fb902af18f7c2b54cb3a3243e5779486, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: 2af458b409e1c6a499a64fefb93e19f0, type: 3}
     containsContraband: 0
     isSuspicious: 0
     placementData:
@@ -149,7 +149,7 @@ MonoBehaviour:
     canBeStoredIn: 
   - Name: Dough
     ingridientID: 7
-    Prefab: {fileID: 3414891189287419699, guid: 6cda9e287630add4d8ac4c3f460a34df, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: 2a74edaec61dc624691759b94e240206, type: 3}
     containsContraband: 0
     isSuspicious: 0
     placementData:
@@ -164,7 +164,7 @@ MonoBehaviour:
     canBeStoredIn: 
   - Name: C_Dough
     ingridientID: 8
-    Prefab: {fileID: 3414891189287419699, guid: ba4ad3359617f2b4889e42f2ad362de8, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: a4ac59c62aa74eb42a654aef473361b1, type: 3}
     containsContraband: 1
     isSuspicious: 1
     placementData:
@@ -179,7 +179,7 @@ MonoBehaviour:
     canBeStoredIn: 
   - Name: Bread
     ingridientID: 9
-    Prefab: {fileID: 3414891189287419699, guid: 664392d57cab5a34bb0b06d936766012, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: 39230f658d2e2b84b9aca52a77d2c3d9, type: 3}
     containsContraband: 0
     isSuspicious: 0
     placementData:
@@ -194,7 +194,7 @@ MonoBehaviour:
     canBeStoredIn: 01000000
   - Name: C_Bread
     ingridientID: 10
-    Prefab: {fileID: 3414891189287419699, guid: 515486c27a8af3e479b9973c1616e97d, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: 9e15d08fa2181ab4ca8e2569b1d1ec86, type: 3}
     containsContraband: 1
     isSuspicious: 0
     placementData:
