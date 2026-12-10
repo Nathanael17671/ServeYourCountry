@@ -104,7 +104,7 @@ MonoBehaviour:
     canBeStoredIn: 
   - Name: Water
     ingridientID: 4
-    Prefab: {fileID: 3414891189287419699, guid: 1712880a3729af545a8cce008c358883, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: 6834513ae7e407c459d5803bdcd675d0, type: 3}
     containsContraband: 0
     isSuspicious: 0
     placementData:
@@ -119,7 +119,7 @@ MonoBehaviour:
     canBeStoredIn: 02000000
   - Name: Flour
     ingridientID: 5
-    Prefab: {fileID: 3414891189287419699, guid: ee5cca2987421fd479891c067b0d303c, type: 3}
+    Prefab: {fileID: 3414891189287419699, guid: c5fc95cb1d4f81c4b9629a15557e069a, type: 3}
     containsContraband: 0
     isSuspicious: 0
     placementData:
