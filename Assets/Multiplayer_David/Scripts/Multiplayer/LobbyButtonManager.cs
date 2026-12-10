@@ -33,6 +33,13 @@ public class LobbyButtonManager : MonoBehaviour
         SceneManager.LoadScene("MainMenuLobby");
     }
 
+    public async void OnRetryButton()
+    {
+        await ServeYourCountryLobbyScript.Instance.LeaveLobby();
+
+        SceneManager.LoadScene("Eirik_Testing");
+    }
+
     public async void OnTutorial()
     {
         if (isStartingTutorial) return;
