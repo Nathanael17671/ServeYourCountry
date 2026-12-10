@@ -651,6 +651,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 737368985287945815, guid: fe51d173d78e04048a5f02506d2085f4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faa2dc4d9ddf4974ea585ffb01754959, type: 2}
     - target: {fileID: 7594865713567064356, guid: fe51d173d78e04048a5f02506d2085f4, type: 3}
       propertyPath: m_Name
       value: Oven01

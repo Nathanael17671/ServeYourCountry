@@ -469,10 +469,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1672333909036689226, guid: d4f74600877404049b0ba79db481e1db, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faa2dc4d9ddf4974ea585ffb01754959, type: 2}
     - target: {fileID: 5208499806720335472, guid: d4f74600877404049b0ba79db481e1db, type: 3}
       propertyPath: m_Name
       value: Mixing_statioon_combined_Animated_WheelFix1
       objectReference: {fileID: 0}
+    - target: {fileID: 8066621042804301405, guid: d4f74600877404049b0ba79db481e1db, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faa2dc4d9ddf4974ea585ffb01754959, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
