@@ -403,6 +403,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4084297524866620469, guid: f12fe40bbbc0eae4f8908868ee29ca7f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8431fda45a09184fbf9dd8df7c3378a, type: 2}
     - target: {fileID: 4115983342234089043, guid: f12fe40bbbc0eae4f8908868ee29ca7f, type: 3}
       propertyPath: m_Name
       value: Counter02
