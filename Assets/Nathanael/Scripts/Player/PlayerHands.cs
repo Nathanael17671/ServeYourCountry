@@ -25,27 +25,23 @@ public class PlayerHands : NetworkBehaviour
         if (animationController == null) animationController = GetComponentInChildren<PlayerAnimationController>();    
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerStay(Collider other)
     {
-        if (!IsOwner)
+        if (!IsOwner || !other.CompareTag("Table")) return;
+
+        // Already tracking this table; make sure indicator stays active
+        if (other == currentTableCollider && tableScript != null)
         {
-            return;
-        }
-        if (!other.gameObject.CompareTag("Table"))
-        {
+            tableScript.SetIndicatorActive(true);
             return;
         }
 
-        if (currentTableCollider != null && other != currentTableCollider)
+        if (currentTableCollider == null && other.TryGetComponent(out TableColider tableCol))
         {
-            currentTableCollider.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(false);
-            currentTableCollider = null;
-            tableScript = null;
+            currentTableCollider = other;
+            tableScript = tableCol.mainTableScript;
+            tableScript.SetIndicatorActive(true);
         }
-        currentTableCollider = other;
-        tableScript = currentTableCollider.GetComponent<TableColider>().mainTableScript;
-        other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(true);
-
     }
 
     void OnTriggerExit(Collider other)

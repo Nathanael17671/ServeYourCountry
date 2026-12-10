@@ -46,12 +46,11 @@ public class MainTableScript : NetworkBehaviour
         masterManager = FindAnyObjectByType<MasterManager>();
         tableValidityChecker = masterManager.tableValidityChecker;
         recipeChecker = masterManager.recipeChecker;
+        SetIndicatorActive(false); // Set default state before network spawn
     }
 
     public override void OnNetworkSpawn()
     {
-        SetIndicatorActive(false);
-
         if (tableType == TableType.Workbench)
         {
             workbenchScript = GetComponent<WorkbenchScript>();
