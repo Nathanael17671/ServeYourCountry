@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3624136595
+  GlobalObjectIdHash: 3884452862
   InScenePlacedSourceGlobalObjectIdHash: 3884452862
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -357,8 +357,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27862733b80249b4fb2bf5a276d95b56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EconomyManager
+  ShowTopMostFoldoutHeaderGroup: 1
   requiredMoney: 100
-  currentMoney: 0
   baseOrderReward: 10
   maxPatienceBonus: 2
 --- !u!114 &2121466826272212102
@@ -373,6 +373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beb5d9c103cb5d94dafb56b69f288cb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
+  ShowTopMostFoldoutHeaderGroup: 1
   economyManager: {fileID: 0}
   suspicionManager: {fileID: 0}
   waveManager: {fileID: 0}
@@ -386,8 +387,6 @@ MonoBehaviour:
   closingRushDuration: 60
   closingRushInterval: 2
   closingRushMaxCustomers: 8
-  currentState: 0
-  stateTimer: 0
   victoryPanel: {fileID: 0}
   discoveredPanel: {fileID: 0}
   insufficientMoneyPanel: {fileID: 0}
@@ -1206,7 +1205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
