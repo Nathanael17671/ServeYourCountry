@@ -254,7 +254,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
-  playerPrefab: {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
+  playerPrefabs:
+  - {fileID: 3088586778889956595, guid: 82eee3bfd257b614aacee541c64c60d1, type: 3}
+  - {fileID: 1313858995764746311, guid: 5162979dda79443458e8a8947205ff0b, type: 3}
+  - {fileID: 8812845626212736292, guid: bb32943362fc3d0468431fb5e8d5463a, type: 3}
+  - {fileID: 7503390465469485434, guid: 48a069f5e6e1a7b4393853adb0ed67f3, type: 3}
 --- !u!114 &4740299746509352515
 MonoBehaviour:
   m_ObjectHideFlags: 0
