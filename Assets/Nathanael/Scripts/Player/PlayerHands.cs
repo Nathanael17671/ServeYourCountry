@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class PlayerHands : NetworkBehaviour
 {
+    [Header("Animation")]
+    [SerializeField] private PlayerAnimationController animationController;
+
     private MasterManager masterManager;
     public GameObject heldItem;
     public GameObject itemHoldPoint;
@@ -16,6 +19,8 @@ public class PlayerHands : NetworkBehaviour
     void Awake()
     {
         masterManager = FindAnyObjectByType<MasterManager>();
+
+        if (animationController == null) animationController = GetComponentInChildren<PlayerAnimationController>();    
     }
 
     void OnTriggerEnter(Collider other)
@@ -263,6 +268,8 @@ public class PlayerHands : NetworkBehaviour
         if (heldItem != null && heldItem.GetComponent<NetworkObject>().NetworkObjectId == oldItemId)
         {
             heldItem = null;
+
+            if (animationController != null) animationController.SetCarrying(false);
         }
     }
 
@@ -289,6 +296,11 @@ public class PlayerHands : NetworkBehaviour
             }
             heldItem.transform.position = itemHoldPoint.transform.position;
             heldItem.transform.rotation = itemHoldPoint.transform.rotation;
+
+            if (animationController != null)
+            {
+                animationController.SetCarrying(true);
+            }
         }
     }
 
