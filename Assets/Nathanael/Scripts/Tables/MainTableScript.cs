@@ -357,7 +357,7 @@ public class MainTableScript : NetworkBehaviour
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void ClearTableClientRpc()
+    internal void ClearTableClientRpc()
     {
         tableItemGameobject = null;
         tableItemScript = null;
