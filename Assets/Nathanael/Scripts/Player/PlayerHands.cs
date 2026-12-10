@@ -10,7 +10,7 @@ public class PlayerHands : NetworkBehaviour
     private MasterManager masterManager;
     public GameObject heldItem;
     public GameObject itemHoldPoint;
-    private Collider currentTableCollider;
+    private readonly System.Collections.Generic.List<MainTableScript> nearbyTables = new System.Collections.Generic.List<MainTableScript>();
     private MainTableScript tableScript;
 
     public float progressCooldown = 0.25f;
@@ -27,37 +27,32 @@ public class PlayerHands : NetworkBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (!IsOwner)
-        {
-            return;
-        }
-        if (!other.gameObject.CompareTag("Table"))
-        {
-            return;
-        }
+        if (!IsOwner) return;
+        if (!other.gameObject.CompareTag("Table")) return;
 
-        if (currentTableCollider != null && other != currentTableCollider)
+        if (other.TryGetComponent(out TableColider tc) && tc.mainTableScript != null)
         {
-            currentTableCollider.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(false);
-            currentTableCollider = null;
-            tableScript = null;
+            if (!nearbyTables.Contains(tc.mainTableScript))
+            {
+                nearbyTables.Add(tc.mainTableScript);
+            }
         }
-        currentTableCollider = other;
-        tableScript = currentTableCollider.GetComponent<TableColider>().mainTableScript;
-        other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(true);
-
     }
 
     void OnTriggerExit(Collider other)
     {
         if (!IsOwner) return;
+        if (!other.gameObject.CompareTag("Table")) return;
 
-        if (other == currentTableCollider)
+        if (other.TryGetComponent(out TableColider tc) && tc.mainTableScript != null)
         {
-            currentTableCollider = null;
-            tableScript = null;
-            other.GetComponent<TableColider>().mainTableScript.SetIndicatorActive(false);
-            UpdateHoldAnimation(false);
+            nearbyTables.Remove(tc.mainTableScript);
+            if (tableScript == tc.mainTableScript)
+            {
+                tableScript.SetIndicatorActive(false);
+                tableScript = null;
+                UpdateHoldAnimation(false);
+            }
         }
     }
 
@@ -78,7 +73,7 @@ public class PlayerHands : NetworkBehaviour
         }
 
         // No table available
-        if (currentTableCollider == null || tableScript == null)
+        if (nearbyTables == null || tableScript == null)
         {
             UpdateHoldAnimation(false);
             return;
@@ -122,6 +117,40 @@ public class PlayerHands : NetworkBehaviour
         {
             // Stop when released or no longer valid
             UpdateHoldAnimation(false);
+        }
+    }
+
+    private void UpdateSelectedTable()
+    {
+        // Clean up any destroyed tables
+        nearbyTables.RemoveAll(t => t == null);
+
+        MainTableScript closestTable = null;
+        float closestDistSqr = float.MaxValue;
+
+        foreach (MainTableScript table in nearbyTables)
+        {
+            float distSqr = (table.transform.position - transform.position).sqrMagnitude;
+            if (distSqr < closestDistSqr)
+            {
+                closestDistSqr = distSqr;
+                closestTable = table;
+            }
+        }
+
+        if (closestTable != tableScript)
+        {
+            if (tableScript != null)
+            {
+                tableScript.SetIndicatorActive(false);
+            }
+
+            tableScript = closestTable;
+
+            if (tableScript != null)
+            {
+                tableScript.SetIndicatorActive(true);
+            }
         }
     }
 
