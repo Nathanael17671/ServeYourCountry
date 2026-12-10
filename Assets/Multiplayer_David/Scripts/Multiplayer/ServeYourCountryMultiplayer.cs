@@ -26,6 +26,7 @@ public class ServeYourCountryMultiplayer : NetworkBehaviour
         if (IsServer)
         {
             NetworkManager.Singleton.OnClientConnectedCallback += NetworkManager_OnClientConnectedCallback;
+            NetworkManager.Singleton.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback;
         }
     }
 
@@ -34,6 +35,7 @@ public class ServeYourCountryMultiplayer : NetworkBehaviour
         if (IsServer && NetworkManager.Singleton != null)
         {
             NetworkManager.Singleton.OnClientConnectedCallback -= NetworkManager_OnClientConnectedCallback;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
         }
     }
 
@@ -48,6 +50,18 @@ public class ServeYourCountryMultiplayer : NetworkBehaviour
         {
             clientId = clientId,
         });
+    }
+
+    private void NetworkManager_OnClientDisconnectCallback(ulong clientId)
+    {
+        for (int i = 0; i < playerDataNetworkList.Count; i++)
+        {
+            if (playerDataNetworkList[i].clientId == clientId)
+            {
+                playerDataNetworkList.RemoveAt(i);
+                break;
+            }
+        }
     }
 
     public bool IsPlayerIndexConnected(int playerIndex)
