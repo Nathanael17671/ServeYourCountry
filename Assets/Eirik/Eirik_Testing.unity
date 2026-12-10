@@ -16333,19 +16333,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 563.49994
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -389.83804
       objectReference: {fileID: 0}
     - target: {fileID: 1735869079991376403, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_Name
@@ -16593,19 +16593,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 563.49994
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -225.83804
       objectReference: {fileID: 0}
     - target: {fileID: 7038192001233122093, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_Enabled
@@ -16617,7 +16617,7 @@ PrefabInstance:
       objectReference: {fileID: 1065825518}
     - target: {fileID: 7699493970417078738, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
