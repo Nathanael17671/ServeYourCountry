@@ -1,5 +1,5 @@
 using UnityEngine;
-
+/*
 public class PauseManager : MonoBehaviour
 {
 
@@ -13,7 +13,7 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {
-        /*/
+        
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isPaused) 
@@ -25,7 +25,7 @@ public class PauseManager : MonoBehaviour
                 Pause();
             }
         }
-        /*/
+        
     }
     void Pause()
     {
@@ -39,3 +39,4 @@ public class PauseManager : MonoBehaviour
         pauseScreen.SetActive(false);
     }
 }
+*/

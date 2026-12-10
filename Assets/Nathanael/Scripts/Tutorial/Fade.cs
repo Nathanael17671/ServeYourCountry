@@ -18,6 +18,7 @@ public class Fade : MonoBehaviour
 
     public void FadeColor(Color fromColor, Color toColor, float duration)
     {
+        imageRenderer.gameObject.SetActive(true);
         StartCoroutine(FadeColorCoroutine(fromColor, toColor, duration));
     }
 
@@ -36,5 +37,9 @@ public class Fade : MonoBehaviour
         }
 
         imageRenderer.color = toColor;
+        if (toColor.a == 0)
+        {
+            imageRenderer.gameObject.SetActive(false);
+        }
     }
 }

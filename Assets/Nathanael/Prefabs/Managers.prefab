@@ -32,7 +32,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3839956395530997786}
-  - {fileID: 7741692375196475513}
+  - {fileID: 2162517697901437860}
   m_Father: {fileID: 38457406047405470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -117,7 +117,6 @@ GameObject:
   - component: {fileID: 867757789132234166}
   - component: {fileID: 7433326199477073973}
   - component: {fileID: 839048391988694635}
-  - component: {fileID: 8876059473433622519}
   - component: {fileID: 1034974588899013743}
   - component: {fileID: 4740299746509352515}
   - component: {fileID: 3486227378690934691}
@@ -170,6 +169,7 @@ MonoBehaviour:
   orderManager: {fileID: 867757789132234166}
   suspicionManager: {fileID: 622146429535266259}
   economyManager: {fileID: 0}
+  gameStateManager: {fileID: 0}
   tableValidityChecker: {fileID: 7433326199477073973}
   recipeChecker: {fileID: 839048391988694635}
 --- !u!114 &8861968917322099589
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3884452862
+  GlobalObjectIdHash: 3624136595
   InScenePlacedSourceGlobalObjectIdHash: 3884452862
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -241,20 +241,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeChecker
   masterManager: {fileID: 4186887194004271658}
---- !u!114 &8876059473433622519
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1735869079991376403}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8259ebf4c64648243b2eb1e18124b43f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PauseManager
-  isPaused: 0
-  pauseScreen: {fileID: 7699493970417078738}
 --- !u!114 &1034974588899013743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,7 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInGameMenu
   ShowTopMostFoldoutHeaderGroup: 1
-  inGameMenu: {fileID: 6415531364441275613}
+  inGameMenu: {fileID: 7699493970417078738}
 --- !u!114 &622146429535266259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,7 +343,6 @@ MonoBehaviour:
   waveEnabled: 1
   maxActiveCustomers: 5
   spawnInterval: 5
-  preparationTime: 20
   activeCustomers: []
   spawnTimer: 0
 --- !u!114 &8058558033444951904
@@ -392,7 +377,15 @@ MonoBehaviour:
   suspicionManager: {fileID: 0}
   waveManager: {fileID: 0}
   preparationDuration: 30
-  dayDuration: 300
+  openingRushDuration: 90
+  openingRushInterval: 3
+  openingRushMaxCustomers: 6
+  regularServiceDuration: 120
+  regularServiceInterval: 10
+  regularServiceMaxCustomers: 3
+  closingRushDuration: 60
+  closingRushInterval: 2
+  closingRushMaxCustomers: 8
   currentState: 0
   stateTimer: 0
   victoryPanel: {fileID: 0}
@@ -435,7 +428,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 563.5, y: -245.5}
+  m_AnchoredPosition: {x: 563.5, y: -267.83804}
   m_SizeDelta: {x: 250, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7082960838820955886
@@ -520,7 +513,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6415531364441275613}
+      - m_Target: {fileID: 7699493970417078738}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -568,7 +561,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 563.5, y: -325.5}
+  m_AnchoredPosition: {x: 563.5, y: -347.83804}
   m_SizeDelta: {x: 250, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1099735999526029321
@@ -969,7 +962,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7741692375196475513
 RectTransform:
   m_ObjectHideFlags: 0
@@ -979,17 +972,17 @@ RectTransform:
   m_GameObject: {fileID: 6415531364441275613}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7098491, y: 0.7098491, z: 0.7098491}
+  m_LocalScale: {x: 0.70984906, y: 0.70984906, z: 0.70984906}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6851328605961276307}
   - {fileID: 671600504064709329}
-  m_Father: {fileID: 3535019141133853490}
+  m_Father: {fileID: 3839956395530997786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.000061035156, y: 0.000030517578}
-  m_SizeDelta: {x: 327, y: 165.67615}
+  m_SizeDelta: {x: 626.9999, y: 315.6761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3613057365469035210
 MonoBehaviour:
@@ -1154,6 +1147,134 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6975705822822159554
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2627384034824501111}
+  - component: {fileID: 7034573980835110262}
+  - component: {fileID: 6899377320406450961}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2627384034824501111
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6975705822822159554}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2162517697901437860}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7034573980835110262
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6975705822822159554}
+  m_CullTransparentMesh: 1
+--- !u!114 &6899377320406450961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6975705822822159554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7180714648513430900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2162517697901437860}
+  - component: {fileID: 6393658300503098847}
+  m_Layer: 5
+  m_Name: Fade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2162517697901437860
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7180714648513430900}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.4166666, y: 0.4166666, z: 0.4166666}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2627384034824501111}
+  m_Father: {fileID: 3535019141133853490}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6393658300503098847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7180714648513430900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe362daf2e89be441b5a95a6d65245d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fade
+  imageRenderer: {fileID: 6899377320406450961}
+  fadeDuration: 3
+  startColor: {r: 0, g: 0, b: 0, a: 1}
+  endColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &7386660858632214534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1459,6 +1580,7 @@ RectTransform:
   m_Children:
   - {fileID: 6858373459552225989}
   - {fileID: 4787849598913098641}
+  - {fileID: 7741692375196475513}
   m_Father: {fileID: 3535019141133853490}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

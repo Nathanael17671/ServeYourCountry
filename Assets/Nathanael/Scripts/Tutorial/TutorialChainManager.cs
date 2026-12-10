@@ -17,12 +17,22 @@ public class TutorialChainManager : MonoBehaviour
     [SerializeField] private Color fadeColorStart = new Color(1, 1, 1, 0);
     [SerializeField] private Color fadeColorEnd = new Color(1, 1, 1, 1);
     
-    void Start() 
+    void Awake() 
     {
         foreach(TutorialChain tutorialChain in tutorialChains)
         {
             tutorialChain.tutorialChainManager = this;
+            if (tutorialChain.startOfChain) 
+                tutorialChain.gameObject.SetActive(true);
+            else
+                tutorialChain.gameObject.SetActive(false);
         }
+    }
+
+    public void SkipTutorial()
+    {
+        fadeTimer = 1;
+        StartCoroutine(EndGame());
     }
 
     public IEnumerator EndGame()
@@ -32,7 +42,9 @@ public class TutorialChainManager : MonoBehaviour
         if (loadNextLevel)
         {
             fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer);
+            Debug.Log("Wait for fade: " + fadeTimer + " Seconds");
             yield return new WaitForSeconds(fadeTimer);
+            Debug.Log("Load scene: " + nextLevelName);
             SceneManager.LoadScene(nextLevelName);
         }
         else

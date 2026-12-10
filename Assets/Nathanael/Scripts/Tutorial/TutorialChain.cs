@@ -12,7 +12,7 @@ public class TutorialChain : MonoBehaviour
     private bool hasWaited;
 
     [Header("Other")]
-    [SerializeField] private bool startOfChain = false;
+    [SerializeField] internal bool startOfChain = false;
     [SerializeField] private bool endOfChain = false;
 
     [Header("Detector")]
@@ -27,14 +27,6 @@ public class TutorialChain : MonoBehaviour
     [SerializeField][TextArea(3, 10)] private List<string> newDialouge = new List<string>();
     [SerializeField] private bool endGameAfterDialouge = false;
     */
-
-    void Awake()
-    {
-        if (startOfChain) 
-            gameObject.SetActive(true);
-        else
-            gameObject.SetActive(false);
-    }
 
     void Start()
     {
@@ -67,7 +59,7 @@ public class TutorialChain : MonoBehaviour
     {
         if (endOfChain)
         {
-            StartCoroutine(tutorialChainManager.EndGame());
+            tutorialChainManager.StartCoroutine(tutorialChainManager.EndGame());
         } 
         else 
         {
