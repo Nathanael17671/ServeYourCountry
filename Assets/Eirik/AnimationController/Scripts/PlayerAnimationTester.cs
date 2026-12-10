@@ -1,18 +1,16 @@
+
 using UnityEngine;
 
-public class PlayerAnimationTester : MonoBehaviour
+public class Test : MonoBehaviour
 {
     [SerializeField]
     private PlayerAnimationController animationController;
 
-    [Range(0f, 1f)]
-    public float testSpeed;
-    public bool isCarrying;
-    public bool isInteracting;
-
     private void Awake()
     {
-        if (animationController == null) animationController = GetComponent<PlayerAnimationController>();
+        if (animationController == null)
+            animationController =
+                GetComponent<PlayerAnimationController>();
     }
 
     private void Update()
@@ -20,34 +18,33 @@ public class PlayerAnimationTester : MonoBehaviour
         if (animationController == null)
             return;
 
-        animationController.SetMovement(testSpeed);
-        animationController.SetCarrying(isCarrying);
-        animationController.SetInteracting(isInteracting);
-
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            animationController.PlayPickup();
-        }
-
+        // Pickup
         if (Input.GetKeyDown(KeyCode.E))
         {
-            isCarrying = !isCarrying;
-            animationController.SetCarrying(isCarrying);
+            animationController.PlayPickup();
+            animationController.SetCarrying(true);
         }
 
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            animationController.SetCarrying(false);
+        }
+
+        // Press interaction
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            isInteracting = !isInteracting;
-            animationController.SetInteracting(isInteracting);
+            animationController.PlayInteractPress();
         }
-    }
 
-    [ContextMenu("Test Pickup")]
-    public void TestPickup()
-    {
-        if (animationController != null)
+        // Hold interaction
+        if (Input.GetKeyDown(KeyCode.Q))
         {
-            animationController.PlayPickup();
+            animationController.SetInteracting(true);
+        }
+
+        if (Input.GetKeyUp(KeyCode.Q))
+        {
+            animationController.SetInteracting(false);
         }
     }
 }

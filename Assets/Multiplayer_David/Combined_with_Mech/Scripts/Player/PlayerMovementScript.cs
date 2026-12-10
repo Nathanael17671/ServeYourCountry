@@ -14,6 +14,9 @@ public class PlayerMovementScript : NetworkBehaviour
     [Header("Camera")]
     private GameObject cameraTransform;
 
+    [SerializeField]
+    private PlayerAnimationController animationController;
+
     private Vector3 lookDir;
     private Vector3 move;
     private Rigidbody rb;
@@ -23,6 +26,12 @@ public class PlayerMovementScript : NetworkBehaviour
     void Awake()
     {
         masterManager = FindAnyObjectByType<MasterManager>();
+
+        if (animationController == null)
+        {
+            animationController =
+                GetComponentInChildren<PlayerAnimationController>();
+        }
     }
 
     void Start()
@@ -42,6 +51,8 @@ public class PlayerMovementScript : NetworkBehaviour
         }
 
         PlayerMoveWalk();
+
+        UpdateMovementAnimation();
     }
 
     void FixedUpdate()
@@ -99,5 +110,20 @@ public class PlayerMovementScript : NetworkBehaviour
         Quaternion targetRotation = Quaternion.LookRotation(lookDir);
 
         rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
+    }
+
+    private void UpdateMovementAnimation()
+    {
+        if (animationController == null)
+            return;
+
+        Vector3 velocity = rb.linearVelocity;
+        velocity.y = 0f;
+
+        float normalizedSpeed = moveSpeed > 0f
+            ? Mathf.Clamp01(velocity.magnitude / moveSpeed)
+            : 0f;
+
+        animationController.SetMovement(normalizedSpeed);
     }
 }

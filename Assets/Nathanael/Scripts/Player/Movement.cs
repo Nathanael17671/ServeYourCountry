@@ -11,6 +11,10 @@ public class Movement : MonoBehaviour
     public float accelerationTime = 0.25f;
     public float decelerationTime = 0.05f;
 
+    [Header("Animation")]
+    [SerializeField]
+    private PlayerAnimationController animationController;
+
     private CharacterController controller;
     private Camera mainCamera;
 
@@ -25,6 +29,13 @@ public class Movement : MonoBehaviour
         masterManager = FindAnyObjectByType<MasterManager>();
         controller = GetComponent<CharacterController>();
         mainCamera = Camera.main;
+
+        // ANIMATION
+        if (animationController == null)
+        {
+            animationController =
+                GetComponent<PlayerAnimationController>();
+        }
     }
 
     void Update()
@@ -66,5 +77,15 @@ public class Movement : MonoBehaviour
         //Apply Movement
         Vector3 finalMovement = horizontalMovement + (Vector3.down * verticalVelocity);
         controller.Move(finalMovement * Time.deltaTime);
+
+        // ANIMATION
+        if (animationController != null)
+        {
+            float normalizedSpeed = moveSpeed > 0f
+                ? Mathf.Clamp01(currentSpeed / moveSpeed)
+                : 0f;
+
+            animationController.SetMovement(normalizedSpeed);
+        }
     }
 }

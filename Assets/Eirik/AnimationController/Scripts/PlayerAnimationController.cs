@@ -14,7 +14,10 @@ public class PlayerAnimationController : MonoBehaviour
  
     private static readonly int IsInteracting = Animator.StringToHash("IsInteracting");
 
-    private static readonly int Pickup = Animator.StringToHash("Pickup");     
+    private static readonly int Pickup = Animator.StringToHash("Pickup");
+
+    private static readonly int InteractPress = Animator.StringToHash("InteractPress");
+
 
     private void Awake()
     {
@@ -34,6 +37,11 @@ public class PlayerAnimationController : MonoBehaviour
     public void SetInteracting(bool interacting)
     {
         animator.SetBool(IsInteracting, interacting);
+    }
+
+    public void PlayInteractPress()
+    {
+        animator.SetTrigger(InteractPress);
     }
 
     public void PlayPickup()
