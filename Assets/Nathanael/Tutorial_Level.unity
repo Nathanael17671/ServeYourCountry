@@ -534,7 +534,7 @@ MonoBehaviour:
   - {fileID: 1067939678}
   - {fileID: 2049352044}
   loadNextLevel: 1
-  nextLevelName: Eirik_Testing
+  nextLevelName: MainMenuLobby
   fadeScript: {fileID: 452758983}
   fadeTimer: 3
   fadeColorStart: {r: 0, g: 0, b: 0, a: 0}
@@ -16973,7 +16973,7 @@ GameObject:
   - component: {fileID: 978829528}
   - component: {fileID: 978829527}
   m_Layer: 5
-  m_Name: Tutorial
+  m_Name: Tutorial Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17635,7 +17635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6975705822822159554, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7038192001233122093, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_Enabled
