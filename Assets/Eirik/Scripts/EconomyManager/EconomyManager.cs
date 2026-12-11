@@ -8,6 +8,9 @@ public class EconomyManager : NetworkBehaviour
     [SerializeField] private int baseOrderReward = 10;
     [SerializeField] private int maxPatienceBonus = 2;
 
+    [Header("Penalty Settings")]
+    [SerializeField, Range(0f, 1f)] private float patiencePenaltyPercentage = 0.25f;
+
     // Server writes, everyone reads. Automatically syncs to all clients & late joiners.
     private NetworkVariable<int> currentMoney = new NetworkVariable<int>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
@@ -63,4 +66,18 @@ public class EconomyManager : NetworkBehaviour
     {
         return currentMoney.Value >= requiredMoney;
     }
+
+    /*
+    public void RemoveMoney(int amount)
+    {
+        if (amount <= 0) return;
+
+        currentMoney = Mathf.Max(0,currentMoney - amount)
+    }
+
+    public void ApplyPatiencePenalty()
+    {
+
+    }
+    */
 }

@@ -188,7 +188,7 @@ MonoBehaviour:
   customer: {fileID: 7835630723127525707}
   eyePoint: {fileID: 7609278785718310300}
   suspicionManager: {fileID: 0}
-  observationRange: 13
+  observationRange: 17
   fieldOfView: 40
   detectionInterval: 0.01
   itemLayer:
