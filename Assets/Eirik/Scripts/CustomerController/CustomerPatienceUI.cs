@@ -26,6 +26,6 @@ public class CustomerPatienceUI : NetworkBehaviour
         patienceFill.color = Color.Lerp(lowPatienceColor, highPatienceColor, customer.NetPatienceNormalized.Value);
 
         if (warningIndicator != null)
-            warningIndicator.inputValue = customer.NetPatienceNormalized.Value;
+            warningIndicator.inputValue = 1 - customer.NetPatienceNormalized.Value;
     }
 }
