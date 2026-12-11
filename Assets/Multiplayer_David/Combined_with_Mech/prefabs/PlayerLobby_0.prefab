@@ -443,7 +443,7 @@ GameObject:
   - component: {fileID: 4988061745347443244}
   - component: {fileID: 919486642680586369}
   m_Layer: 5
-  m_Name: Player
+  m_Name: Player Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
