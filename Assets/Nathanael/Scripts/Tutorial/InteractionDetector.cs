@@ -24,11 +24,10 @@ public class InteractionDetector : MonoBehaviour
 
     [Header("Detection")]
     [SerializeField] private TutorialDetectionType detectionType;
-    
 
     private MainTableScript mainTableScript;
 
-    void Start()
+    void OnEnable()
     {
         mainTableScript = GetComponent<MainTableScript>();
     }
@@ -153,6 +152,9 @@ public class InteractionDetector : MonoBehaviour
                     return;
                 if (mainTableScript.tableItemScript.containerScript.ingridientIDList[0] != IngridientID.C_Bread)
                     return;
+                mainTableScript.tableItemScript.containerScript.ClearItems();
+                mainTableScript.tableItemGameobject.GetComponent<NetworkObject>().Despawn();
+                mainTableScript.ClearTableClientRpc();
                 tutorialChain.interacted = true;
             break;
         }
