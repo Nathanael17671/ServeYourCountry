@@ -446,7 +446,7 @@ MonoBehaviour:
   startColor: {r: 1, g: 0.4117647, b: 0, a: 1}
   flashColor: {r: 1, g: 0.4117647, b: 0, a: 0.23529412}
   inputValue: 0
-  startFlashPast: 0.75
+  startFlashPast: 0.5
   minSpeed: 1
   maxSpeed: 15
 --- !u!1 &7036402978834923036

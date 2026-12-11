@@ -18,6 +18,7 @@ public class UIImageFlash : MonoBehaviour
     void Awake()
     {
         _image = GetComponent<Image>();
+        _image.color = new Color(1f, 1f, 1f, 0f);
     }
 
     void Update()
