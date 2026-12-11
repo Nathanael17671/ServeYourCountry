@@ -16,6 +16,7 @@ public class ItemManager : NetworkBehaviour
     [Header("ProgressBar")]
     [SerializeField] private Image fillImage;
     [SerializeField] private GameObject progressBar;
+    [SerializeField] private UIImageFlash uIImageFlash;
     private float progressBarTimeOut = 2;
     private float currentProgressBarTimeOut;
     private float currentBarFill;
@@ -175,6 +176,8 @@ public class ItemManager : NetworkBehaviour
         {
             progressBar.SetActive(true);
             fillImage.fillAmount = currentBarFill / neededBarFill;
+            if (uIImageFlash != null)
+                uIImageFlash.inputValue = currentBarFill / neededBarFill;
         }
         else progressBar.SetActive(false);
         currentProgressBarTimeOut = progressBarTimeOut;

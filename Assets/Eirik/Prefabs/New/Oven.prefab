@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: -3781456084269141551}
   - component: {fileID: 3788506749252462807}
   - component: {fileID: 1440734965731851069}
-  - component: {fileID: 5331869234489393862}
+  - component: {fileID: 8499099204342987469}
   m_Layer: 0
   m_Name: Oven
   m_TagString: Untagged
@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2919954997
+  GlobalObjectIdHash: 670830200
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkbenchScript
   workbenchName: 1
-  workbenchType: 2
---- !u!114 &5331869234489393862
+  workbenchType: 3
+--- !u!114 &8499099204342987469
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,12 +140,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1725031063650036663}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c497381a2bc647142b2734d3efff30bc, type: 3}
+  m_Script: {fileID: 11500000, guid: e6efcec587660b042b5590e43000cceb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ToggleActivationTable
+  m_EditorClassIdentifier: Assembly-CSharp::AlwaysActiveTable
   ShowTopMostFoldoutHeaderGroup: 1
-  tableActiveDisplay: {fileID: 106837409631664590}
-  tableInactiveDisplay: {fileID: 4162097702291647784}
   tableActiveSound: 13
 --- !u!1 &1973248141792066132
 GameObject:

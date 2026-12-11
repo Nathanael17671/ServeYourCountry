@@ -2,9 +2,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(MenuBounceSlide))]
 public class LobbyCreateui : MonoBehaviour
 {
     [SerializeField] private TMP_InputField lobbyNameInputField;
+    private MenuBounceSlide menuBounceSlide;
+
+    private void Awake()
+    {
+        menuBounceSlide = GetComponent<MenuBounceSlide>();
+    }
 
     public void OnCreatePrivateGame()
     {
@@ -23,12 +30,12 @@ public class LobbyCreateui : MonoBehaviour
 
     private void Start()
     {
-        Hide();
+        gameObject.SetActive(false);
     }
 
     private void Hide()
     {
-        gameObject.SetActive(false);
+        menuBounceSlide.Close();
     }
 
     public void Show()

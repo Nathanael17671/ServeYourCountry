@@ -4,6 +4,12 @@ using Unity.Netcode;
 public class PlayerInGameMenu : NetworkBehaviour
 {
     [SerializeField] private GameObject inGameMenu;
+    private MenuBounceSlide menuBounceSlide;
+
+    void Awake()
+    {
+        menuBounceSlide = inGameMenu.GetComponent<MenuBounceSlide>();
+    }
 
     void Update()
     {
@@ -13,7 +19,7 @@ public class PlayerInGameMenu : NetworkBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.Escape) && inGameMenu.activeInHierarchy)
         {
-            inGameMenu.SetActive(false);
+            menuBounceSlide.Close();
         }
     }
 }

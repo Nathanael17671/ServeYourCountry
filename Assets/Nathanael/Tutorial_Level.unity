@@ -20007,19 +20007,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 563.49994
       objectReference: {fileID: 0}
     - target: {fileID: 671600504064709329, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -389.83804
       objectReference: {fileID: 0}
     - target: {fileID: 1735869079991376403, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_Name
@@ -20303,19 +20303,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 563.49994
       objectReference: {fileID: 0}
     - target: {fileID: 6851328605961276307, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -225.83804
       objectReference: {fileID: 0}
     - target: {fileID: 6975705822822159554, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_IsActive
@@ -20329,6 +20329,10 @@ PrefabInstance:
       propertyPath: spawnPoint
       value: 
       objectReference: {fileID: 1065825518}
+    - target: {fileID: 7699493970417078738, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7741692375196475513, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
@@ -27517,7 +27521,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Start by putting flour and water in a bowl
+  m_text: Start by putting flour and water in a Mixer
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}
   m_sharedMaterial: {fileID: -4770891451681596071, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}
@@ -32634,7 +32638,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Now put the kneaded Dough into the oven and start it with "Q" to cook it
+  m_text: Now put the kneaded Dough into the oven to bake it
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}
   m_sharedMaterial: {fileID: -4770891451681596071, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}
@@ -35471,7 +35475,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: And Cook it
+  m_text: And bake it
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}
   m_sharedMaterial: {fileID: -4770891451681596071, guid: bf0061fd5ad2fc64d8628c3341dd6e35, type: 2}

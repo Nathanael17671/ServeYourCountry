@@ -41,7 +41,8 @@ public class ToggleActivationTable : NetworkBehaviour
     {
         if (IsServer)
         {
-            SyncProssesToggleClientRpc(true);
+            if (mainTableScript.HasItemOnTable() && mainTableScript.workbenchScript.hasValidRecipe)
+                SyncProssesToggleClientRpc(true);
         }
     }
 

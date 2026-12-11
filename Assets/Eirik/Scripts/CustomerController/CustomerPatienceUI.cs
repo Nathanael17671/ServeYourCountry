@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class CustomerPatienceUI : NetworkBehaviour
 {
     [SerializeField] private CustomerController customer;
-    [SerializeField] private Camera mainCamera;
+    [SerializeField] private UIImageFlash warningIndicator;
     [SerializeField] private Canvas canvas;
     [SerializeField] private Image patienceFill;
     [SerializeField] private Color lowPatienceColor = Color.red;
@@ -19,19 +19,13 @@ public class CustomerPatienceUI : NetworkBehaviour
         }
 
         // Read the synced NetworkVariables directly on both Server and Clients
+        Quaternion lookRotation = Camera.main.transform.rotation;
+        canvas.transform.rotation = lookRotation;
         canvas.enabled = customer.NetShowPatience.Value;
         patienceFill.fillAmount = customer.NetPatienceNormalized.Value;
         patienceFill.color = Color.Lerp(lowPatienceColor, highPatienceColor, customer.NetPatienceNormalized.Value);
-    }
 
-
-    private void LateUpdate()
-    {
-        if (canvas == null || mainCamera == null)
-        {
-            return;
-        }
-
-        canvas.transform.rotation = mainCamera.transform.rotation; //canvas.LookAt(mainCamera);
+        if (warningIndicator != null)
+            warningIndicator.inputValue = customer.NetPatienceNormalized.Value;
     }
 }

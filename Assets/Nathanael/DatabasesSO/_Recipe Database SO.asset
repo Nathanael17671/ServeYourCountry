@@ -25,7 +25,7 @@ MonoBehaviour:
       result: 7
   - Name: Oven
     workbenchName: 1
-    workbenchID: 2
+    workbenchID: 3
     description: 
     recipes:
     - Name: Bread

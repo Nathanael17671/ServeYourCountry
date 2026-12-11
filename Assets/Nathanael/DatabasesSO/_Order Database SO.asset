@@ -13,10 +13,6 @@ MonoBehaviour:
   m_Name: _Order Database SO
   m_EditorClassIdentifier: Assembly-CSharp::OrderDatabaseSO
   orders:
-  - Name: Bread and C_Bread
-    sprite: {fileID: 21300000, guid: 327eabc208cac1d45b65d6715dd92293, type: 3}
-    ingridients: 090000000a000000
-    containsContraband: 1
   - Name: Bread
     sprite: {fileID: 21300000, guid: 447b0d85d9b335a4eb1914c96b6cbc8d, type: 3}
     ingridients: 09000000
