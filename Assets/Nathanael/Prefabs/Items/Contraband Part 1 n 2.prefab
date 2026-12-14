@@ -196,6 +196,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b96e21a49bc77fc469c94fe9c92e76d3, type: 2}
+    - target: {fileID: 3722399133902473968, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 3941924154638449452, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
       propertyPath: m_Name
       value: Contraband Part 1 n 2
@@ -280,6 +284,10 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8220907426076409351, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 300bcbc10a9582b47a0bbb10532ce13c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7776304091466309830, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}

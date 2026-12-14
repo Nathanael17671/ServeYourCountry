@@ -9,8 +9,8 @@ public class SuspicionUI : MonoBehaviour
 
     [Header("Visual Settings")]
     //[SerializeField] private Color inactiveColor = Color.gray;
-    [SerializeField] private Color inactiveTransparentColor = new Color(1f, 1f, 1f, 0f);
-    [SerializeField] private Color activeColor = Color.red;
+    [SerializeField] private Sprite inactiveSprite = null;
+    [SerializeField] private Sprite activeSprite = null;
 
     private void RefreshUI()
     {
@@ -22,12 +22,12 @@ public class SuspicionUI : MonoBehaviour
 
             if (i < suspicionManager.CurrentStrikes)
             {
-                strikeIndicators[i].color = activeColor;
+                strikeIndicators[i].sprite = activeSprite;
             }
             else
             {
                 //strikeIndicators[i].color = inactiveColor;
-                strikeIndicators[i].color = inactiveTransparentColor;
+                strikeIndicators[i].sprite = inactiveSprite;
             }
         }
     }

@@ -58,6 +58,11 @@ public class CharacterSelectReady : NetworkBehaviour
         fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
         Debug.Log("Wait for fade: " + fadeTimer + " Seconds");
         yield return new WaitForSeconds(fadeTimer);
+        LoadScene();
+    }
+
+    public void LoadScene()
+    {
         Debug.Log("Load scene: " + desiredScene);
         ServeYourCountryLobbyScript.Instance.DeleteLobby();
         NetworkManager.Singleton.SceneManager.LoadScene(desiredScene, LoadSceneMode.Single);
