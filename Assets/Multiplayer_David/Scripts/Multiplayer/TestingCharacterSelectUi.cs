@@ -35,8 +35,8 @@ private void Start()
             return;
         }
 
-        lobbyNameText.text = "Lobby Name: " + lobby.Name;
-        lobbyCodeText.text = "Lobby Code: " + lobby.LobbyCode;
+        lobbyNameText.text = lobby.Name;
+        lobbyCodeText.text = "Lobby Code: <br>" + lobby.LobbyCode;
 
         Debug.Log("Lobby UI successfully updated!");
         Debug.Log("Lobby Code: " + lobby.LobbyCode);

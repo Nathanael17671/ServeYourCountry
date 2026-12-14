@@ -63,7 +63,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: dff10b919d03e224ab33fd59b89fc885, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -8956055523840968012, guid: 9843333333f3fa54ba5002fac2508b35, type: 3}
+      objectReference: {fileID: 2100000, guid: d10a2b720cf15cd4292a3febfa36ca6a, type: 2}
     - target: {fileID: 919132149155446097, guid: dff10b919d03e224ab33fd59b89fc885, type: 3}
       propertyPath: m_Name
       value: "Breadhighpoly_bread01_modeling_zo\xE9_v002"

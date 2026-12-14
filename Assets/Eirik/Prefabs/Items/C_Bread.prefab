@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b09b91440f2323b439ee18dd79a75165, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 84361826358f5cb49a93d5df8f4979c1, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -200,6 +200,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6531d747bfc5cd54eb087cc9a115979e, type: 2}
+    - target: {fileID: 3722399133902473968, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 3941924154638449452, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
       propertyPath: m_Name
       value: C_Bread
@@ -288,6 +292,10 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8220907426076409351, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1fe5cb121b29ebe43a9c17c305e2d099, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7776304091466309830, guid: f824765a804c7064c88eb60c28bdf1bf, type: 3}

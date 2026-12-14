@@ -31,6 +31,7 @@ public class GameStateManager : NetworkBehaviour
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private SuspicionManager suspicionManager;
     [SerializeField] private PlaytestWaveManager waveManager;
+    [SerializeField] private DayTimerUI dayTimerUI;
 
     /*
     [Header("Day Settings")]
@@ -39,20 +40,20 @@ public class GameStateManager : NetworkBehaviour
     */
 
     [Header("Preparation Settings")]
-    [SerializeField] private float preparationDuration = 30f;
+    [SerializeField] internal float preparationDuration = 30f;
 
     [Header("Opening Rush Settings")]
-    [SerializeField] private float openingRushDuration = 90f;
+    [SerializeField] internal float openingRushDuration = 90f;
     [SerializeField] private float openingRushInterval = 3f;
     [SerializeField] private int openingRushMaxCustomers = 6;
 
     [Header("Regular Service Settings")]
-    [SerializeField] private float regularServiceDuration = 120f;
+    [SerializeField] internal float regularServiceDuration = 120f;
     [SerializeField] private float regularServiceInterval = 10f;
     [SerializeField] private int regularServiceMaxCustomers = 3;
 
     [Header("Closing Rush Settings")]
-    [SerializeField] private float closingRushDuration = 60f;
+    [SerializeField] internal float closingRushDuration = 60f;
     [SerializeField] private float closingRushInterval = 2f;
     [SerializeField] private int closingRushMaxCustomers = 8;
 
@@ -85,8 +86,11 @@ public class GameStateManager : NetworkBehaviour
             return;
         }
 
+        dayTimerUI.SetClock();
         ChangeState(GameState.Preparation);
     }
+
+    
 
     private void Update()
     {

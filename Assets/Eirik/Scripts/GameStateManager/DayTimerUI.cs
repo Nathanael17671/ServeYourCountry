@@ -5,6 +5,7 @@ public class DayTimerUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GameStateManager gameStateManager;
+    [SerializeField] private Clock uIClock;
     [SerializeField] private TMP_Text phaseText;
     [SerializeField] private TMP_Text timerText;
 
@@ -22,6 +23,15 @@ public class DayTimerUI : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         return $"{minutes:00}:{seconds:00}";
+    }
+
+    public void SetClock()
+    {
+        uIClock.timeFrames[0].time = gameStateManager.preparationDuration;
+        uIClock.timeFrames[1].time = gameStateManager.openingRushDuration;
+        uIClock.timeFrames[2].time = gameStateManager.regularServiceDuration;
+        uIClock.timeFrames[3].time = gameStateManager.closingRushDuration;
+        uIClock.StartClock();
     }
     
     private void RefreshUI()

@@ -10,7 +10,7 @@ public class EconomyUI : MonoBehaviour
     {
         if (economyManager == null || moneyText == null) return;
 
-        moneyText.text = $"{economyManager.CurrentMoney}/{economyManager.RequiredMoney} kr";
+        moneyText.text = $"{economyManager.CurrentMoney}/{economyManager.RequiredMoney}";
     }
 
     private void OnEnable()
