@@ -67,17 +67,20 @@ public class EconomyManager : NetworkBehaviour
         return currentMoney.Value >= requiredMoney;
     }
 
-    /*
     public void RemoveMoney(int amount)
     {
+        if (!IsServer) return;
         if (amount <= 0) return;
 
-        currentMoney = Mathf.Max(0,currentMoney - amount)
+        currentMoney.Value = Mathf.Max(0, currentMoney.Value - amount);
     }
 
     public void ApplyPatiencePenalty()
     {
+        if (!IsServer) return;
 
+        int penalty = Mathf.CeilToInt(CurrentMoney * patiencePenaltyPercentage);
+
+        RemoveMoney(penalty);
     }
-    */
 }

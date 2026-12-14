@@ -407,7 +407,8 @@ public class CustomerController : NetworkBehaviour
 
                 ChangeState(CustomerState.Leaving);
 
-                masterManager.gameStateManager.LoseByPatience();
+                masterManager.economyManager.ApplyPatiencePenalty();
+                //masterManager.gameStateManager.LoseByPatience();
             }
         }
     }

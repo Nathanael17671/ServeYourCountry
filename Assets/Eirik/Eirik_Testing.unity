@@ -16130,7 +16130,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8058558033444951904, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: requiredMoney
-      value: 100
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 8058558033444951904, guid: 951a04fdad7039241891ca3722e1cf9e, type: 3}
       propertyPath: baseOrderReward
