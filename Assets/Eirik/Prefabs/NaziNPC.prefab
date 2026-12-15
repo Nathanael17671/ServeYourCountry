@@ -228,6 +228,7 @@ MonoBehaviour:
   customer: {fileID: 4117853824483834705}
   eyePoint: {fileID: 8540299058977530639}
   suspicionManager: {fileID: 0}
+  audioDatabaseSO: {fileID: 11400000, guid: c104e1b0196f8e64ba947ecf73fdef77, type: 2}
   observationRange: 17
   fieldOfView: 40
   detectionInterval: 0.01

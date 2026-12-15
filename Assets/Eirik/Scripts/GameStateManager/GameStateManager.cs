@@ -26,12 +26,12 @@ public class GameStateManager : NetworkBehaviour
     }
 
 
-
     [Header("References")]
     [SerializeField] private EconomyManager economyManager;
     [SerializeField] private SuspicionManager suspicionManager;
     [SerializeField] private PlaytestWaveManager waveManager;
     [SerializeField] private DayTimerUI dayTimerUI;
+    [SerializeField] private AudioDatabaseSO audioDatabaseSO;
 
     /*
     [Header("Day Settings")]
@@ -76,10 +76,9 @@ public class GameStateManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        currentState.OnValueChanged += (oldState, newState) =>
-        {
-            OnGameStateChanged?.Invoke();
-        };
+        currentState.OnValueChanged += HandleGameStateChanged;
+
+        UpdateGameStateAudio(currentState.Value, false);
 
         if (!IsServer)
         {
@@ -89,8 +88,6 @@ public class GameStateManager : NetworkBehaviour
         dayTimerUI.SetClock();
         ChangeState(GameState.Preparation);
     }
-
-    
 
     private void Update()
     {
@@ -234,6 +231,8 @@ public class GameStateManager : NetworkBehaviour
 
     private void OnDisable()
     {
+        StopAllGameAudio();
+
         if (suspicionManager == null) return;
 
         suspicionManager.OnMaxStrikesReached -= LoseBySuspicion;
@@ -257,5 +256,128 @@ public class GameStateManager : NetworkBehaviour
                 customerPatiencePanel.SetActive(true);
                 break;
         }
+    }
+
+    private void HandleGameStateChanged(
+    GameState oldState, GameState newState)
+    {
+        UpdateGameStateAudio(newState, true);
+
+        OnGameStateChanged?.Invoke();
+    }
+
+    private void UpdateGameStateAudio(
+    GameState newState, bool playTransitionSFX)
+    {
+        switch (newState)
+        {
+            case GameState.Preparation:
+                SoundManager.PlayLoopingSound(Sound.Gameplay, audioDatabaseSO, gameObject);
+                break;
+
+            case GameState.OpeningRush:
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.RushStart, audioDatabaseSO, gameObject);
+                }
+                break;
+
+            case GameState.RegularService:
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.RushEnd, audioDatabaseSO, gameObject);
+                }
+                break;
+
+            case GameState.ClosingRush:
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.RushStart, audioDatabaseSO, gameObject);
+                }
+                break;
+
+            case GameState.Closing:
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.RushEnd, audioDatabaseSO, gameObject);
+                }
+                break;
+
+            case GameState.Victory:
+                SoundManager.StopLoopingSound(Sound.Gameplay, gameObject);
+
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.VictorySFX, audioDatabaseSO, gameObject);
+                }
+
+                SoundManager.PlayLoopingSound(Sound.VictoryMusic, audioDatabaseSO, gameObject);
+                break;
+
+            case GameState.Defeat:
+                SoundManager.StopLoopingSound(Sound.Gameplay, gameObject);
+
+                if (playTransitionSFX)
+                {
+                    SoundManager.PlaySound(Sound.DefeatSFX, audioDatabaseSO, gameObject);
+                }
+
+                SoundManager.PlayLoopingSound(Sound.DefeatMusic, audioDatabaseSO, gameObject);
+                break;
+        }
+
+        if (newState != GameState.Victory &&
+            newState != GameState.Defeat)
+        {
+            SoundManager.PlayLoopingSound(Sound.Gameplay, audioDatabaseSO, gameObject);
+        }
+
+        UpdateAmbiance(newState);
+    }
+
+    private void UpdateAmbiance(GameState state)
+    {
+        bool isRush = state == GameState.OpeningRush || state == GameState.ClosingRush; 
+
+        bool isQuiet = state == GameState.RegularService || state == GameState.Closing;
+
+        if (isRush)
+        {
+            SoundManager.StopLoopingSound(Sound.ChatterQuiet, gameObject);
+
+            SoundManager.PlayLoopingSound(Sound.ChatterLoud, audioDatabaseSO, gameObject);
+        }
+        else if (isQuiet)
+        {
+            SoundManager.StopLoopingSound(Sound.ChatterLoud, gameObject);
+
+            SoundManager.PlayLoopingSound(Sound.ChatterQuiet, audioDatabaseSO, gameObject);
+        }
+        else
+        {
+            SoundManager.StopLoopingSound(Sound.ChatterLoud, gameObject);
+
+            SoundManager.StopLoopingSound(Sound.ChatterQuiet, gameObject);
+        }
+    }
+
+    private void StopAllGameAudio()
+    {
+        SoundManager.StopLoopingSound(Sound.Gameplay, gameObject);
+
+        SoundManager.StopLoopingSound(Sound.VictoryMusic, gameObject);
+
+        SoundManager.StopLoopingSound(Sound.DefeatMusic, gameObject);
+
+        SoundManager.StopLoopingSound(Sound.ChatterLoud, gameObject);
+
+        SoundManager.StopLoopingSound(Sound.ChatterQuiet, gameObject);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        currentState.OnValueChanged -= HandleGameStateChanged;
+
+        StopAllGameAudio();
     }
 }

@@ -23,13 +23,14 @@ public enum Sound
         [InspectorName("Customer/CustomerArive")] CustomerArive = 31, // 0
         [InspectorName("Customer/CustomerImpatient")] CustomerImpatient = 32, // 0
         [InspectorName("Customer/CustomerLeave")] CustomerLeave = 33, // 0
-        [InspectorName("Customer/CustomerWalk")] CustomerWalk = 34, // 0
-        [InspectorName("Customer/NaziWalk")] NaziWalk = 35, // 0
-        [InspectorName("Customer/TakeOrder")] TakeOrder = 36, // 0
-        [InspectorName("Customer/OrderComplete")] OrderComplete = 37, // 0
-        [InspectorName("Customer/OrderFail")] OrderFail = 38, // 0
+        [InspectorName("Customer/CustomerWalk")] CustomerWalk = 34, // 1
+        [InspectorName("Customer/NaziWalk")] NaziWalk = 35, // 1
+        [InspectorName("Customer/TakeOrder")] TakeOrder = 36, // 1
+        [InspectorName("Customer/OrderComplete")] OrderComplete = 37, // 1
+        [InspectorName("Customer/OrderFail")] OrderFail = 38, // 1
         [InspectorName("Customer/RushStart")] RushStart = 39, // 0
         [InspectorName("Customer/RushEnd")] RushEnd = 40, // 0
+        [InspectorName("Customer/SoldierDetection")] SoldierDetection = 41, // 1
 
         [Header("Music")] // 51-60
         [InspectorName("Music/MainMenu")] MainMenu = 51, // 0

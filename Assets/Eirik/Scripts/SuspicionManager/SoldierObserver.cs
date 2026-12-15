@@ -8,6 +8,7 @@ public class SoldierObserver : NetworkBehaviour
     [SerializeField] private CustomerController customer;
     [SerializeField] private Transform eyePoint;
     [SerializeField] private SuspicionManager suspicionManager;
+    [SerializeField] private AudioDatabaseSO audioDatabaseSO;
 
     [Header("Observation Settings")]
     [SerializeField] private float observationRange = 5f;
@@ -130,13 +131,15 @@ private void Start()
             }
         }
 
-        // Host & Clients handle visual rendering
+        // Host & Clients handle visual rendering and audio
         bool active = netCanObserve.Value;
 
         if (visionMeshRenderer != null)
         {
             visionMeshRenderer.enabled = active;
         }
+
+        UpdateDetectionSound();
 
         if (!active) return;
 
@@ -361,5 +364,41 @@ private void Start()
         Gizmos.color = Color.yellow;
         Gizmos.DrawRay(eyePoint.position, leftDirection * observationRange);
         Gizmos.DrawRay(eyePoint.position, rightDirection * observationRange);
+    }
+
+    private void UpdateDetectionSound()
+    {
+        bool isDetecting =
+            netCanObserve.Value &&
+            DetectionProgressNormalized > 0f &&
+            DetectionProgressNormalized < 1f;
+
+        if (isDetecting)
+        {
+            SoundManager.PlayLoopingSound(
+                Sound.SoldierDetection,
+                audioDatabaseSO,
+                gameObject);
+        }
+        else
+        {
+            SoundManager.StopLoopingSound(
+                Sound.SoldierDetection,
+                gameObject);
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        SoundManager.StopLoopingSound(
+            Sound.SoldierDetection,
+            gameObject);
+    }
+
+    private void OnDisable()
+    {
+        SoundManager.StopLoopingSound(
+            Sound.SoldierDetection,
+            gameObject);
     }
 }

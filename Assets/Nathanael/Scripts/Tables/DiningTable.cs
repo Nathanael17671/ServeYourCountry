@@ -64,10 +64,7 @@ public class DiningTable : NetworkBehaviour
 
         mainTableScript.masterManager.economyManager.RewardOrder(patienceNormalized);
 
-        SoundManager.PlaySound(
-                 Sound.OrderComplete,
-                 mainTableScript.masterManager.audioDatabaseSO,
-                 gameObject);
+        PlayOrderSoundRpc(Sound.OrderComplete);
 
         if (isCounterCustomer)
         {
@@ -89,7 +86,7 @@ public class DiningTable : NetworkBehaviour
     {
         if (plate == null || eatingPoint == null) yield break;
 
-        while (plate == null && eatingPoint == null && eatingPlate != null && eatingPlate.gameObject == plate && Vector3.Distance(plate.transform.position, eatingPoint.position) > 0.01f)
+        while (plate != null && eatingPoint != null && eatingPlate != null && eatingPlate.gameObject == plate && Vector3.Distance(plate.transform.position, eatingPoint.position) > 0.01f)
         {
             plate.transform.position = Vector3.MoveTowards(plate.transform.position, eatingPoint.position, plateMoveSpeed * Time.deltaTime);
             yield return null;
@@ -158,11 +155,17 @@ public class DiningTable : NetworkBehaviour
 
     public bool TakeOrder()
     {
+        if (!IsServer) return false;
+
         if (!CanTakeOrder()) return false;
 
         if (!NewOrder()) return false;
 
-        return Customer.TakeOrder();
+        if (!Customer.TakeOrder()) return false;
+
+        PlayOrderSoundRpc(Sound.TakeOrder);
+
+        return true;
     }
 
     // changed to make it so all players dont generate differnt random numbers
@@ -287,5 +290,14 @@ public class DiningTable : NetworkBehaviour
             customerOrder.Add(orderData.ingridients[i]);
         }
         customerOrder.Sort();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayOrderSoundRpc(Sound sound)
+    {
+        SoundManager.PlaySound(
+            sound,
+            mainTableScript.masterManager.audioDatabaseSO,
+            gameObject);
     }
 }

@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class SuspicionManager : NetworkBehaviour
 {
+    [Header("References")]
+    [SerializeField] private AudioDatabaseSO audioDatabaseSO;
+
     [Header("Suspicion Settings")]
     [SerializeField] private int maxStrikes = 3;
 
@@ -24,6 +27,7 @@ public class SuspicionManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        currentStrikes = netCurrentStrikes.Value;
         netCurrentStrikes.OnValueChanged += OnStrikesChanged;
         OnStrikeReceived?.Invoke();
     }
@@ -38,6 +42,14 @@ public class SuspicionManager : NetworkBehaviour
         currentStrikes = newValue;
 
         Debug.Log($"Strikes: {currentStrikes}/{maxStrikes}");
+
+        if (newValue > previousValue)
+        {
+            SoundManager.PlaySound(
+                Sound.Strike,
+                audioDatabaseSO,
+                gameObject);
+        }
 
         OnStrikeReceived?.Invoke();
 

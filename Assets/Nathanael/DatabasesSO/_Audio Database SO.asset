@@ -67,3 +67,51 @@ MonoBehaviour:
     soundTimeOut: 0.25
     audioClip:
     - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 34
+    volume: 15
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: 52f0e1ffd57521c459cd716c5b3bb9c5, type: 3}
+  - Name: Move
+    sound: 38
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
+  - Name: Move
+    sound: 36
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: 13faa707aded5bc4896214c6fe1f67ef, type: 3}
+  - Name: Move
+    sound: 37
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: 13faa707aded5bc4896214c6fe1f67ef, type: 3}
+  - Name: Move
+    sound: 38
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
+  - Name: Move
+    sound: 36
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
+  - Name: Move
+    sound: 63
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
+  - Name: Move
+    sound: 52
+    volume: 100
+    soundTimeOut: 0.25
+    audioClip:
+    - {fileID: 8300000, guid: 3f1921a7e138ab346bea5aab3120e00b, type: 3}
