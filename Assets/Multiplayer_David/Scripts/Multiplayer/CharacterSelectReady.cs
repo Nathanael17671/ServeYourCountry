@@ -18,12 +18,20 @@ public class CharacterSelectReady : NetworkBehaviour
     [SerializeField] private PlayableDirector introCutscene;
     [SerializeField] internal bool skipCutscene;
 
+    [SerializeField] private GameObject skipButton;
     private Dictionary<ulong, bool> playerReadyDictionary;
+    private bool gameStarting = false;
 
     private void Awake()
     {
         preventInput.SetActive(false);
         playerReadyDictionary = new Dictionary<ulong, bool>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        skipButton.SetActive(IsHost);
     }
 
     public void SetPlayerReady()
@@ -34,26 +42,55 @@ public class CharacterSelectReady : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void SetPlayerReadyServerRpc(RpcParams serverRpcparams = default)
     {
+        if (gameStarting) return;
+
         playerReadyDictionary[serverRpcparams.Receive.SenderClientId] = true;
 
         bool allClientReady = true;
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
-
             if (!playerReadyDictionary.ContainsKey(clientId) || !playerReadyDictionary[clientId])
             {
-                // this player is not ready
                 allClientReady = false;
                 break;
             }
-
-            Debug.Log("Player ready: " + clientId);
         }
 
         if (allClientReady)
         {
-            StartCoroutine(StartGame());
+            gameStarting = true;
+
+            // 1. Tell all clients (including the host) to play the visual sequence
+            PlayIntroSequenceClientRpc(skipCutscene);
+
+            // 2. Keep the timer and scene transition on the server
+            StartCoroutine(ServerWaitAndLoadScene(skipCutscene));
         }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayIntroSequenceClientRpc(bool shouldSkip)
+    {
+        preventInput.SetActive(true);
+
+        if (shouldSkip)
+        {
+            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
+        }
+        else
+        {
+            introCutscene.Play();
+        }
+    }
+
+    private IEnumerator ServerWaitAndLoadScene(bool shouldSkip)
+    {
+        float waitTime = shouldSkip ? fadeTimer : (float)introCutscene.duration;
+        Debug.Log($"Waiting {waitTime} seconds before loading scene...");
+
+        yield return new WaitForSeconds(waitTime);
+
+        LoadScene();
     }
 
     public void SkipCutscene(bool skip)
@@ -61,28 +98,10 @@ public class CharacterSelectReady : NetworkBehaviour
         skipCutscene = skip;
     }
 
-    public IEnumerator StartGame()
-    {
-        Debug.Log("Start Game");
-        preventInput.SetActive(true);
-        
-        if (skipCutscene)
-        {
-            fadeScript.FadeColor(fadeColorStart, fadeColorEnd, fadeTimer, 0);
-            Debug.Log("Wait for cutscene: " + fadeTimer + " Seconds");
-            yield return new WaitForSeconds(fadeTimer);
-        }
-        else
-        {
-            introCutscene.Play();
-            Debug.Log("Wait for cutscene: " + (float)introCutscene.duration + " Seconds");
-            yield return new WaitForSeconds((float)introCutscene.duration);
-        }
-        LoadScene();
-    }
-
     public void LoadScene()
     {
+        if (!IsServer) return;
+
         Debug.Log("Load scene: " + desiredScene);
         ServeYourCountryLobbyScript.Instance.DeleteLobby();
         NetworkManager.Singleton.SceneManager.LoadScene(desiredScene, LoadSceneMode.Single);
