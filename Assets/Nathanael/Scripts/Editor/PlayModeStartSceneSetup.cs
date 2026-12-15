@@ -7,7 +7,7 @@ public static class PlayModeStartSceneSetup
 {
     // Replace this path with the exact path to your starting scene
     
-    private const string StartScenePath = "Assets/Multiplayer_David/Scenes/LobbyScene.unity";
+    private const string StartScenePath = "Assets/Nathanael/TESTING.unity";
     // Main: "Assets/Multiplayer_David/Scenes/LobbyScene.unity"
     // Test: "Assets/Nathanael/TESTING.unity"
 

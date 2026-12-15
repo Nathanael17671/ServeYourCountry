@@ -46,10 +46,12 @@ public class OrderManager : NetworkBehaviour
 
     void Update()
     {
+        /*
         if (Input.GetKeyDown(KeyCode.O))
         {
             NewOrdersServerRpc();
         }
+        */
     }
 
     [Rpc(SendTo.Server)]
