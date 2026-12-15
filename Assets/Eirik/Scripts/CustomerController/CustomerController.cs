@@ -87,6 +87,10 @@ public class CustomerController : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        NetCurrentState.OnValueChanged += OnCustomerStateChanged;
+
+        UpdateWalkingSound();
+
         if (!IsServer)
         {
             agent.enabled = false;
@@ -405,6 +409,8 @@ public class CustomerController : NetworkBehaviour
             {
                 Debug.Log($"{gameObject.name} ran out of patience!");
 
+                PlayOrderFailSoundRpc();
+
                 ChangeState(CustomerState.Leaving);
 
                 masterManager.economyManager.ApplyPatiencePenalty();
@@ -460,5 +466,70 @@ public class CustomerController : NetworkBehaviour
         {
             counterQueueManager.LeaveQueue(this);
         }
+
+        SoundManager.StopLoopingSound(GetWalkingSound(),gameObject);
+    }
+
+    private Sound GetWalkingSound()
+    {
+        if (customerType == CustomerType.Nazi)
+        {
+            return Sound.NaziWalk;
+        }
+
+        return Sound.CustomerWalk;
+    }
+
+    private void UpdateWalkingSound()
+    {
+        bool isWalking =
+            CurrentState == CustomerState.Entering ||
+            CurrentState == CustomerState.MovingToQueue ||
+            CurrentState == CustomerState.Leaving;
+
+        Sound walkingSound = GetWalkingSound();
+
+        if (isWalking)
+        {
+            SoundManager.PlayLoopingSound(
+                walkingSound,
+                masterManager.audioDatabaseSO,
+                gameObject);
+
+            Debug.Log("customer walking");
+        }
+        else
+        {
+            SoundManager.StopLoopingSound(
+                walkingSound,
+                gameObject);
+
+            Debug.Log("customer stopped");
+        }
+    }
+
+    private void OnCustomerStateChanged(
+    CustomerState previousState,
+    CustomerState newState)
+    {
+        UpdateWalkingSound();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        NetCurrentState.OnValueChanged -= OnCustomerStateChanged;
+
+        SoundManager.StopLoopingSound(
+            GetWalkingSound(),
+            gameObject);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayOrderFailSoundRpc()
+    {
+        SoundManager.PlaySound(
+            Sound.OrderFail,
+            masterManager.audioDatabaseSO,
+            gameObject);
     }
 }
