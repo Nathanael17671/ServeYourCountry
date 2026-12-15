@@ -41,27 +41,27 @@ public class DayTimerUI : MonoBehaviour
         switch (gameStateManager.CurrentState)
         {
             case GameStateManager.GameState.Preparation:
-                phaseText.text = "Bakery opens in";
+                phaseText.text = "Down time";
                 timerText.text = FormatTime(gameStateManager.StateTimer);
                 break;
 
             case GameStateManager.GameState.OpeningRush:
-                phaseText.text = "Bakery open";
+                phaseText.text = "Opening rush";
                 timerText.text = FormatTime(gameStateManager.StateTimer);
                 break;
 
             case GameStateManager.GameState.RegularService:
-                phaseText.text = "Serve customers";
+                phaseText.text = "Mid day";
                 timerText.text = FormatTime(gameStateManager.StateTimer);
                 break;
 
             case GameStateManager.GameState.ClosingRush:
-                phaseText.text = "Bakery closes in";
+                phaseText.text = "Closing rush";
                 timerText.text = FormatTime(gameStateManager.StateTimer);
                 break;
 
             case GameStateManager.GameState.Closing:
-                phaseText.text = "Fininsh remaining orders";
+                phaseText.text = "Closing time";
                 timerText.text = "Closing";
                 break;
 
