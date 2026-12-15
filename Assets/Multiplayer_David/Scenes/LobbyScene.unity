@@ -1916,8 +1916,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62c6e858b2ab4994eb1f47771f26c4c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomCycleOffset
-  offsetMin: 0
-  offsetMax: 5
   randomizeDelay: 26.5
 --- !u!1 &419288069
 GameObject:
@@ -3201,8 +3199,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62c6e858b2ab4994eb1f47771f26c4c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomCycleOffset
-  offsetMin: 0
-  offsetMax: 5
   randomizeDelay: 26.5
 --- !u!1 &819537487
 GameObject:
@@ -5974,8 +5970,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62c6e858b2ab4994eb1f47771f26c4c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomCycleOffset
-  offsetMin: 0
-  offsetMax: 5
   randomizeDelay: 26.5
 --- !u!1 &1746104948
 GameObject:
@@ -7566,8 +7560,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62c6e858b2ab4994eb1f47771f26c4c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomCycleOffset
-  offsetMin: 0
-  offsetMax: 5
   randomizeDelay: 26.5
 --- !u!1 &2118726412
 GameObject:
