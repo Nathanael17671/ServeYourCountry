@@ -5,50 +5,50 @@ public enum Sound
         None = 0,
 
         [Header("Player")] // 1-10
-        [InspectorName("Player/PlayerMove")] PlayerMove = 1,
-        [InspectorName("Player/PickUpItem")] PickUpItem = 2,
-        [InspectorName("Player/PutDownItem")] PutDownItem = 3,
+        [InspectorName("Player/PlayerMove")] PlayerMove = 1, // 1
+        [InspectorName("Player/PickUpItem")] PickUpItem = 2, // 1
+        [InspectorName("Player/PutDownItem")] PutDownItem = 3, // 1
 
         [Header("Kitchen")] // 11-30
-        [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11,
-        [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12,
-        [InspectorName("Kitchen/OvenActive")] OvenActive = 13,
-        [InspectorName("Kitchen/MixerActive")] MixerActive = 14,
-        [InspectorName("Kitchen/IngridientChange")] IngridientChange = 15,
-        [InspectorName("Kitchen/Trash")] Trash = 16,
-        [InspectorName("Kitchen/OvenComplete")] OvenComplete = 17,
-        [InspectorName("Kitchen/OvenBurnWarning")] OvenBurnWarning = 18,
+        [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11, // 1
+        [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12, // 1
+        [InspectorName("Kitchen/OvenActive")] OvenActive = 13, // 1
+        [InspectorName("Kitchen/MixerActive")] MixerActive = 14, // 1
+        [InspectorName("Kitchen/IngridientChange")] IngridientChange = 15, // 0
+        [InspectorName("Kitchen/Trash")] Trash = 16, // 1
+        [InspectorName("Kitchen/OvenComplete")] OvenComplete = 17, // 0
+        [InspectorName("Kitchen/OvenBurnWarning")] OvenBurnWarning = 18, // 0
 
         [Header("Customer")] // 31-50
-        [InspectorName("Customer/CustomerArive")] CustomerArive = 31,
-        [InspectorName("Customer/CustomerImpatient")] CustomerImpatient = 32,
-        [InspectorName("Customer/CustomerLeave")] CustomerLeave = 33,
-        [InspectorName("Customer/CustomerWalk")] CustomerWalk = 34,
-        [InspectorName("Customer/NaziWalk")] NaziWalk = 35,
-        [InspectorName("Customer/TakeOrder")] TakeOrder = 36,
-        [InspectorName("Customer/OrderComplete")] OrderComplete = 37,
-        [InspectorName("Customer/OrderFail")] OrderFail = 38,
-        [InspectorName("Customer/RushStart")] RushStart = 39,
-        [InspectorName("Customer/RushEnd")] RushEnd = 40,
+        [InspectorName("Customer/CustomerArive")] CustomerArive = 31, // 0
+        [InspectorName("Customer/CustomerImpatient")] CustomerImpatient = 32, // 0
+        [InspectorName("Customer/CustomerLeave")] CustomerLeave = 33, // 0
+        [InspectorName("Customer/CustomerWalk")] CustomerWalk = 34, // 0
+        [InspectorName("Customer/NaziWalk")] NaziWalk = 35, // 0
+        [InspectorName("Customer/TakeOrder")] TakeOrder = 36, // 0
+        [InspectorName("Customer/OrderComplete")] OrderComplete = 37, // 0
+        [InspectorName("Customer/OrderFail")] OrderFail = 38, // 0
+        [InspectorName("Customer/RushStart")] RushStart = 39, // 0
+        [InspectorName("Customer/RushEnd")] RushEnd = 40, // 0
 
         [Header("Music")] // 51-60
-        [InspectorName("Music/MainMenu")] MainMenu = 51,
-        [InspectorName("Music/Gameplay")] Gameplay = 52,
-        [InspectorName("Music/VictoryMusic")] VictoryMusic = 53,
-        [InspectorName("Music/DefeatMusic")] DefeatMusic = 54,
+        [InspectorName("Music/MainMenu")] MainMenu = 51, // 0
+        [InspectorName("Music/Gameplay")] Gameplay = 52, // 0
+        [InspectorName("Music/VictoryMusic")] VictoryMusic = 53, // 0
+        [InspectorName("Music/DefeatMusic")] DefeatMusic = 54, // 0
 
         [Header("UI/UX")]// 61-80
-        [InspectorName("UI UX/Victory")] VictorySFX = 61,
-        [InspectorName("UI UX/Defeat")] DefeatSFX = 62,
-        [InspectorName("UI UX/Strike")] Strike = 63,
-        [InspectorName("UI UX/UISelect")] UISelect = 64,
-        [InspectorName("UI UX/MultiplayerJoin")] MultiplayerJoin = 65,
-        [InspectorName("UI UX/MultiplayerLeave")] MultiplayerLeave = 66,
+        [InspectorName("UI UX/Victory")] VictorySFX = 61, // 0
+        [InspectorName("UI UX/Defeat")] DefeatSFX = 62, // 0
+        [InspectorName("UI UX/Strike")] Strike = 63, // 0
+        [InspectorName("UI UX/UISelect")] UISelect = 64, // 0
+        [InspectorName("UI UX/MultiplayerJoin")] MultiplayerJoin = 65, // 0
+        [InspectorName("UI UX/MultiplayerLeave")] MultiplayerLeave = 66, // 0
 
 
         [Header("Ambiance")]// 81-100
-        [InspectorName("Ambiance/ChatterLoud")] ChatterLoud = 81,
-        [InspectorName("Ambiance/ChatterQuiet")] ChatterQuiet = 82,
+        [InspectorName("Ambiance/ChatterLoud")] ChatterLoud = 81, // 0
+        [InspectorName("Ambiance/ChatterQuiet")] ChatterQuiet = 82, // 0
 
     }
 
