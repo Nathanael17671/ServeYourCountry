@@ -8,9 +8,6 @@ public class CustomerAnimationTester : MonoBehaviour
     [Range(0f, 1f)]
     public float testSpeed;
 
-    public bool testSitting;
-    public bool testEating;
-
     private void Awake()
     {
         if (animationController == null)
@@ -20,11 +17,7 @@ public class CustomerAnimationTester : MonoBehaviour
 
     private void Update()
     {
-        if (animationController == null)
-            return;
-
-        animationController.SetMovement(testSpeed);
-        animationController.SetSitting(testSitting);
-        animationController.SetEating(testEating);
+        if (animationController != null)
+            animationController.SetMovement(testSpeed);
     }
 }
