@@ -21,7 +21,7 @@ public class LobbyCreateui : MonoBehaviour
             Debug.LogWarning("No name Entered!");
             return;
         }
-        preventMoreLobbys.SetActive(true);
+        // preventMoreLobbys.SetActive(true);
         ServeYourCountryLobbyScript.Instance.CreateLobby(lobbyNameInputField.text, true);
     }
 
@@ -32,7 +32,7 @@ public class LobbyCreateui : MonoBehaviour
             Debug.LogWarning("No name Entered!");
             return;
         } 
-        preventMoreLobbys.SetActive(true);
+        // preventMoreLobbys.SetActive(true);
         ServeYourCountryLobbyScript.Instance.CreateLobby(lobbyNameInputField.text, false);
     }
 
