@@ -13,105 +13,110 @@ MonoBehaviour:
   m_Name: _Audio Database SO
   m_EditorClassIdentifier: Assembly-CSharp::AudioDatabaseSO
   soundAudioClipArray:
-  - Name: Move
-    sound: 1
-    volume: 100
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 2
-    volume: 100
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 3
-    volume: 100
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
+  - Name: AciveUse
     sound: 11
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 12
+    - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
+    - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
+    - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
+  - Name: CustomerImpatient
+    sound: 32
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 300
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 13
+    - {fileID: 8300000, guid: 5e37c34cede3884478af1b42255c0ced, type: 3}
+    - {fileID: 8300000, guid: 2383026726125604baba5342f3bd9bd7, type: 3}
+  - Name: Defeat
+    sound: 62
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 14
+    - {fileID: 8300000, guid: 1d125d7c3be2de44b89b588817740ff6, type: 3}
+  - Name: MultiplayerJoin
+    sound: 65
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 15
+    - {fileID: 8300000, guid: fc741f493d8e2ed4c9b70d556225d779, type: 3}
+  - Name: MultiplayerLeave
+    sound: 66
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 16
+    - {fileID: 8300000, guid: 13440ddd09dbcb6409f3a73fb12f9cce, type: 3}
+  - Name: NaziWalk
+    sound: 35
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 10
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
-    sound: 34
-    volume: 15
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: 52f0e1ffd57521c459cd716c5b3bb9c5, type: 3}
-  - Name: Move
-    sound: 38
-    volume: 100
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
-  - Name: Move
-    sound: 36
-    volume: 100
-    soundTimeOut: 0.25
-    audioClip:
-    - {fileID: 8300000, guid: 13faa707aded5bc4896214c6fe1f67ef, type: 3}
-  - Name: Move
+    - {fileID: 8300000, guid: 57eba241f1b61d04ab71302b6f645cad, type: 3}
+    - {fileID: 8300000, guid: 7fab0d2586372a74f8bb4d2e1d5575f2, type: 3}
+    - {fileID: 8300000, guid: e0c10036f6225fc44a685bc9ee7c83d7, type: 3}
+  - Name: OrderComplete
     sound: 37
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: 13faa707aded5bc4896214c6fe1f67ef, type: 3}
-  - Name: Move
+    - {fileID: 8300000, guid: 118d647caf78324478afe24a4c1e32b4, type: 3}
+  - Name: OrderFail
     sound: 38
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
-  - Name: Move
-    sound: 36
+    - {fileID: 8300000, guid: 6404870aab19c524eb6d4051245d23e8, type: 3}
+  - Name: OvenBurnWarning
+    sound: 18
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: a3758a0fc89850145bb5d33a9a4f99b5, type: 3}
-  - Name: Move
+    - {fileID: 8300000, guid: 8a7895f1d14a58e428f9f6ed41b531f2, type: 3}
+    - {fileID: 8300000, guid: ad6532a20868789489793feb44b25a42, type: 3}
+    - {fileID: 8300000, guid: a3d2e29bdf931b84e88c6557e391ddb6, type: 3}
+  - Name: OvenComplete
+    sound: 17
+    volume: 100
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: c762a05456ecb93408849bedc830ebbc, type: 3}
+  - Name: Strike
     sound: 63
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: ae2b2eaf32aa6f541a8b39984c9ed017, type: 3}
-  - Name: Move
-    sound: 52
+    - {fileID: 8300000, guid: 5d995f97f758f8540a2df8b381df25f4, type: 3}
+  - Name: TakeOrder
+    sound: 36
     volume: 100
-    soundTimeOut: 0.25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 43e71baffefa47a4ea0e783111317886, type: 3}
+  - Name: Trash
+    sound: 16
+    volume: 100
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 2b0e2256f19af5144aa1ff55df60dafd, type: 3}
+    - {fileID: 8300000, guid: e38f133fe7995b143bef3c8b3c04cba2, type: 3}
+    - {fileID: 8300000, guid: 2705207e07931044cb6da0f1da13f17a, type: 3}
+  - Name: Victory
+    sound: 61
+    volume: 100
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: a7ab0370aea2fe8489ff518c1b81cbec, type: 3}
+  - Name: Music
+    sound: 52
+    volume: 25
+    soundTimeOut: 0
     audioClip:
     - {fileID: 8300000, guid: 3f1921a7e138ab346bea5aab3120e00b, type: 3}
+  - Name: ActiveUse
+    sound: 12
+    volume: 100
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
+    - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
+    - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
