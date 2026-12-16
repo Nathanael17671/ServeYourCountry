@@ -32,7 +32,7 @@ public class AlwaysActiveTable : NetworkBehaviour
         }
         AudioOn();
         mainTableScript.tableItemScript.currentTime += Time.deltaTime;
-        mainTableScript.tableItemScript.UpdateProgressBar(WorkbenchType.AlwaysActive); 
+        mainTableScript.tableItemScript.UpdateProgressBar(); 
         
     }
 

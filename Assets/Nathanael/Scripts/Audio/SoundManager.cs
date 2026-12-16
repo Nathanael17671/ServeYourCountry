@@ -59,29 +59,21 @@ public static class SoundManager
 
     private static bool CanPlaySound(Sound sound, GameObject soundOwner, float soundTimeOut)
     {
-
-        if (soundOwner == null)
-        {
-            Debug.LogError("A player GameObject is required to play the PlayerMove sound.");
-            return false;
-        }
-
-        int playerId = soundOwner.GetInstanceID();
+        int ownerId = soundOwner != null ? soundOwner.GetInstanceID() : 0;
         if (!soundTimerDictionary.TryGetValue(sound, out Dictionary<int, float> ownerTimers))
         {
             ownerTimers = new Dictionary<int, float>();
             soundTimerDictionary[sound] = ownerTimers;
         }
 
-        if (ownerTimers.TryGetValue(playerId, out float lastTimePlayed)
+        if (ownerTimers.TryGetValue(ownerId, out float lastTimePlayed)
             && lastTimePlayed + soundTimeOut >= Time.time)
         {
             return false;
         }
 
-        ownerTimers[playerId] = Time.time;
+        ownerTimers[ownerId] = Time.time;
         return true;
-        
     }
 
     public static void PlaySound(Sound sound, AudioDatabaseSO audioDatabase, GameObject soundOwner = null)

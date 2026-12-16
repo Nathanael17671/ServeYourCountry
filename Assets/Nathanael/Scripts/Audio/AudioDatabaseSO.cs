@@ -5,19 +5,19 @@ public enum Sound
         None = 0,
 
         [Header("Player")] // 1-10
-        [InspectorName("Player/PlayerMove")] PlayerMove = 1, // 1
-        [InspectorName("Player/PickUpItem")] PickUpItem = 2, // 1
-        [InspectorName("Player/PutDownItem")] PutDownItem = 3, // 1
+        [InspectorName("Player/PlayerMove")] PlayerMove = 1, // 0
+        [InspectorName("Player/PickUpItem")] PickUpItem = 2, // 0
+        [InspectorName("Player/PutDownItem")] PutDownItem = 3, // 0
 
         [Header("Kitchen")] // 11-30
-        [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11, // 1
-        [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12, // 1
+        [InspectorName("Kitchen/DoughKnead")] DoughKnead = 11, // 1 1
+        [InspectorName("Kitchen/ContrabandAssemble")] ContrabandAssemble = 12, // 1 1
         [InspectorName("Kitchen/OvenActive")] OvenActive = 13, // 1
         [InspectorName("Kitchen/MixerActive")] MixerActive = 14, // 1
         [InspectorName("Kitchen/IngridientChange")] IngridientChange = 15, // 0
-        [InspectorName("Kitchen/Trash")] Trash = 16, // 1
-        [InspectorName("Kitchen/OvenComplete")] OvenComplete = 17, // 1
-        [InspectorName("Kitchen/OvenBurnWarning")] OvenBurnWarning = 18, // 1
+        [InspectorName("Kitchen/Trash")] Trash = 16, // 1 1
+        [InspectorName("Kitchen/OvenComplete")] OvenComplete = 17, // 1 1
+        [InspectorName("Kitchen/OvenBurnWarning")] OvenBurnWarning = 18, // 1 1
 
         [Header("Customer")] // 31-50
         [InspectorName("Customer/CustomerArive")] CustomerArive = 31, // 0

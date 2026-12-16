@@ -65,13 +65,10 @@ public class ToggleActivationTable : NetworkBehaviour
 
         if (isActive)
         {
-            if (mainTableScript.HasItemOnTable() && mainTableScript.workbenchScript.hasValidRecipe)
-            {
-                SoundManager.PlayLoopingSound(
-                    tableActiveSound,
-                    mainTableScript.masterManager.audioDatabaseSO,
-                    gameObject);
-            }
+            SoundManager.PlayLoopingSound(
+                tableActiveSound,
+                mainTableScript.masterManager.audioDatabaseSO,
+                gameObject);
         }
         else
         {
@@ -95,6 +92,6 @@ public class ToggleActivationTable : NetworkBehaviour
             return;
         }
         mainTableScript.tableItemScript.currentTime += Time.deltaTime;
-        mainTableScript.tableItemScript.UpdateProgressBar(WorkbenchType.ToggleActivation);        
+        mainTableScript.tableItemScript.UpdateProgressBar();        
     }
 }
