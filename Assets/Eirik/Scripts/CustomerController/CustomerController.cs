@@ -60,6 +60,14 @@ public class CustomerController : NetworkBehaviour
     [Header("Current State")]
     [SerializeField] private CustomerState currentState;
 
+    [Header("Animation")]
+    [SerializeField]
+    private CustomerAnimationController animationController;
+
+    private NetworkVariable<float> netAnimationSpeed = new NetworkVariable<float>(0f);
+        
+    private float animationSyncTimer;
+
 
     public NetworkVariable<float> NetPatienceNormalized = new NetworkVariable<float>(1f);
     public NetworkVariable<bool> NetShowPatience = new NetworkVariable<bool>(false);
@@ -83,6 +91,11 @@ public class CustomerController : NetworkBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+
+        if (animationController == null)
+        {
+            animationController = GetComponentInChildren<CustomerAnimationController>();
+        }
     }
 
     public override void OnNetworkSpawn()
@@ -130,6 +143,8 @@ public class CustomerController : NetworkBehaviour
 
     private void Update()
     {
+        UpdateMovementAnimation();
+
         if (!IsServer || !hasStarted)
         {
             return;
@@ -531,5 +546,41 @@ public class CustomerController : NetworkBehaviour
             Sound.OrderFail,
             masterManager.audioDatabaseSO,
             gameObject);
+    }
+
+    private void UpdateMovementAnimation()
+    {
+        // Only the server reads NavMeshAgent velocity
+        if (IsServer && hasStarted && agent.enabled)
+        {
+            animationSyncTimer -= Time.deltaTime;
+
+            if (animationSyncTimer <= 0f)
+            {
+                animationSyncTimer = 0.1f;
+
+                Vector3 velocity = agent.velocity;
+                velocity.y = 0f;
+
+                float speed = agent.speed > 0f
+                    ? Mathf.Clamp01(
+                        velocity.magnitude / agent.speed)
+                    : 0f;
+
+                if (Mathf.Abs(netAnimationSpeed.Value - speed) > 0.05f
+                    || speed == 0f)
+                {
+                    netAnimationSpeed.Value = speed;
+                }
+            }
+        }
+
+        // Every client updates its local Animator
+        if (animationController != null)
+        {
+            animationController.SetMovement(
+                netAnimationSpeed.Value
+            );
+        }
     }
 }

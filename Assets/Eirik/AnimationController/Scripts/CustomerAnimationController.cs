@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class CustomerAnimationController : MonoBehaviour
@@ -8,29 +9,35 @@ public class CustomerAnimationController : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float speedDampTime = 0.1f;
 
-    private static readonly int Speed = Animator.StringToHash("Speed");
+    private static readonly int Speed =
+        Animator.StringToHash("Speed");
 
-    private static readonly int IsSitting = Animator.StringToHash("IsSitting");
-
-    private static readonly int IsEating = Animator.StringToHash("IsEating");
-    
     private void Awake()
     {
-        animator = GetComponentInChildren<Animator>(); 
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+
+        if (animator == null)
+        {
+            Debug.LogError(
+                "Customer Animator is missing!",
+                this
+            );
+        }
     }
 
     public void SetMovement(float normalizedSpeed)
     {
-        animator.SetFloat(Speed,Mathf.Clamp01(normalizedSpeed),speedDampTime,Time.deltaTime);
-    }
+        if (animator == null)
+            return;
 
-    public void SetSitting(bool sitting)
-    {
-        animator.SetBool(IsSitting, sitting);
-    }
-
-    public void SetEating(bool eating)
-    {
-        animator.SetBool(IsEating, eating);
+        animator.SetFloat(
+            Speed,
+            Mathf.Clamp01(normalizedSpeed),
+            speedDampTime,
+            Time.deltaTime
+        );
     }
 }
