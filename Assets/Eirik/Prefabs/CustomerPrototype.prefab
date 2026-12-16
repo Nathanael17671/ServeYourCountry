@@ -929,6 +929,7 @@ MonoBehaviour:
   testOrderTime: 3
   testDeliveryTime: 5
   currentState: 0
+  animationController: {fileID: 2119063253952142780}
   NetPatienceNormalized:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -1037,8 +1038,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomerAnimationTester
   animationController: {fileID: 2119063253952142780}
   testSpeed: 0
-  testSitting: 0
-  testEating: 0
 --- !u!1001 &1289088633952015239
 PrefabInstance:
   m_ObjectHideFlags: 0

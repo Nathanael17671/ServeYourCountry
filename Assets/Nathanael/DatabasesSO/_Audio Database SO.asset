@@ -106,12 +106,6 @@ MonoBehaviour:
     soundTimeOut: 0
     audioClip:
     - {fileID: 8300000, guid: a7ab0370aea2fe8489ff518c1b81cbec, type: 3}
-  - Name: Music
-    sound: 52
-    volume: 25
-    soundTimeOut: 0
-    audioClip:
-    - {fileID: 8300000, guid: 3f1921a7e138ab346bea5aab3120e00b, type: 3}
   - Name: ActiveUse
     sound: 12
     volume: 100
@@ -120,3 +114,27 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
     - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
     - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
+  - Name: InGameMusic
+    sound: 52
+    volume: 25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: f541cb705d9772f4c9285e8d3c39d2aa, type: 3}
+  - Name: MenuMusic
+    sound: 12
+    volume: 25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 216d82384dc2a9744bf42a05cdf4b4d0, type: 3}
+  - Name: WinMusic
+    sound: 12
+    volume: 25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: eb420ddb926404047bc351815be22a53, type: 3}
+  - Name: LoseMusic
+    sound: 12
+    volume: 25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 7caf8e70a62539c4aa54a750b47bddbb, type: 3}
