@@ -1172,7 +1172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u200B"
+  m_text: "(NAME HERE...)\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 232225a2daed43844a9d71711ed3c8d6, type: 2}
   m_sharedMaterial: {fileID: -4770891451681596071, guid: 232225a2daed43844a9d71711ed3c8d6, type: 2}
@@ -2118,7 +2118,7 @@ MonoBehaviour:
   m_CaretColor: {r: 0.15294118, g: 0.03137255, b: 0, a: 1}
   m_CustomCaretColor: 1
   m_SelectionColor: {r: 0.62352943, g: 0.49803925, b: 0.34901962, a: 1}
-  m_Text: 
+  m_Text: (NAME HERE...)
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
