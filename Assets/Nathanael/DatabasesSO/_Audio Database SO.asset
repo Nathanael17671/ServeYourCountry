@@ -129,4 +129,10 @@ MonoBehaviour:
     volume: 25
     soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: 3f1921a7e138ab346bea5aab3120e00b, type: 3}
+    - {fileID: 8300000, guid: f541cb705d9772f4c9285e8d3c39d2aa, type: 3}
+  - Name: MainMenu
+    sound: 52
+    volume: 25
+    soundTimeOut: 0
+    audioClip:
+    - {fileID: 8300000, guid: 216d82384dc2a9744bf42a05cdf4b4d0, type: 3}
