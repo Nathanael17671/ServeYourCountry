@@ -16,24 +16,19 @@ MonoBehaviour:
   - Name: AciveUse
     sound: 11
     volume: 100
-    soundTimeOut: 0
+    soundTimeOut: 1
     audioClip:
     - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
     - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
     - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
-  - Name: CustomerImpatient
-    sound: 32
+  - Name: ActiveUse
+    sound: 12
     volume: 100
-    soundTimeOut: 300
+    soundTimeOut: 1
     audioClip:
-    - {fileID: 8300000, guid: 5e37c34cede3884478af1b42255c0ced, type: 3}
-    - {fileID: 8300000, guid: 2383026726125604baba5342f3bd9bd7, type: 3}
-  - Name: Defeat
-    sound: 62
-    volume: 100
-    soundTimeOut: 0
-    audioClip:
-    - {fileID: 8300000, guid: 1d125d7c3be2de44b89b588817740ff6, type: 3}
+    - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
+    - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
+    - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
   - Name: MultiplayerJoin
     sound: 65
     volume: 100
@@ -46,6 +41,13 @@ MonoBehaviour:
     soundTimeOut: 0
     audioClip:
     - {fileID: 8300000, guid: 13440ddd09dbcb6409f3a73fb12f9cce, type: 3}
+  - Name: CustomerImpatient
+    sound: 32
+    volume: 100
+    soundTimeOut: 300
+    audioClip:
+    - {fileID: 8300000, guid: 5e37c34cede3884478af1b42255c0ced, type: 3}
+    - {fileID: 8300000, guid: 2383026726125604baba5342f3bd9bd7, type: 3}
   - Name: NaziWalk
     sound: 35
     volume: 100
@@ -69,7 +71,7 @@ MonoBehaviour:
   - Name: OvenBurnWarning
     sound: 18
     volume: 100
-    soundTimeOut: 0
+    soundTimeOut: 1
     audioClip:
     - {fileID: 8300000, guid: 8a7895f1d14a58e428f9f6ed41b531f2, type: 3}
     - {fileID: 8300000, guid: ad6532a20868789489793feb44b25a42, type: 3}
@@ -80,6 +82,16 @@ MonoBehaviour:
     soundTimeOut: 0
     audioClip:
     - {fileID: 8300000, guid: c762a05456ecb93408849bedc830ebbc, type: 3}
+  - Name: OvenActive
+    sound: 13
+    volume: 25
+    soundTimeOut: 0
+    audioClip: []
+  - Name: MixerActive
+    sound: 14
+    volume: 100
+    soundTimeOut: 0
+    audioClip: []
   - Name: Strike
     sound: 63
     volume: 100
@@ -106,35 +118,15 @@ MonoBehaviour:
     soundTimeOut: 0
     audioClip:
     - {fileID: 8300000, guid: a7ab0370aea2fe8489ff518c1b81cbec, type: 3}
-  - Name: ActiveUse
-    sound: 12
+  - Name: Defeat
+    sound: 62
     volume: 100
     soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: 4281509e2180e2a42b4e053fd43de0ae, type: 3}
-    - {fileID: 8300000, guid: de98c4a2b836e054ea707ca037276fbb, type: 3}
-    - {fileID: 8300000, guid: b8fac3519fb4c4d468739e76c66f0d93, type: 3}
-  - Name: InGameMusic
+    - {fileID: 8300000, guid: 1d125d7c3be2de44b89b588817740ff6, type: 3}
+  - Name: Music
     sound: 52
     volume: 25
     soundTimeOut: 0
     audioClip:
-    - {fileID: 8300000, guid: f541cb705d9772f4c9285e8d3c39d2aa, type: 3}
-  - Name: MenuMusic
-    sound: 12
-    volume: 25
-    soundTimeOut: 0
-    audioClip:
-    - {fileID: 8300000, guid: 216d82384dc2a9744bf42a05cdf4b4d0, type: 3}
-  - Name: WinMusic
-    sound: 12
-    volume: 25
-    soundTimeOut: 0
-    audioClip:
-    - {fileID: 8300000, guid: eb420ddb926404047bc351815be22a53, type: 3}
-  - Name: LoseMusic
-    sound: 12
-    volume: 25
-    soundTimeOut: 0
-    audioClip:
-    - {fileID: 8300000, guid: 7caf8e70a62539c4aa54a750b47bddbb, type: 3}
+    - {fileID: 8300000, guid: 3f1921a7e138ab346bea5aab3120e00b, type: 3}

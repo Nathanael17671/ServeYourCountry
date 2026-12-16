@@ -86,8 +86,7 @@ public class ItemManager : NetworkBehaviour
             return;
         }
         
-        IngridientData newIngridient = null;
-        newIngridient = itemDatabaseSO.GetIngridient(currentRecipeData.result);
+        IngridientData newIngridient = itemDatabaseSO.GetIngridient(currentRecipeData.result);
         
         if (newIngridient == null) 
         {
@@ -97,10 +96,13 @@ public class ItemManager : NetworkBehaviour
         GameObject resultGameObject = Instantiate(newIngridient.Prefab, currentTableScript.itemHoldPoint.transform.position, Quaternion.identity);
         NetworkObject resultNetObj = resultGameObject.GetComponent<NetworkObject>();
         resultNetObj.Spawn();
-        SoundManager.PlaySound(
-            Sound.IngridientChange,
-            masterManager.audioDatabaseSO,
-            gameObject);
+        if (currentTableScript.workbenchScript.workbenchName == WorkbenchName.Oven)
+        {
+            SoundManager.PlaySound(
+                Sound.OrderComplete,
+                masterManager.audioDatabaseSO,
+                gameObject);
+        }
 
         switch (itemType)
         {
@@ -142,7 +144,7 @@ public class ItemManager : NetworkBehaviour
         }
     }
 
-    public void UpdateProgressBar(WorkbenchType workbenchType)
+    public void UpdateProgressBar()
     {
         if (IsServer)
         {
@@ -177,7 +179,15 @@ public class ItemManager : NetworkBehaviour
             progressBar.SetActive(true);
             fillImage.fillAmount = currentBarFill / neededBarFill;
             if (uIImageFlash != null)
+            {
                 uIImageFlash.inputValue = currentBarFill / neededBarFill;
+                if (uIImageFlash.inputValue > uIImageFlash.startFlashPast)
+                    SoundManager.PlaySound(
+                        Sound.OvenBurnWarning,
+                        masterManager.audioDatabaseSO,
+                        gameObject);
+            }
+                
         }
         else progressBar.SetActive(false);
         currentProgressBarTimeOut = progressBarTimeOut;

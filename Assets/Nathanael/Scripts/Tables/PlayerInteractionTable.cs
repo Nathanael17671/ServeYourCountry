@@ -15,7 +15,7 @@ public class PlayerInteractionTable : MonoBehaviour
     {
         if (!mainTableScript.workbenchScript.hasValidRecipe) return;
         mainTableScript.tableItemScript.currentTime += progressAmount;
-        mainTableScript.tableItemScript.UpdateProgressBar(WorkbenchType.PlayerInteraction);
+        mainTableScript.tableItemScript.UpdateProgressBar();
         SoundManager.PlaySound(
                 progressSound,
                 mainTableScript.masterManager.audioDatabaseSO,

@@ -38999,6 +38999,34 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1915847248}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnReturnToMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LobbyButtonManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 348336788980856571, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1475240094680316574, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -39179,6 +39207,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6424438552762270477, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6684960989090391638, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
       propertyPath: m_SortingOrder
       value: 2
@@ -39195,9 +39227,65 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1915847248}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnReturnToMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LobbyButtonManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339225685205319685, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7726164055919207252, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
       propertyPath: m_Name
       value: Win/LossPanels
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1915847248}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnReturnToMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LobbyButtonManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7889683284007164094, guid: 4356ac4fb270efb48be4ac049e3afea4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

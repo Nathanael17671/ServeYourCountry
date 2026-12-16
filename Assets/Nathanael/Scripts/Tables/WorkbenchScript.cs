@@ -13,9 +13,8 @@ public enum WorkbenchType
 public class WorkbenchScript : MonoBehaviour
 {
     private MainTableScript mainTableScript;
-    [SerializeField] private WorkbenchName workbenchName;
+    [SerializeField] internal WorkbenchName workbenchName;
     [SerializeField] internal WorkbenchType workbenchType;
-    private WorkbenchData workbenchRecipeData;
     internal bool hasValidRecipe;
     internal bool canPickupPutDown = true;
 
@@ -26,7 +25,6 @@ public class WorkbenchScript : MonoBehaviour
     void Start()
     {
         mainTableScript = GetComponent<MainTableScript>();
-        workbenchRecipeData = mainTableScript.masterManager.recipeDatabaseSO.GetWorkbench(workbenchName);
         switch (workbenchType)
         {
             case WorkbenchType.None:
