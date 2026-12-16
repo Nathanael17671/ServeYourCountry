@@ -18,7 +18,7 @@ public class CharacterSelectReady : NetworkBehaviour
     [SerializeField] private PlayableDirector introCutscene;
     [SerializeField] internal bool skipCutscene;
 
-    [SerializeField] private GameObject skipButton;
+    [SerializeField] private GameObject skipToggle;
     private Dictionary<ulong, bool> playerReadyDictionary;
     private bool gameStarting = false;
 
@@ -31,7 +31,7 @@ public class CharacterSelectReady : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
-        skipButton.SetActive(IsHost);
+        skipToggle.SetActive(IsHost);
     }
 
     public void SetPlayerReady()
